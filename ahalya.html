@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story of Ahalya - Yoga Vasishtha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #4A5568 0%, #2D3748 50%, #1A202C 100%);
+            color: #F3F4F6;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .scene {
+            opacity: 0;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .artwork {
+            width: 100%;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .narration {
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+            font-size: 38px;
+            line-height: 1.6;
+            padding: 40px;
+            padding-bottom: 160px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 50%, transparent);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes expand {
+            0%, 100% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.9; }
+        }
+
+        .rotate-slow { animation: rotate 30s linear infinite; }
+        .rotate-medium { animation: rotate 20s linear infinite; }
+        .pulse { animation: pulse 6s ease-in-out infinite; }
+        .sway { animation: sway 8s ease-in-out infinite; }
+        .fade { animation: fadeInOut 10s ease-in-out infinite; }
+        .expand { animation: expand 8s ease-in-out infinite; }
+        .shimmer { animation: shimmer 7s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <!-- Scene 1: Sage Gautama and beautiful Ahalya -->
+    <div class="scene active" id="scene1">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="180" fill="#667EEA" opacity="0.2" class="expand"/>
+                <circle cx="400" cy="250" r="140" fill="#5A67D8" opacity="0.3" class="pulse"/>
+                <rect x="300" y="300" width="200" height="120" fill="#4A5568" opacity="0.7"/>
+                <polygon points="300,300 400,220 500,300" fill="#2D3748" opacity="0.8"/>
+                <circle cx="360" cy="200" r="30" fill="#FCD34D" opacity="0.8" class="sway"/>
+                <rect x="345" y="230" width="30" height="70" fill="#F59E0B" opacity="0.7"/>
+                <circle cx="440" cy="210" r="28" fill="#F3F4F6" opacity="0.9" class="shimmer"/>
+                <rect x="426" y="238" width="28" height="62" fill="#E5E7EB" opacity="0.8"/>
+            </svg>
+        </div>
+        <div class="narration">In ancient times, the great sage Gautama lived in a peaceful ashram with his wife Ahalya, whose beauty was known throughout the three worlds.</div>
+    </div>
+
+    <!-- Scene 2: Ahalya's devotion -->
+    <div class="scene" id="scene2">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="230" r="60" fill="#F3F4F6" opacity="0.8" class="shimmer"/>
+                <rect x="378" y="290" width="44" height="80" fill="#E5E7EB" opacity="0.7"/>
+                <g class="rotate-slow">
+                    <circle cx="400" cy="230" r="120" fill="none" stroke="#667EEA" stroke-width="2" opacity="0.5"/>
+                    <circle cx="400" cy="230" r="90" fill="none" stroke="#5A67D8" stroke-width="2" opacity="0.4"/>
+                </g>
+                <g class="pulse">
+                    <circle cx="300" cy="400" r="15" fill="#FCD34D" opacity="0.6"/>
+                    <circle cx="400" cy="420" r="15" fill="#FCD34D" opacity="0.6"/>
+                    <circle cx="500" cy="400" r="15" fill="#FCD34D" opacity="0.6"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">Ahalya was devoted to her husband and to the spiritual path. She spent her days in meditation, prayer, and service, embodying purity and grace.</div>
+    </div>
+
+    <!-- Scene 3: Indra's desire -->
+    <div class="scene" id="scene3">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="600" cy="200" r="80" fill="#DC2626" opacity="0.5" class="expand"/>
+                <circle cx="600" cy="200" r="60" fill="#EF4444" opacity="0.6" class="pulse"/>
+                <circle cx="600" cy="170" r="28" fill="#FCD34D" opacity="0.8"/>
+                <rect x="582" y="198" width="36" height="70" fill="#F59E0B" opacity="0.7"/>
+                <circle cx="600" cy="130" r="40" fill="#FBBF24" opacity="0.4" class="shimmer"/>
+                <path d="M 550,220 Q 400,250 250,220" stroke="#DC2626" stroke-width="3" opacity="0.6" class="fade"/>
+                <circle cx="250" cy="220" r="25" fill="#F3F4F6" opacity="0.7"/>
+            </svg>
+        </div>
+        <div class="narration">But Indra, king of the gods, saw Ahalya's beauty and was overcome with desire. His mind, clouded by attachment, conceived a deceptive plan.</div>
+    </div>
+
+    <!-- Scene 4: Indra's deception -->
+    <div class="scene" id="scene4">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="150" fill="#4B5563" opacity="0.4" class="pulse"/>
+                <circle cx="400" cy="200" r="35" fill="#FCD34D" opacity="0.7" class="expand"/>
+                <rect x="380" y="235" width="40" height="75" fill="#F59E0B" opacity="0.6"/>
+                <g class="fade">
+                    <path d="M 350,200 Q 320,180 290,200" stroke="#DC2626" stroke-width="3" opacity="0.7"/>
+                    <path d="M 450,200 Q 480,180 510,200" stroke="#DC2626" stroke-width="3" opacity="0.7"/>
+                </g>
+                <text x="400" y="400" font-size="50" fill="#DC2626" opacity="0.6" text-anchor="middle" class="shimmer">illusion</text>
+            </svg>
+        </div>
+        <div class="narration">One morning, when Gautama left for his bath, Indra disguised himself as the sage. Taking Gautama's form, he approached Ahalya's dwelling.</div>
+    </div>
+
+    <!-- Scene 5: Ahalya's knowledge -->
+    <div class="scene" id="scene5">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="180" fill="#667EEA" opacity="0.2" class="expand"/>
+                <circle cx="400" cy="220" r="40" fill="#F3F4F6" opacity="0.8"/>
+                <rect x="378" y="260" width="44" height="80" fill="#E5E7EB" opacity="0.7"/>
+                <g class="pulse">
+                    <circle cx="400" cy="150" r="60" fill="#5A67D8" opacity="0.3"/>
+                    <text x="400" y="165" font-size="40" fill="#F3F4F6" opacity="0.7" text-anchor="middle">?</text>
+                </g>
+                <circle cx="600" cy="200" r="30" fill="#DC2626" opacity="0.5" class="fade"/>
+            </svg>
+        </div>
+        <div class="narration">Ahalya's spiritual insight was keen. She recognized that this was not truly her husband, but Indra in disguise. Yet a moment of weakness overtook her.</div>
+    </div>
+
+    <!-- Scene 6: The transgression -->
+    <div class="scene" id="scene6">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="200" fill="#DC2626" opacity="0.2" class="expand"/>
+                <circle cx="400" cy="250" r="150" fill="#EF4444" opacity="0.15" class="pulse"/>
+                <g class="fade">
+                    <line x1="200" y1="200" x2="600" y2="300" stroke="#4B5563" stroke-width="4" opacity="0.5"/>
+                    <line x1="600" y1="200" x2="200" y2="300" stroke="#4B5563" stroke-width="4" opacity="0.5"/>
+                </g>
+                <circle cx="400" cy="250" r="50" fill="#1F2937" opacity="0.6" class="expand"/>
+            </svg>
+        </div>
+        <div class="narration">Curiosity, vanity, and momentary desire clouded her judgment. She chose not to resist, knowing the deception but allowing it to unfold.</div>
+    </div>
+
+    <!-- Scene 7: Gautama's return -->
+    <div class="scene" id="scene7">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="200" cy="250" r="80" fill="#F59E0B" opacity="0.6" class="expand"/>
+                <circle cx="200" cy="220" r="28" fill="#FCD34D" opacity="0.9"/>
+                <rect x="184" y="248" width="32" height="70" fill="#F59E0B" opacity="0.8"/>
+                <g class="pulse">
+                    <path d="M 280,250 L 520,250" stroke="#DC2626" stroke-width="8" opacity="0.7"/>
+                    <circle cx="550" cy="250" r="40" fill="#DC2626" opacity="0.5"/>
+                </g>
+                <text x="600" y="270" font-size="60" fill="#DC2626" opacity="0.8" text-anchor="middle" class="fade">!</text>
+            </svg>
+        </div>
+        <div class="narration">As Indra fled, the true Gautama returned. With his sage's vision, he immediately understood what had transpired. Anger and sorrow filled his heart.</div>
+    </div>
+
+    <!-- Scene 8: The curse spoken -->
+    <div class="scene" id="scene8">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="300" cy="250" r="60" fill="#F59E0B" opacity="0.7"/>
+                <circle cx="300" cy="220" r="25" fill="#FCD34D" opacity="0.9"/>
+                <rect x="285" y="245" width="30" height="60" fill="#F59E0B" opacity="0.8"/>
+                <g class="expand">
+                    <path d="M 360,250 L 600,250" stroke="#DC2626" stroke-width="6" opacity="0.8"/>
+                    <circle cx="640" cy="250" r="50" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="640" cy="250" r="30" fill="#F3F4F6" opacity="0.5" class="fade"/>
+                </g>
+                <text x="640" y="400" font-size="45" fill="#4B5563" opacity="0.7" text-anchor="middle">stone</text>
+            </svg>
+        </div>
+        <div class="narration">'You who knew truth yet chose illusion,' Gautama said, 'become stone! Let your form reflect the hardness of your choice until grace touches you again.'</div>
+    </div>
+
+    <!-- Scene 9: Transformation to stone -->
+    <div class="scene" id="scene9">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="pulse">
+                    <rect x="350" y="200" width="100" height="180" fill="#4B5563" opacity="0.8"/>
+                    <circle cx="400" cy="240" r="20" fill="#6B7280" opacity="0.7"/>
+                    <rect x="380" y="260" width="40" height="80" fill="#4B5563" opacity="0.9"/>
+                </g>
+                <circle cx="400" cy="300" r="150" fill="#1F2937" opacity="0.3" class="expand"/>
+                <g class="fade">
+                    <rect x="320" y="380" width="20" height="5" fill="#374151" opacity="0.6"/>
+                    <rect x="460" y="380" width="20" height="5" fill="#374151" opacity="0.6"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">Ahalya's form turned to stone. Where once grace and beauty moved, now only stillness remained. She became a silent witness, unable to move or speak.</div>
+    </div>
+
+    <!-- Scene 10: Centuries pass -->
+    <div class="scene" id="scene10">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <rect x="350" y="200" width="100" height="180" fill="#4B5563" opacity="0.8"/>
+                <circle cx="400" cy="240" r="20" fill="#6B7280" opacity="0.7"/>
+                <rect x="380" y="260" width="40" height="80" fill="#4B5563" opacity="0.9"/>
+                <g class="rotate-slow">
+                    <circle cx="150" cy="150" r="40" fill="#FCD34D" opacity="0.4"/>
+                    <circle cx="650" cy="350" r="50" fill="#3B82F6" opacity="0.3"/>
+                    <circle cx="200" cy="400" r="35" fill="#10B981" opacity="0.35"/>
+                    <circle cx="600" cy="100" r="45" fill="#EF4444" opacity="0.3"/>
+                </g>
+                <text x="400" y="450" font-size="40" fill="#6B7280" opacity="0.6" text-anchor="middle" class="fade">time...</text>
+            </svg>
+        </div>
+        <div class="narration">Years became decades, decades became centuries. Seasons changed, forests grew, empires rose and fell. Still Ahalya remained as stone, waiting in stillness.</div>
+    </div>
+
+    <!-- Scene 11: Rama's journey -->
+    <div class="scene" id="scene11">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="650" cy="250" r="100" fill="#667EEA" opacity="0.4" class="expand"/>
+                <circle cx="650" cy="250" r="70" fill="#5A67D8" opacity="0.5" class="pulse"/>
+                <circle cx="650" cy="210" r="32" fill="#3B82F6" opacity="0.9"/>
+                <rect x="632" y="242" width="36" height="80" fill="#2563EB" opacity="0.8"/>
+                <circle cx="650" cy="150" r="50" fill="#FBBF24" opacity="0.5" class="shimmer"/>
+                <path d="M 100,400 Q 400,350 650,300" stroke="#5A67D8" stroke-width="4" opacity="0.6" class="fade"/>
+            </svg>
+        </div>
+        <div class="narration">Ages later, Prince Rama walked through that ancient forest with Sage Vishwamitra. The young prince radiated dharma, purity, and divine grace.</div>
+    </div>
+
+    <!-- Scene 12: Approaching the stone -->
+    <div class="scene" id="scene12">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <rect x="250" y="200" width="100" height="180" fill="#4B5563" opacity="0.8" class="pulse"/>
+                <circle cx="300" cy="240" r="20" fill="#6B7280" opacity="0.7"/>
+                <rect x="280" y="260" width="40" height="80" fill="#4B5563" opacity="0.9"/>
+                <circle cx="550" cy="300" r="60" fill="#5A67D8" opacity="0.6" class="expand"/>
+                <circle cx="550" cy="270" r="25" fill="#3B82F6" opacity="0.9"/>
+                <rect x="535" y="295" width="30" height="65" fill="#2563EB" opacity="0.8"/>
+                <path d="M 450,300 L 360,300" stroke="#667EEA" stroke-width="3" opacity="0.6" class="fade"/>
+            </svg>
+        </div>
+        <div class="narration">'There lies Ahalya,' Vishwamitra said softly, 'cursed by her husband's anger, yet waiting through ages for the touch of divine compassion.'</div>
+    </div>
+
+    <!-- Scene 13: Rama's foot touches the stone -->
+    <div class="scene" id="scene13">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <rect x="350" y="200" width="100" height="180" fill="#4B5563" opacity="0.8"/>
+                <circle cx="400" cy="240" r="20" fill="#6B7280" opacity="0.7"/>
+                <rect x="380" y="260" width="40" height="80" fill="#4B5563" opacity="0.9"/>
+                <ellipse cx="420" cy="385" rx="30" ry="15" fill="#2563EB" opacity="0.7" class="pulse"/>
+                <g class="expand">
+                    <circle cx="400" cy="300" r="80" fill="#FBBF24" opacity="0.3"/>
+                    <circle cx="400" cy="300" r="120" fill="#FCD34D" opacity="0.2"/>
+                    <circle cx="400" cy="300" r="160" fill="#F59E0B" opacity="0.1"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">Rama approached with reverence. As his foot gently touched the stone, divine light radiated outward. The curse began to dissolve like morning mist.</div>
+    </div>
+
+    <!-- Scene 14: Stone begins to change -->
+    <div class="scene" id="scene14">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="pulse">
+                    <rect x="350" y="200" width="100" height="180" fill="#4B5563" opacity="0.6"/>
+                    <rect x="360" y="210" width="80" height="160" fill="#6B7280" opacity="0.5"/>
+                    <rect x="370" y="220" width="60" height="140" fill="#9CA3AF" opacity="0.4"/>
+                </g>
+                <g class="shimmer">
+                    <circle cx="400" cy="280" r="40" fill="#F3F4F6" opacity="0.4"/>
+                    <circle cx="400" cy="280" r="25" fill="#FBBF24" opacity="0.5"/>
+                </g>
+                <g class="rotate-slow">
+                    <circle cx="400" cy="280" r="100" fill="none" stroke="#FCD34D" stroke-width="2" opacity="0.5"/>
+                    <circle cx="400" cy="280" r="130" fill="none" stroke="#F59E0B" stroke-width="2" opacity="0.3"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">The stone softened. Gray became warm. Hardness gave way to gentleness. Life stirred where only stillness had been for countless years.</div>
+    </div>
+
+    <!-- Scene 15: Ahalya restored -->
+    <div class="scene" id="scene15">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="180" fill="#FBBF24" opacity="0.3" class="expand"/>
+                <circle cx="400" cy="250" r="140" fill="#FCD34D" opacity="0.2" class="pulse"/>
+                <circle cx="400" cy="220" r="45" fill="#F3F4F6" opacity="0.9" class="shimmer"/>
+                <rect x="378" y="265" width="44" height="90" fill="#E5E7EB" opacity="0.8"/>
+                <g class="fade">
+                    <circle cx="350" cy="350" r="12" fill="#FCD34D" opacity="0.7"/>
+                    <circle cx="400" cy="365" r="12" fill="#FBBF24" opacity="0.7"/>
+                    <circle cx="450" cy="350" r="12" fill="#FCD34D" opacity="0.7"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">Ahalya stood once more in human form, radiant and transformed. The centuries of stillness had purified her. She emerged wiser, humbler, more luminous than before.</div>
+    </div>
+
+    <!-- Scene 16: Gratitude and reverence -->
+    <div class="scene" id="scene16">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="350" cy="280" r="40" fill="#F3F4F6" opacity="0.8"/>
+                <rect x="330" y="320" width="40" height="70" fill="#E5E7EB" opacity="0.7"/>
+                <circle cx="550" cy="250" r="50" fill="#3B82F6" opacity="0.8" class="pulse"/>
+                <circle cx="550" cy="220" r="25" fill="#2563EB" opacity="0.9"/>
+                <rect x="535" y="245" width="30" height="65" fill="#1D4ED8" opacity="0.8"/>
+                <circle cx="550" cy="180" r="40" fill="#FBBF24" opacity="0.6" class="shimmer"/>
+                <path d="M 390,300 L 510,260" stroke="#FCD34D" stroke-width="3" opacity="0.6" class="fade"/>
+            </svg>
+        </div>
+        <div class="narration">Ahalya bowed to Rama with folded hands. 'You have freed me not just from stone, but from the deeper prison of my own errors. Thank you, blessed one.'</div>
+    </div>
+
+    <!-- Scene 17: Gautama's forgiveness -->
+    <div class="scene" id="scene17">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="280" cy="250" r="50" fill="#F59E0B" opacity="0.7" class="expand"/>
+                <circle cx="280" cy="220" r="24" fill="#FCD34D" opacity="0.9"/>
+                <rect x="266" y="244" width="28" height="60" fill="#F59E0B" opacity="0.8"/>
+                <circle cx="520" cy="260" r="45" fill="#F3F4F6" opacity="0.8"/>
+                <rect x="500" y="305" width="40" height="75" fill="#E5E7EB" opacity="0.7"/>
+                <path d="M 330,240 Q 400,200 470,240" stroke="#FBBF24" stroke-width="4" opacity="0.7" class="pulse"/>
+                <circle cx="400" cy="180" r="60" fill="#FCD34D" opacity="0.2" class="shimmer"/>
+            </svg>
+        </div>
+        <div class="narration">At that moment, Gautama appeared. Seeing Ahalya transformed by grace and penance, his heart softened. 'My anger has dissolved as your stone form has dissolved.'</div>
+    </div>
+
+    <!-- Scene 18: Reunion -->
+    <div class="scene" id="scene18">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="180" fill="#FBBF24" opacity="0.2" class="expand"/>
+                <circle cx="400" cy="250" r="140" fill="#FCD34D" opacity="0.3" class="pulse"/>
+                <circle cx="360" cy="240" r="35" fill="#F59E0B" opacity="0.8"/>
+                <rect x="345" y="275" width="30" height="65" fill="#F59E0B" opacity="0.7"/>
+                <circle cx="440" cy="250" r="38" fill="#F3F4F6" opacity="0.8"/>
+                <rect x="422" y="288" width="36" height="70" fill="#E5E7EB" opacity="0.7"/>
+                <g class="shimmer">
+                    <circle cx="400" cy="240" r="100" fill="none" stroke="#FBBF24" stroke-width="3" opacity="0.4"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">'Welcome back, Ahalya. Your suffering has been your teacher. My curse, painful as it was, brought you to deeper wisdom.' They embraced, reunited in understanding.</div>
+    </div>
+
+    <!-- Scene 19: The deeper teaching -->
+    <div class="scene" id="scene19">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="200" fill="#667EEA" opacity="0.2" class="expand"/>
+                <circle cx="400" cy="250" r="150" fill="#5A67D8" opacity="0.3" class="pulse"/>
+                <circle cx="400" cy="250" r="100" fill="#4C51BF" opacity="0.4" class="expand"/>
+                <g class="rotate-slow">
+                    <rect x="200" y="200" width="80" height="120" fill="#4B5563" opacity="0.3"/>
+                    <rect x="520" y="200" width="80" height="120" fill="#F3F4F6" opacity="0.3"/>
+                </g>
+                <path d="M 280,260 L 520,260" stroke="#FBBF24" stroke-width="5" opacity="0.7" marker-end="url(#arrow)" class="shimmer"/>
+                <text x="400" y="160" font-size="50" fill="#FBBF24" opacity="0.7" text-anchor="middle">grace</text>
+            </svg>
+        </div>
+        <div class="narration">Rama spoke: 'What seems like punishment is often purification. Stone you became, but in that stillness, ego dissolved. Grace touches those who have learned through suffering.'</div>
+    </div>
+
+    <!-- Scene 20: The eternal wisdom -->
+    <div class="scene" id="scene20">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="180" fill="#FBBF24" opacity="0.3" class="expand"/>
+                <circle cx="400" cy="250" r="140" fill="#FCD34D" opacity="0.2" class="pulse"/>
+                <circle cx="400" cy="250" r="100" fill="#F59E0B" opacity="0.1" class="expand"/>
+                <g class="shimmer">
+                    <circle cx="400" cy="250" r="60" fill="#F3F4F6" opacity="0.5"/>
+                    <circle cx="400" cy="250" r="40" fill="#FBBF24" opacity="0.6"/>
+                </g>
+                <g class="rotate-slow">
+                    <line x1="400" y1="100" x2="400" y2="180" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                    <line x1="530" y1="180" x2="470" y2="220" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                    <line x1="560" y1="320" x2="480" y2="290" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                    <line x1="480" y1="410" x2="420" y2="330" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                    <line x1="320" y1="410" x2="380" y2="330" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                    <line x1="240" y1="320" x2="320" y2="290" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                    <line x1="270" y1="180" x2="330" y2="220" stroke="#667EEA" stroke-width="3" opacity="0.5"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">The story of Ahalya teaches: No error is beyond redemption. No stone is too hard for grace to soften. In stillness and humility, transformation awaits. Divine compassion liberates all.</div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">20</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        const sceneDurations = [11, 10, 10, 10, 11, 10, 11, 12, 10, 12, 11, 12, 13, 11, 13, 12, 12, 12, 14, 15];
+        let currentScene = 1;
+        let isPlaying = true;
+        let timer = null;
+
+        function showScene(n) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById('scene' + n).classList.add('active');
+            document.getElementById('current').textContent = n;
+            currentScene = n;
+            updateButtons();
+
+            if (isPlaying && n < sceneDurations.length) {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    if (currentScene < sceneDurations.length) {
+                        showScene(currentScene + 1);
+                    }
+                }, sceneDurations[n - 1] * 1000);
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prev').disabled = currentScene === 1;
+            document.getElementById('next').disabled = currentScene === sceneDurations.length;
+        }
+
+        document.getElementById('playPause').addEventListener('click', function() {
+            isPlaying = !isPlaying;
+            this.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+            if (isPlaying && currentScene < sceneDurations.length) {
+                showScene(currentScene);
+            } else {
+                clearTimeout(timer);
+            }
+        });
+
+        document.getElementById('prev').addEventListener('click', function() {
+            if (currentScene > 1) {
+                clearTimeout(timer);
+                showScene(currentScene - 1);
+            }
+        });
+
+        document.getElementById('next').addEventListener('click', function() {
+            if (currentScene < sceneDurations.length) {
+                clearTimeout(timer);
+                showScene(currentScene + 1);
+            }
+        });
+
+        document.getElementById('restart').addEventListener('click', function() {
+            clearTimeout(timer);
+            isPlaying = true;
+            document.getElementById('playPause').textContent = '⏸ Pause';
+            showScene(1);
+        });
+
+        showScene(1);
+    </script>
+</body>
+</html>

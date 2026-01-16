@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Story of Prahlada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .scene {
+            opacity: 0;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .scene-content {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .narration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 40px;
+            padding-bottom: 160px;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 50%, transparent);
+            color: white;
+            font-size: 38px;
+            line-height: 1.6;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        @keyframes rotate-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(20px) rotate(2deg); }
+        }
+
+        @keyframes expand {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        @keyframes fade {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .rotate-slow { animation: rotate-slow 30s linear infinite; }
+        .pulse { animation: pulse 6s ease-in-out infinite; }
+        .sway { animation: sway 8s ease-in-out infinite; }
+        .expand { animation: expand 8s ease-in-out infinite; }
+        .fade { animation: fade 10s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <!-- Scene 1: Demon Palace -->
+    <div class="scene active" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #1F2937 0%, #7F1D1D 100%);">
+            <svg viewBox="0 0 1200 800">
+                <rect class="fade" x="300" y="200" width="600" height="400" fill="#991B1B" stroke="#450A0A" stroke-width="8"/>
+                <polygon class="pulse" points="600,100 400,200 800,200" fill="#7F1D1D" stroke="#450A0A" stroke-width="6"/>
+                <rect x="500" y="400" width="200" height="200" fill="#450A0A"/>
+                <circle class="rotate-slow" cx="600" cy="150" r="30" fill="#DC2626" opacity="0.7"/>
+                <circle class="rotate-slow" cx="450" cy="300" r="20" fill="#DC2626" opacity="0.5"/>
+                <circle class="rotate-slow" cx="750" cy="300" r="20" fill="#DC2626" opacity="0.5"/>
+            </svg>
+            <div class="narration">In the demon realm, King Hiranyakashipu ruled with terrible power.</div>
+        </div>
+    </div>
+
+    <!-- Scene 2: The Demon King -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #7F1D1D 0%, #450A0A 100%);">
+            <svg viewBox="0 0 1200 800">
+                <polygon class="expand" points="600,200 500,500 700,500" fill="#991B1B" stroke="#DC2626" stroke-width="6"/>
+                <circle cx="550" cy="320" r="15" fill="#DC2626"/>
+                <circle cx="650" cy="320" r="15" fill="#DC2626"/>
+                <polygon class="pulse" points="550,400 600,450 650,400" fill="#7F1D1D"/>
+                <rect class="sway" x="400" y="250" width="40" height="150" fill="#B91C1C" transform="rotate(-20 420 325)"/>
+                <rect class="sway" x="760" y="250" width="40" height="150" fill="#B91C1C" transform="rotate(20 780 325)"/>
+                <polygon points="600,180 580,220 620,220" fill="#FBBF24"/>
+            </svg>
+            <div class="narration">He hated Lord Vishnu and demanded all worship him instead.</div>
+        </div>
+    </div>
+
+    <!-- Scene 3: Birth of Prahlada -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #7F1D1D 0%, #1F2937 50%, #3B82F6 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle class="pulse" cx="600" cy="400" r="150" fill="#3B82F6" opacity="0.3"/>
+                <circle class="pulse" cx="600" cy="400" r="100" fill="#60A5FA" opacity="0.5"/>
+                <circle cx="600" cy="400" r="60" fill="#93C5FD"/>
+                <path class="fade" d="M 600 340 Q 580 360 600 380 Q 620 360 600 340" fill="#1F2937"/>
+                <circle cx="585" cy="360" r="5" fill="#1F2937"/>
+                <circle cx="615" cy="360" r="5" fill="#1F2937"/>
+                <path d="M 590 375 Q 600 380 610 375" stroke="#1F2937" stroke-width="2" fill="none"/>
+            </svg>
+            <div class="narration">Into this darkness, a pure soul was born: Prince Prahlada.</div>
+        </div>
+    </div>
+
+    <!-- Scene 4: Young Prahlada's Devotion -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #1F2937 0%, #3B82F6 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle cx="600" cy="450" r="80" fill="#60A5FA"/>
+                <rect x="560" y="530" width="80" height="100" fill="#3B82F6"/>
+                <circle cx="580" cy="470" r="8" fill="#1F2937"/>
+                <circle cx="620" cy="470" r="8" fill="#1F2937"/>
+                <path class="pulse" d="M 600 350 L 600 250" stroke="#FBBF24" stroke-width="4"/>
+                <circle class="expand" cx="600" cy="230" r="40" fill="#FBBF24" opacity="0.7"/>
+                <polygon class="rotate-slow" points="600,200 580,240 620,240" fill="#FCD34D"/>
+                <path class="fade" d="M 550 520 Q 540 540 550 560" stroke="#3B82F6" stroke-width="3" fill="none"/>
+                <path class="fade" d="M 650 520 Q 660 540 650 560" stroke="#3B82F6" stroke-width="3" fill="none"/>
+            </svg>
+            <div class="narration">From his earliest days, Prahlada's heart belonged to Vishnu.</div>
+        </div>
+    </div>
+
+    <!-- Scene 5: Prayer and Meditation -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #3B82F6 0%, #60A5FA 100%);">
+            <svg viewBox="0 0 1200 800">
+                <ellipse class="pulse" cx="600" cy="500" r="100" ry="40" fill="#3B82F6" opacity="0.5"/>
+                <circle cx="600" cy="420" r="70" fill="#60A5FA"/>
+                <rect x="565" y="490" width="70" height="90" fill="#3B82F6"/>
+                <path class="sway" d="M 530 510 Q 520 530 530 550" stroke="#2563EB" stroke-width="3" fill="none"/>
+                <path class="sway" d="M 670 510 Q 680 530 670 550" stroke="#2563EB" stroke-width="3" fill="none"/>
+                <text x="600" y="300" font-size="120" fill="#FBBF24" text-anchor="middle" class="pulse">ॐ</text>
+                <circle class="fade" cx="500" cy="350" r="20" fill="#FBBF24" opacity="0.6"/>
+                <circle class="fade" cx="700" cy="350" r="20" fill="#FBBF24" opacity="0.6"/>
+            </svg>
+            <div class="narration">He meditated constantly, chanting the divine names with joy.</div>
+        </div>
+    </div>
+
+    <!-- Scene 6: Father's Rage -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #7F1D1D 0%, #991B1B 100%);">
+            <svg viewBox="0 0 1200 800">
+                <polygon class="expand" points="600,250 500,500 700,500" fill="#991B1B" stroke="#DC2626" stroke-width="8"/>
+                <circle cx="550" cy="350" r="20" fill="#DC2626"/>
+                <circle cx="650" cy="350" r="20" fill="#DC2626"/>
+                <polygon class="pulse" points="550,430 600,480 650,430" fill="#450A0A"/>
+                <path class="sway" d="M 300 400 L 450 350" stroke="#DC2626" stroke-width="8"/>
+                <path class="sway" d="M 900 400 L 750 350" stroke="#DC2626" stroke-width="8"/>
+                <circle class="rotate-slow" cx="600" cy="200" r="50" fill="#DC2626" opacity="0.5"/>
+                <circle class="rotate-slow" cx="400" cy="300" r="30" fill="#DC2626" opacity="0.4"/>
+                <circle class="rotate-slow" cx="800" cy="300" r="30" fill="#DC2626" opacity="0.4"/>
+            </svg>
+            <div class="narration">Hiranyakashipu was furious at his son's defiance.</div>
+        </div>
+    </div>
+
+    <!-- Scene 7: Poison Attempt -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #450A0A 0%, #065F46 100%);">
+            <svg viewBox="0 0 1200 800">
+                <ellipse cx="600" cy="450" rx="120" ry="80" fill="#047857" opacity="0.6"/>
+                <rect x="550" y="350" width="100" height="150" fill="#059669"/>
+                <circle cx="600" cy="380" r="40" fill="#10B981"/>
+                <circle cx="580" cy="370" r="6" fill="#1F2937"/>
+                <circle cx="620" cy="370" r="6" fill="#1F2937"/>
+                <path class="sway" d="M 450 300 Q 500 280 550 300" stroke="#10B981" stroke-width="6" fill="none"/>
+                <circle class="pulse" cx="500" cy="280" r="25" fill="#6EE7B7" opacity="0.7"/>
+                <path class="fade" d="M 500 250 Q 520 220 500 190" stroke="#10B981" stroke-width="3"/>
+                <path class="fade" d="M 500 250 Q 480 220 500 190" stroke="#10B981" stroke-width="3"/>
+            </svg>
+            <div class="narration">"Give him poison!" ordered the king. But Prahlada remained unharmed.</div>
+        </div>
+    </div>
+
+    <!-- Scene 8: Protected by Faith -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #3B82F6 0%, #10B981 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle class="expand" cx="600" cy="400" r="200" fill="#3B82F6" opacity="0.2"/>
+                <circle class="expand" cx="600" cy="400" r="150" fill="#60A5FA" opacity="0.3"/>
+                <circle class="pulse" cx="600" cy="400" r="100" fill="#93C5FD" opacity="0.5"/>
+                <circle cx="600" cy="400" r="70" fill="#60A5FA"/>
+                <rect x="565" y="470" width="70" height="90" fill="#3B82F6"/>
+                <circle cx="585" cy="420" r="8" fill="#1F2937"/>
+                <circle cx="615" cy="420" r="8" fill="#1F2937"/>
+                <path d="M 590 440 Q 600 445 610 440" stroke="#1F2937" stroke-width="2" fill="none"/>
+                <circle class="rotate-slow" cx="600" cy="300" r="60" fill="#FBBF24" opacity="0.6"/>
+            </svg>
+            <div class="narration">Divine protection shielded the faithful child.</div>
+        </div>
+    </div>
+
+    <!-- Scene 9: Fire Ordeal -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #991B1B 0%, #EA580C 100%);">
+            <svg viewBox="0 0 1200 800">
+                <polygon class="sway" points="400,600 420,400 440,600" fill="#F97316" opacity="0.8"/>
+                <polygon class="sway" points="500,600 520,350 540,600" fill="#FB923C" opacity="0.8"/>
+                <polygon class="sway" points="660,600 680,350 700,600" fill="#FB923C" opacity="0.8"/>
+                <polygon class="sway" points="760,600 780,400 800,600" fill="#F97316" opacity="0.8"/>
+                <circle class="pulse" cx="600" cy="400" r="80" fill="#60A5FA" opacity="0.8"/>
+                <circle cx="600" cy="400" r="60" fill="#93C5FD"/>
+                <rect x="570" y="460" width="60" height="80" fill="#3B82F6"/>
+                <circle cx="585" cy="420" r="6" fill="#1F2937"/>
+                <circle cx="615" cy="420" r="6" fill="#1F2937"/>
+            </svg>
+            <div class="narration">"Throw him in the fire!" But the flames could not touch him.</div>
+        </div>
+    </div>
+
+    <!-- Scene 10: Trampled by Elephants -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #78716C 0%, #1F2937 100%);">
+            <svg viewBox="0 0 1200 800">
+                <ellipse cx="350" cy="400" rx="100" ry="80" fill="#57534E"/>
+                <circle cx="350" cy="350" r="60" fill="#78716C"/>
+                <rect x="300" y="350" width="30" height="100" fill="#57534E"/>
+                <rect x="370" y="350" width="30" height="100" fill="#57534E"/>
+                <ellipse cx="850" cy="400" rx="100" ry="80" fill="#57534E"/>
+                <circle cx="850" cy="350" r="60" fill="#78716C"/>
+                <rect x="800" y="350" width="30" height="100" fill="#57534E"/>
+                <rect x="870" y="350" width="30" height="100" fill="#57534E"/>
+                <circle class="pulse" cx="600" cy="450" r="70" fill="#60A5FA"/>
+                <rect x="570" y="520" width="60" height="80" fill="#3B82F6"/>
+                <circle class="expand" cx="600" cy="350" r="100" fill="#FBBF24" opacity="0.4"/>
+            </svg>
+            <div class="narration">"Let elephants trample him!" Still, he prayed and survived.</div>
+        </div>
+    </div>
+
+    <!-- Scene 11: Thrown from Cliff -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #1F2937 0%, #0F172A 100%);">
+            <svg viewBox="0 0 1200 800">
+                <polygon points="100,600 400,200 400,600" fill="#374151"/>
+                <polygon points="200,600 400,300 400,600" fill="#4B5563"/>
+                <circle class="pulse" cx="600" cy="400" r="60" fill="#60A5FA"/>
+                <rect x="575" y="460" width="50" height="70" fill="#3B82F6"/>
+                <circle cx="590" cy="420" r="6" fill="#1F2937"/>
+                <circle cx="610" cy="420" r="6" fill="#1F2937"/>
+                <path class="fade" d="M 550 350 Q 600 250 650 350" stroke="#3B82F6" stroke-width="4" fill="none"/>
+                <circle class="expand" cx="600" cy="400" r="120" fill="#FBBF24" opacity="0.3"/>
+                <path class="sway" d="M 300 150 L 320 180" stroke="#DC2626" stroke-width="4"/>
+            </svg>
+            <div class="narration">"Hurl him from the mountain!" Yet divine hands caught him.</div>
+        </div>
+    </div>
+
+    <!-- Scene 12: Unshaken Devotion -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #3B82F6 0%, #8B5CF6 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle cx="600" cy="420" r="90" fill="#60A5FA"/>
+                <rect x="560" y="510" width="80" height="100" fill="#3B82F6"/>
+                <circle cx="580" cy="440" r="8" fill="#1F2937"/>
+                <circle cx="620" cy="440" r="8" fill="#1F2937"/>
+                <path d="M 585 465 Q 600 470 615 465" stroke="#1F2937" stroke-width="3" fill="none"/>
+                <path class="pulse" d="M 550 500 Q 540 520 550 540" stroke="#2563EB" stroke-width="4" fill="none"/>
+                <path class="pulse" d="M 650 500 Q 660 520 650 540" stroke="#2563EB" stroke-width="4" fill="none"/>
+                <circle class="expand" cx="600" cy="320" r="80" fill="#FBBF24" opacity="0.5"/>
+                <circle class="rotate-slow" cx="600" cy="320" r="100" fill="#FCD34D" opacity="0.3"/>
+                <text x="600" y="280" font-size="60" fill="#FBBF24" text-anchor="middle" class="fade">ॐ</text>
+            </svg>
+            <div class="narration">Through every trial, Prahlada's faith never wavered.</div>
+        </div>
+    </div>
+
+    <!-- Scene 13: The King's Final Challenge -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #7F1D1D 0%, #1F2937 100%);">
+            <svg viewBox="0 0 1200 800">
+                <polygon class="pulse" points="300,250 250,500 350,500" fill="#991B1B"/>
+                <circle cx="275" cy="350" r="15" fill="#DC2626"/>
+                <circle cx="325" cy="350" r="15" fill="#DC2626"/>
+                <rect x="250" y="500" width="100" height="100" fill="#7F1D1D"/>
+                <circle cx="750" cy="420" r="70" fill="#60A5FA"/>
+                <rect x="720" y="490" width="60" height="80" fill="#3B82F6"/>
+                <path class="sway" d="M 400 400 L 650 400" stroke="#DC2626" stroke-width="6"/>
+                <polygon class="fade" points="420,380 420,420 450,400" fill="#DC2626"/>
+            </svg>
+            <div class="narration">Enraged, the king demanded: "Where is your Vishnu?"</div>
+        </div>
+    </div>
+
+    <!-- Scene 14: The Sacred Pillar -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #1F2937 0%, #3B82F6 100%);">
+            <svg viewBox="0 0 1200 800">
+                <rect class="pulse" x="550" y="150" width="100" height="500" fill="#9CA3AF" stroke="#6B7280" stroke-width="6"/>
+                <rect x="540" y="140" width="120" height="30" fill="#D1D5DB"/>
+                <rect x="540" y="650" width="120" height="30" fill="#D1D5DB"/>
+                <circle class="fade" cx="600" cy="300" r="20" fill="#FBBF24" opacity="0.6"/>
+                <circle class="fade" cx="600" cy="400" r="20" fill="#FBBF24" opacity="0.6"/>
+                <circle class="fade" cx="600" cy="500" r="20" fill="#FBBF24" opacity="0.6"/>
+                <circle class="expand" cx="600" cy="400" r="150" fill="#3B82F6" opacity="0.2"/>
+                <circle cx="800" cy="450" r="60" fill="#60A5FA"/>
+                <rect x="775" y="510" width="50" height="70" fill="#3B82F6"/>
+            </svg>
+            <div class="narration">"Is He in this pillar?" asked Hiranyakashipu mockingly.</div>
+        </div>
+    </div>
+
+    <!-- Scene 15: Prahlada's Answer -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #3B82F6 0%, #FBBF24 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle class="expand" cx="600" cy="400" r="180" fill="#60A5FA" opacity="0.3"/>
+                <circle class="expand" cx="600" cy="400" r="130" fill="#93C5FD" opacity="0.4"/>
+                <circle cx="600" cy="400" r="80" fill="#60A5FA"/>
+                <rect x="565" y="480" width="70" height="90" fill="#3B82F6"/>
+                <circle cx="585" cy="420" r="8" fill="#1F2937"/>
+                <circle cx="615" cy="420" r="8" fill="#1F2937"/>
+                <path d="M 590 445 Q 600 450 610 445" stroke="#1F2937" stroke-width="3" fill="none"/>
+                <circle class="pulse" cx="600" cy="300" r="70" fill="#FBBF24" opacity="0.7"/>
+                <text x="600" y="260" font-size="80" fill="#FCD34D" text-anchor="middle" class="rotate-slow">ॐ</text>
+            </svg>
+            <div class="narration">"Yes, Father," said Prahlada calmly. "He is everywhere."</div>
+        </div>
+    </div>
+
+    <!-- Scene 16: The Pillar Struck -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #1F2937 0%, #7F1D1D 100%);">
+            <svg viewBox="0 0 1200 800">
+                <rect class="expand" x="550" y="150" width="100" height="500" fill="#9CA3AF" stroke="#DC2626" stroke-width="8"/>
+                <path class="pulse" d="M 400 300 L 530 350" stroke="#DC2626" stroke-width="12"/>
+                <circle cx="420" cy="310" r="30" fill="#991B1B"/>
+                <polygon class="fade" points="530,330 530,370 560,350" fill="#FCD34D"/>
+                <polygon class="fade" points="560,340 560,360 580,350" fill="#FCD34D"/>
+                <line class="pulse" x1="575" y1="200" x2="625" y2="250" stroke="#FBBF24" stroke-width="4"/>
+                <line class="pulse" x1="575" y1="400" x2="625" y2="450" stroke="#FBBF24" stroke-width="4"/>
+                <line class="pulse" x1="575" y1="600" x2="625" y2="650" stroke="#FBBF24" stroke-width="4"/>
+            </svg>
+            <div class="narration">The furious king struck the pillar with his mace.</div>
+        </div>
+    </div>
+
+    <!-- Scene 17: The Pillar Breaks -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);">
+            <svg viewBox="0 0 1200 800">
+                <rect class="sway" x="480" y="150" width="80" height="500" fill="#9CA3AF" opacity="0.6" transform="rotate(-15 520 400)"/>
+                <rect class="sway" x="640" y="150" width="80" height="500" fill="#9CA3AF" opacity="0.6" transform="rotate(15 680 400)"/>
+                <circle class="expand" cx="600" cy="400" r="200" fill="#FBBF24" opacity="0.5"/>
+                <circle class="expand" cx="600" cy="400" r="150" fill="#FCD34D" opacity="0.6"/>
+                <circle class="pulse" cx="600" cy="400" r="100" fill="#FDE047" opacity="0.8"/>
+                <polygon class="fade" points="580,250 600,200 620,250" fill="#F59E0B"/>
+                <polygon class="fade" points="580,550 600,600 620,550" fill="#F59E0B"/>
+                <polygon class="fade" points="450,380 400,400 450,420" fill="#F59E0B"/>
+                <polygon class="fade" points="750,380 800,400 750,420" fill="#F59E0B"/>
+            </svg>
+            <div class="narration">A tremendous sound shook the palace as the pillar split open!</div>
+        </div>
+    </div>
+
+    <!-- Scene 18: Narasimha Emerges -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #FBBF24 0%, #3B82F6 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle class="expand" cx="600" cy="350" r="120" fill="#F59E0B"/>
+                <polygon points="500,280 520,250 540,280" fill="#D97706"/>
+                <polygon points="540,270 560,240 580,270" fill="#D97706"/>
+                <polygon points="620,270 640,240 660,270" fill="#D97706"/>
+                <polygon points="660,280 680,250 700,280" fill="#D97706"/>
+                <circle cx="570" cy="330" r="12" fill="#7C2D12"/>
+                <circle cx="630" cy="330" r="12" fill="#7C2D12"/>
+                <polygon class="pulse" points="580,370 600,390 620,370" fill="#450A0A"/>
+                <rect x="560" y="470" width="80" height="150" fill="#F59E0B"/>
+                <rect class="sway" x="520" y="480" width="40" height="120" fill="#D97706"/>
+                <rect class="sway" x="640" y="480" width="40" height="120" fill="#D97706"/>
+                <circle class="expand" cx="600" cy="400" r="250" fill="#3B82F6" opacity="0.3"/>
+            </svg>
+            <div class="narration">Lord Narasimha appeared, half-lion and half-man!</div>
+        </div>
+    </div>
+
+    <!-- Scene 19: Divine Protection -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #3B82F6 0%, #FBBF24 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle class="pulse" cx="450" cy="350" r="100" fill="#F59E0B"/>
+                <polygon points="380,300 390,270 400,300" fill="#D97706"/>
+                <polygon points="410,290 420,260 430,290" fill="#D97706"/>
+                <polygon points="470,290 480,260 490,290" fill="#D97706"/>
+                <polygon points="500,300 510,270 520,300" fill="#D97706"/>
+                <circle cx="430" cy="340" r="10" fill="#7C2D12"/>
+                <circle cx="470" cy="340" r="10" fill="#7C2D12"/>
+                <circle cx="700" cy="420" r="70" fill="#60A5FA"/>
+                <rect x="670" y="490" width="60" height="80" fill="#3B82F6"/>
+                <circle cx="690" cy="440" r="7" fill="#1F2937"/>
+                <circle cx="710" cy="440" r="7" fill="#1F2937"/>
+                <path class="pulse" d="M 550 400 Q 600 380 650 420" stroke="#FBBF24" stroke-width="6" fill="none"/>
+                <circle class="expand" cx="600" cy="400" r="200" fill="#FBBF24" opacity="0.2"/>
+            </svg>
+            <div class="narration">The Lord protected His devotee and restored cosmic order.</div>
+        </div>
+    </div>
+
+    <!-- Scene 20: Victory of Faith -->
+    <div class="scene" data-duration="6000">
+        <div class="scene-content" style="background: linear-gradient(135deg, #3B82F6 0%, #FBBF24 50%, #60A5FA 100%);">
+            <svg viewBox="0 0 1200 800">
+                <circle class="expand" cx="600" cy="400" r="250" fill="#FBBF24" opacity="0.3"/>
+                <circle class="expand" cx="600" cy="400" r="180" fill="#FCD34D" opacity="0.4"/>
+                <circle class="pulse" cx="600" cy="400" r="120" fill="#60A5FA" opacity="0.5"/>
+                <circle cx="600" cy="400" r="80" fill="#93C5FD"/>
+                <rect x="565" y="480" width="70" height="90" fill="#3B82F6"/>
+                <circle cx="585" cy="420" r="8" fill="#1F2937"/>
+                <circle cx="615" cy="420" r="8" fill="#1F2937"/>
+                <path d="M 590 445 Q 600 450 610 445" stroke="#1F2937" stroke-width="3" fill="none"/>
+                <text x="600" y="280" font-size="100" fill="#FBBF24" text-anchor="middle" class="pulse">ॐ</text>
+                <circle class="rotate-slow" cx="400" cy="300" r="30" fill="#FCD34D" opacity="0.6"/>
+                <circle class="rotate-slow" cx="800" cy="300" r="30" fill="#FCD34D" opacity="0.6"/>
+                <circle class="rotate-slow" cx="500" cy="550" r="25" fill="#FCD34D" opacity="0.6"/>
+                <circle class="rotate-slow" cx="700" cy="550" r="25" fill="#FCD34D" opacity="0.6"/>
+            </svg>
+            <div class="narration">Unwavering devotion triumphs over all darkness. Faith protects the faithful.</div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">20</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        const sceneDurations = [6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6, 6];
+        let currentScene = 1;
+        let isPlaying = true;
+        let timer = null;
+
+        function showScene(n) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.querySelector('.scene[data-duration]:nth-of-type(' + n + ')').classList.add('active');
+            document.getElementById('current').textContent = n;
+            currentScene = n;
+            updateButtons();
+
+            if (isPlaying && n < sceneDurations.length) {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    if (currentScene < sceneDurations.length) {
+                        showScene(currentScene + 1);
+                    }
+                }, sceneDurations[n - 1] * 1000);
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prev').disabled = currentScene === 1;
+            document.getElementById('next').disabled = currentScene === sceneDurations.length;
+        }
+
+        document.getElementById('playPause').addEventListener('click', function() {
+            isPlaying = !isPlaying;
+            this.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+            if (isPlaying && currentScene < sceneDurations.length) {
+                showScene(currentScene);
+            } else {
+                clearTimeout(timer);
+            }
+        });
+
+        document.getElementById('prev').addEventListener('click', function() {
+            if (currentScene > 1) {
+                clearTimeout(timer);
+                showScene(currentScene - 1);
+            }
+        });
+
+        document.getElementById('next').addEventListener('click', function() {
+            if (currentScene < sceneDurations.length) {
+                clearTimeout(timer);
+                showScene(currentScene + 1);
+            }
+        });
+
+        document.getElementById('restart').addEventListener('click', function() {
+            clearTimeout(timer);
+            isPlaying = true;
+            document.getElementById('playPause').textContent = '⏸ Pause';
+            showScene(1);
+        });
+
+        showScene(1);
+    </script>
+</body>
+</html>

@@ -1,0 +1,1562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karkati's Secret Power - A Story of Mind and Wisdom</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .story-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .scene-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .narration {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 50%, transparent);
+            padding: 80px 120px 160px 120px;
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.8;
+            text-align: center;
+            text-shadow: 3px 3px 12px rgba(0,0,0,1);
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .control-btn:disabled:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(0);
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        .title {
+            position: fixed;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.9);
+            font-size: 24px;
+            z-index: 50;
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-weight: 300;
+        }
+
+        .scene-number {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            z-index: 50;
+            letter-spacing: 2px;
+        }
+
+        /* Scene 1: Dark Forest Opening */
+        .dark-forest-bg {
+            background: linear-gradient(to bottom,
+                #134E4A 0%,
+                #0F766E 30%,
+                #115E59 60%,
+                #0A2F2B 100%);
+        }
+
+        .forest-tree {
+            position: absolute;
+            bottom: 0;
+            border-left: 30px solid transparent;
+            border-right: 30px solid transparent;
+            border-bottom: 300px solid #134E4A;
+            opacity: 0.6;
+            animation: treeFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes treeFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(2deg); }
+        }
+
+        .mystical-fog {
+            position: absolute;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, rgba(15,118,110,0.4), transparent);
+            animation: fogDrift 20s ease-in-out infinite;
+        }
+
+        @keyframes fogDrift {
+            0%, 100% { opacity: 0.6; transform: translateX(0); }
+            50% { opacity: 0.3; transform: translateX(30px); }
+        }
+
+        /* Scene 2: Karkati Introduction - Weak and Small */
+        .weakness-bg {
+            background: linear-gradient(to bottom,
+                #581C87 0%,
+                #6B21A8 50%,
+                #134E4A 100%);
+        }
+
+        .weak-pulse {
+            animation: weakPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes weakPulse {
+            0%, 100% { opacity: 0.4; transform: scale(0.9); }
+            50% { opacity: 0.6; transform: scale(1); }
+        }
+
+        /* Scene 3: Hunger Visualization */
+        .hunger-bg {
+            background: radial-gradient(circle at center,
+                #7F1D1D 0%,
+                #991B1B 40%,
+                #581C87 80%,
+                #1A202C 100%);
+        }
+
+        .hunger-wave {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #DC2626;
+            animation: hungerPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes hungerPulse {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            50% { transform: scale(1.2); opacity: 0.3; }
+            100% { transform: scale(0.8); opacity: 0.8; }
+        }
+
+        /* Scene 4: Wandering into Sacred Forest */
+        .transition-forest-bg {
+            background: linear-gradient(to bottom,
+                #134E4A 0%,
+                #059669 50%,
+                #F59E0B 100%);
+        }
+
+        .light-beam {
+            position: absolute;
+            width: 100px;
+            height: 400px;
+            background: linear-gradient(to bottom, rgba(252,211,77,0.3), transparent);
+            animation: lightShimmer 8s ease-in-out infinite;
+        }
+
+        @keyframes lightShimmer {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.7; }
+        }
+
+        /* Scene 5: Seeing the Sages */
+        .sages-meditation-bg {
+            background: linear-gradient(135deg,
+                #F59E0B 0%,
+                #D97706 50%,
+                #92400E 100%);
+        }
+
+        .sage-aura {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(252,211,77,0.6) 0%, transparent 70%);
+            animation: auraGlow 5s ease-in-out infinite;
+        }
+
+        @keyframes auraGlow {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 0.8; }
+        }
+
+        /* Scene 6: Karkati's Question */
+        .question-bg {
+            background: radial-gradient(circle at center,
+                #7C3AED 0%,
+                #6D28D9 50%,
+                #4C1D95 100%);
+        }
+
+        .question-mark {
+            animation: questionFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes questionFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .thought-bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(124,58,237,0.3);
+            border: 2px solid rgba(167,139,250,0.5);
+            animation: bubbleRise 8s ease-in-out infinite;
+        }
+
+        @keyframes bubbleRise {
+            0% { transform: translateY(0) scale(1); opacity: 0.6; }
+            50% { transform: translateY(-30px) scale(1.1); opacity: 0.9; }
+            100% { transform: translateY(0) scale(1); opacity: 0.6; }
+        }
+
+        /* Scene 7: Watching and Learning */
+        .observation-bg {
+            background: linear-gradient(to bottom,
+                #D97706 0%,
+                #92400E 50%,
+                #451A03 100%);
+        }
+
+        .watching-eye {
+            animation: eyeBlink 10s ease-in-out infinite;
+        }
+
+        @keyframes eyeBlink {
+            0%, 48%, 52%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .time-indicator {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(251,191,36,0.4) 0%, transparent 70%);
+            animation: timePass 12s linear infinite;
+        }
+
+        @keyframes timePass {
+            from { transform: rotate(0deg) translateX(150px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(150px) rotate(-360deg); }
+        }
+
+        /* Scene 8: The Idea Strikes */
+        .eureka-bg {
+            background: radial-gradient(circle at center,
+                #FCD34D 0%,
+                #F59E0B 30%,
+                #7C3AED 70%,
+                #1A202C 100%);
+        }
+
+        .spark {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(3); }
+        }
+
+        .lightbulb-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(252,211,77,0.8) 0%, transparent 60%);
+            animation: ideaBurst 3s ease-out forwards;
+        }
+
+        @keyframes ideaBurst {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.7; }
+        }
+
+        /* Scene 9: Beginning the Practice */
+        .meditation-start-bg {
+            background: linear-gradient(to bottom,
+                #6D28D9 0%,
+                #5B21B6 50%,
+                #4C1D95 100%);
+        }
+
+        .meditation-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(167,139,250,0.5);
+            animation: meditationRipple 6s ease-out infinite;
+        }
+
+        @keyframes meditationRipple {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Scene 10: Imagining the Feast */
+        .imagination-bg {
+            background: radial-gradient(circle at center,
+                #DB2777 0%,
+                #BE185D 30%,
+                #7C3AED 60%,
+                #4C1D95 100%);
+        }
+
+        .food-geometry {
+            animation: foodAppear 8s ease-in-out infinite;
+        }
+
+        @keyframes foodAppear {
+            0% { opacity: 0; transform: scale(0) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+            100% { opacity: 0; transform: scale(0) rotate(360deg); }
+        }
+
+        .magical-sparkle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: #FCD34D;
+            border-radius: 50%;
+            animation: magicFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes magicFloat {
+            0%, 100% { transform: translateY(0); opacity: 0; }
+            50% { transform: translateY(-100px); opacity: 1; }
+        }
+
+        /* Scene 11: The Miracle Happens */
+        .miracle-bg {
+            background: linear-gradient(to bottom,
+                #F59E0B 0%,
+                #D97706 50%,
+                #7C3AED 100%);
+        }
+
+        .satisfaction-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(252,211,77,0.6) 0%, transparent 70%);
+            animation: miracleGrow 6s ease-out forwards;
+        }
+
+        @keyframes miracleGrow {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        /* Scene 12: Growing Stronger */
+        .transformation-bg {
+            background: linear-gradient(135deg,
+                #F59E0B 0%,
+                #FCD34D 50%,
+                #F59E0B 100%);
+        }
+
+        .strength-ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 4px solid rgba(245,158,11,0.6);
+            animation: strengthGrow 10s ease-in-out forwards;
+        }
+
+        @keyframes strengthGrow {
+            0% { transform: scale(0.5); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 1; }
+        }
+
+        /* Scene 13: Transformation Complete */
+        .power-complete-bg {
+            background: radial-gradient(circle at center,
+                #FCD34D 0%,
+                #F59E0B 40%,
+                #D97706 80%,
+                #92400E 100%);
+        }
+
+        .triumph-aura {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(252,211,77,0.8) 0%, transparent 70%);
+            animation: triumphPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes triumphPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.4); opacity: 1; }
+        }
+
+        /* Scene 14: Ego Rising */
+        .ego-bg {
+            background: linear-gradient(to bottom,
+                #F59E0B 0%,
+                #7F1D1D 50%,
+                #1A202C 100%);
+        }
+
+        .shadow-ego {
+            position: absolute;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            animation: shadowGrow 10s ease-out forwards;
+        }
+
+        @keyframes shadowGrow {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(2.5); opacity: 0.9; }
+        }
+
+        .pride-symbol {
+            position: absolute;
+            border: 3px solid #7F1D1D;
+            animation: prideInflate 8s ease-in-out infinite;
+        }
+
+        @keyframes prideInflate {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.3) rotate(180deg); }
+        }
+
+        /* Scene 15: Causing Trouble */
+        .chaos-bg {
+            background: radial-gradient(circle at center,
+                #DC2626 0%,
+                #7F1D1D 40%,
+                #1A202C 100%);
+        }
+
+        .chaos-burst {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: rgba(220,38,38,0.4);
+            animation: chaosPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes chaosPulse {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1.5) rotate(180deg); opacity: 0.8; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        /* Scene 16: Lord Indra Appears */
+        .divine-bg {
+            background: linear-gradient(to bottom,
+                #3B82F6 0%,
+                #2563EB 30%,
+                #1E3A8A 70%,
+                #1A202C 100%);
+        }
+
+        .lightning {
+            position: absolute;
+            width: 4px;
+            background: linear-gradient(to bottom, #FCD34D, #F59E0B, transparent);
+            animation: lightningStrike 4s ease-in-out infinite;
+        }
+
+        @keyframes lightningStrike {
+            0%, 90%, 100% { opacity: 0; }
+            92%, 96% { opacity: 1; }
+        }
+
+        .divine-aura {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(59,130,246,0.6) 0%, transparent 70%);
+            animation: divinePresence 6s ease-in-out infinite;
+        }
+
+        @keyframes divinePresence {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Scene 17: Indra's Wisdom Teaching */
+        .teaching-bg {
+            background: linear-gradient(135deg,
+                #3B82F6 0%,
+                #7C3AED 50%,
+                #1E3A8A 100%);
+        }
+
+        .balance-scale {
+            animation: scaleBalance 8s ease-in-out infinite;
+        }
+
+        @keyframes scaleBalance {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .wisdom-wave {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid rgba(124,58,237,0.5);
+            animation: wisdomRipple 6s ease-out infinite;
+        }
+
+        @keyframes wisdomRipple {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+
+        /* Scene 18: The Revelation Moment */
+        .revelation-bg {
+            background: linear-gradient(to right,
+                #7C3AED 0%,
+                #1A202C 50%,
+                #F59E0B 100%);
+        }
+
+        .mirror-effect {
+            animation: mirrorFlip 10s ease-in-out infinite;
+        }
+
+        @keyframes mirrorFlip {
+            0%, 100% { transform: scaleX(1); }
+            50% { transform: scaleX(-1); }
+        }
+
+        .realization-glow {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(124,58,237,0.7) 0%, transparent 70%);
+            animation: realizationPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes realizationPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Scene 19: Karkati's Choice and Transformation */
+        .humility-bg {
+            background: linear-gradient(to bottom,
+                #1E3A8A 0%,
+                #7C3AED 50%,
+                #F3F4F6 100%);
+        }
+
+        .ego-dissolve {
+            animation: dissolve 8s ease-out forwards;
+        }
+
+        @keyframes dissolve {
+            0% { opacity: 1; transform: scale(1); }
+            100% { opacity: 0; transform: scale(0.3); }
+        }
+
+        .heart-open {
+            position: absolute;
+            animation: heartExpand 6s ease-out forwards;
+        }
+
+        @keyframes heartExpand {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.9; }
+        }
+
+        /* Scene 20: Closing - Wisdom Achieved */
+        .wisdom-complete-bg {
+            background: radial-gradient(circle at center,
+                #F3F4F6 0%,
+                #FCD34D 30%,
+                #7C3AED 60%,
+                #1A202C 100%);
+        }
+
+        .mandala-rotate {
+            animation: mandalaSpin 20s linear infinite;
+        }
+
+        @keyframes mandalaSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .helping-glow {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(252,211,77,0.5) 0%, transparent 70%);
+            animation: compassionGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes compassionGlow {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        .balance-complete {
+            animation: balancePeace 12s ease-in-out infinite;
+        }
+
+        @keyframes balancePeace {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="title">Karkati's Secret Power</div>
+    <div class="scene-number" id="sceneTitle">Scene 1: Dark Forest</div>
+
+    <div class="story-container">
+        <!-- Scene 1: Opening - Dark Forest -->
+        <div class="scene active" data-scene="1" data-duration="6000">
+            <div class="scene-background dark-forest-bg">
+                <div class="forest-tree" style="left: 10%; bottom: 0;"></div>
+                <div class="forest-tree" style="left: 25%; bottom: 0; animation-delay: 2s;"></div>
+                <div class="forest-tree" style="left: 40%; bottom: 0; animation-delay: 4s;"></div>
+                <div class="forest-tree" style="left: 60%; bottom: 0; animation-delay: 1s;"></div>
+                <div class="forest-tree" style="left: 75%; bottom: 0; animation-delay: 3s;"></div>
+                <div class="forest-tree" style="left: 90%; bottom: 0; animation-delay: 5s;"></div>
+                <div class="mystical-fog" style="bottom: 150px;"></div>
+                <div class="mystical-fog" style="bottom: 50px; animation-delay: 5s;"></div>
+            </div>
+            <div class="narration">
+                Long ago, there lived a demoness named Karkati.
+            </div>
+        </div>
+
+        <!-- Scene 2: Karkati Introduction -->
+        <div class="scene" data-scene="2" data-duration="6000">
+            <div class="scene-background weakness-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Small, weak Karkati figure -->
+                    <g transform="translate(500, 350)" class="weak-pulse">
+                        <ellipse cx="0" cy="30" rx="35" ry="50" fill="#581C87" opacity="0.7"/>
+                        <circle cx="0" cy="0" r="28" fill="#6B21A8" opacity="0.8"/>
+                        <line x1="0" y1="30" x2="-25" y2="80" stroke="#581C87" stroke-width="5" opacity="0.6"/>
+                        <line x1="0" y1="30" x2="25" y2="80" stroke="#581C87" stroke-width="5" opacity="0.6"/>
+                        <line x1="0" y1="80" x2="-15" y2="130" stroke="#581C87" stroke-width="5" opacity="0.6"/>
+                        <line x1="0" y1="80" x2="15" y2="130" stroke="#581C87" stroke-width="5" opacity="0.6"/>
+                    </g>
+                    <!-- Comparison: larger, stronger demon silhouettes in background -->
+                    <g transform="translate(300, 300)" opacity="0.3">
+                        <ellipse cx="0" cy="40" rx="55" ry="75" fill="#991B1B"/>
+                        <circle cx="0" cy="0" r="45" fill="#7F1D1D"/>
+                    </g>
+                    <g transform="translate(700, 300)" opacity="0.3">
+                        <ellipse cx="0" cy="40" rx="55" ry="75" fill="#991B1B"/>
+                        <circle cx="0" cy="0" r="45" fill="#7F1D1D"/>
+                    </g>
+                </svg>
+            </div>
+            <div class="narration">
+                She was small and weak compared to other demons. While others were strong, Karkati was frail and often hungry.
+            </div>
+        </div>
+
+        <!-- Scene 3: Karkati's Hunger -->
+        <div class="scene" data-scene="3" data-duration="6000">
+            <div class="scene-background hunger-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati in center with hunger visualization -->
+                    <g transform="translate(500, 300)">
+                        <ellipse cx="0" cy="30" rx="35" ry="50" fill="#581C87" opacity="0.6"/>
+                        <circle cx="0" cy="0" r="28" fill="#6B21A8" opacity="0.7"/>
+                        <!-- Empty stomach representation -->
+                        <circle cx="0" cy="30" r="15" fill="none" stroke="#DC2626" stroke-width="3" stroke-dasharray="5,5"/>
+                    </g>
+                    <!-- Other demons chasing her away -->
+                    <g transform="translate(250, 280)" opacity="0.5">
+                        <polygon points="0,0 15,-10 30,0 15,10" fill="#991B1B"/>
+                    </g>
+                    <g transform="translate(750, 280)" opacity="0.5">
+                        <polygon points="0,0 -15,-10 -30,0 -15,10" fill="#991B1B"/>
+                    </g>
+                </svg>
+                <div class="hunger-wave" style="top: 40%; left: 40%;"></div>
+                <div class="hunger-wave" style="top: 40%; left: 40%; animation-delay: 1.5s;"></div>
+                <div class="hunger-wave" style="top: 40%; left: 40%; animation-delay: 3s;"></div>
+            </div>
+            <div class="narration">
+                She was tormented by terrible hunger but had little strength to hunt. Other demons would chase her away.
+            </div>
+        </div>
+
+        <!-- Scene 4: Wandering into Sacred Forest -->
+        <div class="scene" data-scene="4" data-duration="6000">
+            <div class="scene-background transition-forest-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Path from dark to light -->
+                    <path d="M 0,400 Q 250,350 500,300 T 1000,200" fill="none" stroke="#059669" stroke-width="8" opacity="0.4"/>
+                    <!-- Karkati walking on path -->
+                    <g transform="translate(450, 290)">
+                        <ellipse cx="0" cy="30" rx="35" ry="50" fill="#581C87"/>
+                        <circle cx="0" cy="0" r="28" fill="#6B21A8"/>
+                        <line x1="0" y1="80" x2="-15" y2="130" stroke="#581C87" stroke-width="5"/>
+                        <line x1="0" y1="80" x2="15" y2="130" stroke="#581C87" stroke-width="5"/>
+                    </g>
+                    <!-- Trees transitioning from dark to light -->
+                    <polygon points="150,550 175,450 200,550" fill="#134E4A" opacity="0.6"/>
+                    <polygon points="700,550 725,350 750,550" fill="#059669" opacity="0.5"/>
+                    <polygon points="850,550 875,300 900,550" fill="#F59E0B" opacity="0.4"/>
+                </svg>
+                <div class="light-beam" style="right: 20%; top: 0; animation-delay: 1s;"></div>
+                <div class="light-beam" style="right: 30%; top: 0; animation-delay: 3s;"></div>
+                <div class="light-beam" style="right: 40%; top: 0; animation-delay: 2s;"></div>
+            </div>
+            <div class="narration">
+                One day, desperately hungry, Karkati wandered into a sacred forest.
+            </div>
+        </div>
+
+        <!-- Scene 5: Seeing the Sages -->
+        <div class="scene" data-scene="5" data-duration="6000">
+            <div class="scene-background sages-meditation-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three sages in meditation -->
+                    <g transform="translate(300, 320)">
+                        <ellipse cx="0" cy="40" rx="45" ry="55" fill="#8B4513"/>
+                        <circle cx="0" cy="0" r="38" fill="#A0522D"/>
+                        <circle cx="0" cy="-10" r="10" fill="#FCD34D"/>
+                        <path d="M -30,40 Q 0,60 30,40" fill="none" stroke="#8B4513" stroke-width="6"/>
+                    </g>
+                    <g transform="translate(500, 340)">
+                        <ellipse cx="0" cy="40" rx="45" ry="55" fill="#8B4513"/>
+                        <circle cx="0" cy="0" r="38" fill="#A0522D"/>
+                        <circle cx="0" cy="-10" r="10" fill="#FCD34D"/>
+                        <path d="M -30,40 Q 0,60 30,40" fill="none" stroke="#8B4513" stroke-width="6"/>
+                    </g>
+                    <g transform="translate(700, 320)">
+                        <ellipse cx="0" cy="40" rx="45" ry="55" fill="#8B4513"/>
+                        <circle cx="0" cy="0" r="38" fill="#A0522D"/>
+                        <circle cx="0" cy="-10" r="10" fill="#FCD34D"/>
+                        <path d="M -30,40 Q 0,60 30,40" fill="none" stroke="#8B4513" stroke-width="6"/>
+                    </g>
+                    <!-- Karkati observing from side -->
+                    <g transform="translate(150, 400)">
+                        <circle cx="0" cy="0" r="25" fill="#6B21A8" opacity="0.7"/>
+                        <ellipse cx="0" cy="25" rx="30" ry="40" fill="#581C87" opacity="0.7"/>
+                    </g>
+                </svg>
+                <div class="sage-aura" style="top: 35%; left: 23%;"></div>
+                <div class="sage-aura" style="top: 38%; left: 43%; animation-delay: 1.5s;"></div>
+                <div class="sage-aura" style="top: 35%; left: 63%; animation-delay: 3s;"></div>
+            </div>
+            <div class="narration">
+                There she saw great sages meditating. They barely ate, yet looked so strong and peaceful!
+            </div>
+        </div>
+
+        <!-- Scene 6: Karkati's Question -->
+        <div class="scene" data-scene="6" data-duration="6000">
+            <div class="scene-background question-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati with thought process -->
+                    <g transform="translate(400, 350)">
+                        <circle cx="0" cy="0" r="30" fill="#6B21A8"/>
+                        <ellipse cx="0" cy="30" rx="35" ry="50" fill="#581C87"/>
+                    </g>
+                    <!-- Large question mark -->
+                    <g transform="translate(600, 250)" class="question-mark">
+                        <path d="M 0,0 Q 40,-40 0,-80 T -40,-120" fill="none" stroke="#A78BFA" stroke-width="12" stroke-linecap="round"/>
+                        <circle cx="0" cy="30" r="8" fill="#A78BFA"/>
+                    </g>
+                    <!-- Thought connection -->
+                    <line x1="430" y1="330" x2="570" y2="270" stroke="#A78BFA" stroke-width="2" stroke-dasharray="5,5" opacity="0.6"/>
+                </svg>
+                <div class="thought-bubble" style="top: 25%; left: 45%; width: 80px; height: 80px;"></div>
+                <div class="thought-bubble" style="top: 30%; left: 52%; width: 60px; height: 60px; animation-delay: 2s;"></div>
+                <div class="thought-bubble" style="top: 20%; left: 58%; width: 100px; height: 100px; animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                'What is their secret?' she wondered.
+            </div>
+        </div>
+
+        <!-- Scene 7: Watching and Learning -->
+        <div class="scene" data-scene="7" data-duration="6000">
+            <div class="scene-background observation-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Watching eye (Karkati's perspective) -->
+                    <g transform="translate(500, 300)" class="watching-eye">
+                        <ellipse cx="0" cy="0" rx="80" ry="50" fill="none" stroke="#F59E0B" stroke-width="3"/>
+                        <circle cx="0" cy="0" r="30" fill="#FBBF24"/>
+                        <circle cx="0" cy="0" r="15" fill="#92400E"/>
+                    </g>
+                    <!-- Sages in meditation (smaller, being observed) -->
+                    <g transform="translate(250, 450) scale(0.6)" opacity="0.7">
+                        <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                        <circle cx="0" cy="-10" r="8" fill="#FCD34D"/>
+                    </g>
+                    <g transform="translate(500, 470) scale(0.6)" opacity="0.7">
+                        <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                        <circle cx="0" cy="-10" r="8" fill="#FCD34D"/>
+                    </g>
+                    <g transform="translate(750, 450) scale(0.6)" opacity="0.7">
+                        <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                        <circle cx="0" cy="-10" r="8" fill="#FCD34D"/>
+                    </g>
+                    <!-- Day/night indicator -->
+                    <circle cx="150" cy="150" r="40" fill="#FBBF24" opacity="0.6">
+                        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="8s" repeatCount="indefinite"/>
+                    </circle>
+                    <circle cx="850" cy="150" r="35" fill="#E5E7EB" opacity="0.3">
+                        <animate attributeName="opacity" values="0.3;0.7;0.3" dur="8s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+                <div class="time-indicator" style="top: 50%; left: 50%;"></div>
+            </div>
+            <div class="narration">
+                Being clever, Karkati watched them carefully. They sat very still, yet radiated power.
+            </div>
+        </div>
+
+        <!-- Scene 8: The Idea Strikes -->
+        <div class="scene" data-scene="8" data-duration="6000">
+            <div class="scene-background eureka-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati with realization -->
+                    <g transform="translate(400, 400)">
+                        <circle cx="0" cy="0" r="32" fill="#6B21A8"/>
+                        <ellipse cx="0" cy="35" rx="38" ry="52" fill="#581C87"/>
+                    </g>
+                    <!-- Lightbulb symbol -->
+                    <g transform="translate(600, 280)">
+                        <circle cx="0" cy="-30" r="50" fill="none" stroke="#FCD34D" stroke-width="6"/>
+                        <rect x="-20" y="20" width="40" height="30" fill="#F59E0B" opacity="0.8"/>
+                        <path d="M -30,-30 L -50,-60 M 0,-80 L 0,-110 M 30,-30 L 50,-60" stroke="#FBBF24" stroke-width="4" stroke-linecap="round"/>
+                    </g>
+                </svg>
+                <div class="lightbulb-glow" style="top: 35%; left: 53%;"></div>
+                <div id="sparks"></div>
+            </div>
+            <div class="narration">
+                Karkati had an idea: 'What if I IMAGINE eating a feast? What if I imagine being completely satisfied?'
+            </div>
+        </div>
+
+        <!-- Scene 9: Beginning the Practice -->
+        <div class="scene" data-scene="9" data-duration="6000">
+            <div class="scene-background meditation-start-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati sitting in meditation pose -->
+                    <g transform="translate(500, 350)">
+                        <ellipse cx="0" cy="50" rx="60" ry="40" fill="#581C87"/>
+                        <ellipse cx="0" cy="0" rx="50" ry="60" fill="#6B21A8"/>
+                        <circle cx="0" cy="-20" r="40" fill="#7C3AED"/>
+                        <!-- Closed eyes -->
+                        <line x1="-15" y1="-25" x2="-5" y2="-25" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+                        <line x1="5" y1="-25" x2="15" y2="-25" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Arms in mudra position -->
+                        <line x1="-50" y1="0" x2="-70" y2="30" stroke="#6B21A8" stroke-width="8"/>
+                        <line x1="50" y1="0" x2="70" y2="30" stroke="#6B21A8" stroke-width="8"/>
+                        <circle cx="-70" cy="30" r="12" fill="#7C3AED"/>
+                        <circle cx="70" cy="30" r="12" fill="#7C3AED"/>
+                    </g>
+                </svg>
+                <div class="meditation-circle" style="top: 48%; left: 47%; width: 150px; height: 150px;"></div>
+                <div class="meditation-circle" style="top: 48%; left: 47%; width: 150px; height: 150px; animation-delay: 2s;"></div>
+                <div class="meditation-circle" style="top: 48%; left: 47%; width: 150px; height: 150px; animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                So Karkati sat down quietly and closed her eyes.
+            </div>
+        </div>
+
+        <!-- Scene 10: Imagining the Feast -->
+        <div class="scene" data-scene="10" data-duration="6000">
+            <div class="scene-background imagination-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati meditating (smaller, at bottom) -->
+                    <g transform="translate(500, 500) scale(0.7)" opacity="0.6">
+                        <ellipse cx="0" cy="50" rx="60" ry="40" fill="#581C87"/>
+                        <circle cx="0" cy="0" r="40" fill="#7C3AED"/>
+                    </g>
+                    <!-- Imagination space with colorful food geometry -->
+                    <g class="food-geometry" transform="translate(350, 250)">
+                        <polygon points="0,-40 30,0 0,40 -30,0" fill="#F59E0B" opacity="0.8"/>
+                        <circle cx="0" cy="0" r="25" fill="#FBBF24" opacity="0.6"/>
+                    </g>
+                    <g class="food-geometry" transform="translate(500, 200)" style="animation-delay: 1.5s;">
+                        <rect x="-35" y="-35" width="70" height="70" fill="#DB2777" opacity="0.8" rx="10"/>
+                        <circle cx="0" cy="0" r="20" fill="#EC4899" opacity="0.6"/>
+                    </g>
+                    <g class="food-geometry" transform="translate(650, 250)" style="animation-delay: 3s;">
+                        <polygon points="0,-35 35,10 20,40 -20,40 -35,10" fill="#10B981" opacity="0.8"/>
+                        <circle cx="0" cy="5" r="18" fill="#34D399" opacity="0.6"/>
+                    </g>
+                    <g class="food-geometry" transform="translate(500, 320)" style="animation-delay: 4.5s;">
+                        <circle cx="0" cy="0" r="35" fill="#7C3AED" opacity="0.7"/>
+                        <circle cx="0" cy="0" r="20" fill="#A78BFA" opacity="0.8"/>
+                    </g>
+                    <!-- Aroma lines -->
+                    <path d="M 350,280 Q 370,240 350,200" fill="none" stroke="#FBBF24" stroke-width="2" opacity="0.4" stroke-dasharray="5,5"/>
+                    <path d="M 650,280 Q 630,240 650,200" fill="none" stroke="#34D399" stroke-width="2" opacity="0.4" stroke-dasharray="5,5"/>
+                </svg>
+                <div id="magicSparkles"></div>
+            </div>
+            <div class="narration">
+                She imagined in vivid detail: the smell of wonderful food, the taste, the feeling of fullness, the surge of energy.
+            </div>
+        </div>
+
+        <!-- Scene 11: The Miracle Happens -->
+        <div class="scene" data-scene="11" data-duration="6000">
+            <div class="scene-background miracle-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati with transformation happening -->
+                    <g transform="translate(500, 350)">
+                        <ellipse cx="0" cy="50" rx="60" ry="40" fill="#6B21A8"/>
+                        <ellipse cx="0" cy="0" rx="50" ry="60" fill="#7C3AED"/>
+                        <circle cx="0" cy="-20" r="40" fill="#A78BFA"/>
+                        <!-- Opening eyes with realization -->
+                        <circle cx="-12" cy="-22" r="5" fill="#FCD34D"/>
+                        <circle cx="12" cy="-22" r="5" fill="#FCD34D"/>
+                    </g>
+                    <!-- Hunger red fading away -->
+                    <circle cx="500" cy="350" r="180" fill="none" stroke="#DC2626" stroke-width="4" opacity="0.3">
+                        <animate attributeName="opacity" values="0.7;0;0" dur="5s" fill="freeze"/>
+                        <animate attributeName="r" values="180;250;300" dur="5s" fill="freeze"/>
+                    </circle>
+                    <!-- Satisfaction growing -->
+                    <circle cx="500" cy="350" r="100" fill="none" stroke="#FCD34D" stroke-width="6" opacity="0">
+                        <animate attributeName="opacity" values="0;1;0.8" dur="5s" fill="freeze"/>
+                        <animate attributeName="r" values="50;100;150" dur="5s" fill="freeze"/>
+                    </circle>
+                </svg>
+                <div class="satisfaction-glow" style="top: 45%; left: 44%;"></div>
+            </div>
+            <div class="narration">
+                Something amazing happened! Her body began to feel satisfied! The hunger disappeared!
+            </div>
+        </div>
+
+        <!-- Scene 12: Growing Stronger -->
+        <div class="scene" data-scene="12" data-duration="7000">
+            <div class="scene-background transformation-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Time-lapse: Small to large Karkati -->
+                    <g transform="translate(250, 400)" opacity="0.4">
+                        <circle cx="0" cy="0" r="25" fill="#7C3AED"/>
+                        <ellipse cx="0" cy="25" rx="30" ry="40" fill="#6B21A8"/>
+                    </g>
+                    <g transform="translate(400, 370)" opacity="0.6">
+                        <circle cx="0" cy="0" r="35" fill="#7C3AED"/>
+                        <ellipse cx="0" cy="30" rx="40" ry="50" fill="#6B21A8"/>
+                    </g>
+                    <g transform="translate(550, 340)" opacity="0.8">
+                        <circle cx="0" cy="0" r="45" fill="#A78BFA"/>
+                        <ellipse cx="0" cy="35" rx="50" ry="60" fill="#7C3AED"/>
+                    </g>
+                    <g transform="translate(700, 310)">
+                        <circle cx="0" cy="0" r="55" fill="#C4B5FD"/>
+                        <ellipse cx="0" cy="40" rx="60" ry="70" fill="#A78BFA"/>
+                        <!-- Energy radiating -->
+                        <circle cx="0" cy="0" r="80" fill="none" stroke="#FCD34D" stroke-width="3" opacity="0.6"/>
+                    </g>
+                </svg>
+                <div class="strength-ring" style="top: 45%; left: 62%; width: 150px; height: 150px;"></div>
+                <div class="strength-ring" style="top: 45%; left: 62%; width: 200px; height: 200px; animation-delay: 2s;"></div>
+                <div class="strength-ring" style="top: 45%; left: 62%; width: 250px; height: 250px; animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                She continued this practice every day. She grew stronger and healthier than ever before!
+            </div>
+        </div>
+
+        <!-- Scene 13: Transformation Complete -->
+        <div class="scene" data-scene="13" data-duration="6000">
+            <div class="scene-background power-complete-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Fully transformed, powerful Karkati -->
+                    <g transform="translate(500, 320)">
+                        <ellipse cx="0" cy="50" rx="70" ry="85" fill="#A78BFA"/>
+                        <circle cx="0" cy="0" r="60" fill="#C4B5FD"/>
+                        <!-- Confident expression -->
+                        <circle cx="-18" cy="-8" r="8" fill="#92400E"/>
+                        <circle cx="18" cy="-8" r="8" fill="#92400E"/>
+                        <path d="M -20,15 Q 0,25 20,15" fill="none" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
+                        <!-- Strong arms -->
+                        <line x1="-70" y1="10" x2="-100" y2="50" stroke="#A78BFA" stroke-width="12"/>
+                        <line x1="70" y1="10" x2="100" y2="50" stroke="#A78BFA" stroke-width="12"/>
+                        <!-- Power stance legs -->
+                        <line x1="-30" y1="135" x2="-50" y2="200" stroke="#7C3AED" stroke-width="14"/>
+                        <line x1="30" y1="135" x2="50" y2="200" stroke="#7C3AED" stroke-width="14"/>
+                    </g>
+                    <!-- Victory rays -->
+                    <path d="M 500,200 L 450,50" stroke="#FCD34D" stroke-width="4" opacity="0.7"/>
+                    <path d="M 500,200 L 500,50" stroke="#FCD34D" stroke-width="4" opacity="0.7"/>
+                    <path d="M 500,200 L 550,50" stroke="#FCD34D" stroke-width="4" opacity="0.7"/>
+                </svg>
+                <div class="triumph-aura" style="top: 40%; left: 42%;"></div>
+            </div>
+            <div class="narration">
+                With her hunger satisfied, Karkati's whole life changed. She became confident and powerful!
+            </div>
+        </div>
+
+        <!-- Scene 14: Ego Rising -->
+        <div class="scene" data-scene="14" data-duration="6000">
+            <div class="scene-background ego-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati with growing shadow behind -->
+                    <g transform="translate(500, 300)">
+                        <circle cx="0" cy="0" r="55" fill="#C4B5FD"/>
+                        <ellipse cx="0" cy="45" rx="65" ry="80" fill="#A78BFA"/>
+                    </g>
+                    <!-- Large shadow ego behind her -->
+                    <g transform="translate(500, 280)" class="shadow-ego">
+                        <ellipse cx="0" cy="80" rx="120" ry="180" fill="#1A202C" opacity="0.8"/>
+                        <circle cx="0" cy="0" r="100" fill="#000000" opacity="0.7"/>
+                        <!-- Dark crown of pride -->
+                        <polygon points="-60,-80 -40,-120 -20,-80 0,-120 20,-80 40,-120 60,-80" fill="#7F1D1D" opacity="0.8"/>
+                    </g>
+                </svg>
+                <div class="pride-symbol" style="top: 20%; left: 43%; width: 140px; height: 140px; border-radius: 50%;"></div>
+                <div class="pride-symbol" style="top: 25%; left: 40%; width: 100px; height: 100px; border-radius: 50%; animation-delay: 2s;"></div>
+            </div>
+            <div class="narration">
+                But then something unfortunate happened. Karkati became proud. 'I am more powerful than everyone!' Her ego grew.
+            </div>
+        </div>
+
+        <!-- Scene 15: Causing Trouble -->
+        <div class="scene" data-scene="15" data-duration="6000">
+            <div class="scene-background chaos-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Karkati in aggressive pose -->
+                    <g transform="translate(500, 300)">
+                        <circle cx="0" cy="0" r="55" fill="#7F1D1D"/>
+                        <ellipse cx="0" cy="45" rx="65" ry="80" fill="#991B1B"/>
+                        <!-- Aggressive stance -->
+                        <line x1="-65" y1="10" x2="-120" y2="-20" stroke="#7F1D1D" stroke-width="12"/>
+                        <line x1="65" y1="10" x2="120" y2="-20" stroke="#7F1D1D" stroke-width="12"/>
+                    </g>
+                    <!-- Chaos symbols around -->
+                    <polygon points="250,200 270,170 290,200 270,230" fill="#DC2626" opacity="0.6"/>
+                    <polygon points="750,250 770,220 790,250 770,280" fill="#DC2626" opacity="0.6"/>
+                    <rect x="200" y="400" width="60" height="60" fill="#991B1B" opacity="0.5" transform="rotate(45 230 430)"/>
+                    <rect x="740" y="400" width="60" height="60" fill="#991B1B" opacity="0.5" transform="rotate(45 770 430)"/>
+                </svg>
+                <div class="chaos-burst" style="top: 30%; left: 25%;"></div>
+                <div class="chaos-burst" style="top: 40%; left: 70%; animation-delay: 1s;"></div>
+                <div class="chaos-burst" style="top: 65%; left: 20%; animation-delay: 2s;"></div>
+                <div class="chaos-burst" style="top: 60%; left: 75%; animation-delay: 1.5s;"></div>
+            </div>
+            <div class="narration">
+                Drunk with power, Karkati started causing trouble, terrorizing villages, even challenging the gods!
+            </div>
+        </div>
+
+        <!-- Scene 16: Lord Indra Appears -->
+        <div class="scene" data-scene="16" data-duration="6000">
+            <div class="scene-background divine-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Lord Indra - majestic figure -->
+                    <g transform="translate(500, 280)">
+                        <ellipse cx="0" cy="60" rx="75" ry="95" fill="#3B82F6"/>
+                        <circle cx="0" cy="0" r="65" fill="#60A5FA"/>
+                        <!-- Crown/third eye -->
+                        <circle cx="0" cy="-20" r="15" fill="#FCD34D"/>
+                        <polygon points="-50,-70 0,-110 50,-70 40,-50 -40,-50" fill="#F59E0B"/>
+                        <!-- Arms holding thunderbolt -->
+                        <line x1="-75" y1="20" x2="-110" y2="0" stroke="#3B82F6" stroke-width="14"/>
+                        <line x1="75" y1="20" x2="110" y2="0" stroke="#3B82F6" stroke-width="14"/>
+                        <polygon points="-130,-10 -120,0 -130,10" fill="#FBBF24"/>
+                        <!-- Calm, powerful presence -->
+                        <circle cx="-20" cy="-5" r="8" fill="#1E3A8A"/>
+                        <circle cx="20" cy="-5" r="8" fill="#1E3A8A"/>
+                    </g>
+                    <!-- Karkati smaller, at bottom, humbled -->
+                    <g transform="translate(350, 480) scale(0.6)">
+                        <circle cx="0" cy="0" r="50" fill="#7F1D1D" opacity="0.7"/>
+                        <ellipse cx="0" cy="40" rx="60" ry="70" fill="#991B1B" opacity="0.7"/>
+                    </g>
+                </svg>
+                <div class="divine-aura" style="top: 32%; left: 39%;"></div>
+                <div class="lightning" style="left: 20%; height: 300px; top: 0;"></div>
+                <div class="lightning" style="left: 35%; height: 250px; top: 0; animation-delay: 0.5s;"></div>
+                <div class="lightning" style="right: 20%; height: 320px; top: 0; animation-delay: 1s;"></div>
+                <div class="lightning" style="right: 35%; height: 280px; top: 0; animation-delay: 1.5s;"></div>
+            </div>
+            <div class="narration">
+                The gods became concerned. Lord Indra, king of gods, came to confront her.
+            </div>
+        </div>
+
+        <!-- Scene 17: Indra's Wisdom Teaching -->
+        <div class="scene" data-scene="17" data-duration="7000">
+            <div class="scene-background teaching-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Balance scale visualization -->
+                    <g transform="translate(500, 250)" class="balance-scale">
+                        <line x1="0" y1="0" x2="0" y2="80" stroke="#A78BFA" stroke-width="8"/>
+                        <line x1="-150" y1="80" x2="150" y2="80" stroke="#A78BFA" stroke-width="6"/>
+                        <!-- Left pan: Ego (heavy, down) -->
+                        <g transform="translate(-150, 80)">
+                            <line x1="0" y1="0" x2="-60" y2="60" stroke="#7C3AED" stroke-width="4"/>
+                            <line x1="0" y1="0" x2="60" y2="60" stroke="#7C3AED" stroke-width="4"/>
+                            <rect x="-60" y="60" width="120" height="15" fill="#7F1D1D" opacity="0.7"/>
+                            <text x="0" y="100" font-size="24" fill="#DC2626" text-anchor="middle">EGO</text>
+                        </g>
+                        <!-- Right pan: Wisdom (light, up) -->
+                        <g transform="translate(150, 50)">
+                            <line x1="0" y1="0" x2="-60" y2="60" stroke="#7C3AED" stroke-width="4"/>
+                            <line x1="0" y1="0" x2="60" y2="60" stroke="#7C3AED" stroke-width="4"/>
+                            <rect x="-60" y="60" width="120" height="15" fill="#FCD34D" opacity="0.7"/>
+                            <text x="0" y="100" font-size="24" fill="#F59E0B" text-anchor="middle">WISDOM</text>
+                        </g>
+                        <!-- Fulcrum -->
+                        <polygon points="-20,0 20,0 0,40" fill="#3B82F6"/>
+                    </g>
+                    <!-- Indra (top) and Karkati (bottom) -->
+                    <g transform="translate(300, 450) scale(0.5)">
+                        <circle cx="0" cy="0" r="50" fill="#60A5FA" opacity="0.6"/>
+                    </g>
+                    <g transform="translate(700, 470) scale(0.6)">
+                        <circle cx="0" cy="0" r="45" fill="#991B1B" opacity="0.6"/>
+                    </g>
+                </svg>
+                <div class="wisdom-wave" style="top: 35%; left: 40%;"></div>
+                <div class="wisdom-wave" style="top: 35%; left: 40%; animation-delay: 2s;"></div>
+                <div class="wisdom-wave" style="top: 35%; left: 40%; animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                'Karkati, you discovered the mind's great power. But you forgot: this power works best with humility, not ego.'
+            </div>
+        </div>
+
+        <!-- Scene 18: The Revelation Moment -->
+        <div class="scene" data-scene="18" data-duration="6000">
+            <div class="scene-background revelation-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Split screen effect -->
+                    <!-- Left: Humble past -->
+                    <g transform="translate(250, 300)">
+                        <rect x="-150" y="-200" width="300" height="400" fill="none" stroke="#7C3AED" stroke-width="3" opacity="0.6"/>
+                        <text x="0" y="-220" font-size="20" fill="#A78BFA" text-anchor="middle">PAST: HUMBLE</text>
+                        <!-- Small, humble Karkati -->
+                        <circle cx="0" cy="0" r="35" fill="#7C3AED" opacity="0.8"/>
+                        <ellipse cx="0" cy="30" rx="40" ry="50" fill="#6B21A8" opacity="0.8"/>
+                        <!-- Bowing posture -->
+                        <line x1="0" y1="0" x2="-30" y2="30" stroke="#6B21A8" stroke-width="6"/>
+                        <!-- Light glow -->
+                        <circle cx="0" cy="0" r="80" fill="none" stroke="#FCD34D" stroke-width="2" opacity="0.5"/>
+                    </g>
+                    <!-- Right: Ego present -->
+                    <g transform="translate(750, 300)">
+                        <rect x="-150" y="-200" width="300" height="400" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.6"/>
+                        <text x="0" y="-220" font-size="20" fill="#FBBF24" text-anchor="middle">PRESENT: EGO</text>
+                        <!-- Large, prideful Karkati -->
+                        <circle cx="0" cy="0" r="50" fill="#991B1B" opacity="0.8"/>
+                        <ellipse cx="0" cy="40" rx="60" ry="75" fill="#7F1D1D" opacity="0.8"/>
+                        <!-- Arms raised in pride -->
+                        <line x1="-60" y1="0" x2="-90" y2="-40" stroke="#7F1D1D" stroke-width="8"/>
+                        <line x1="60" y1="0" x2="90" y2="-40" stroke="#7F1D1D" stroke-width="8"/>
+                        <!-- Dark shadow -->
+                        <ellipse cx="0" cy="150" rx="100" ry="30" fill="#000000" opacity="0.7"/>
+                    </g>
+                    <!-- Mirror line in center -->
+                    <line x1="500" y1="100" x2="500" y2="500" stroke="#A78BFA" stroke-width="3" stroke-dasharray="10,5" opacity="0.5"/>
+                </svg>
+                <div class="realization-glow" style="top: 40%; left: 18%;"></div>
+                <div class="realization-glow" style="top: 40%; left: 68%; animation-delay: 2s;"></div>
+            </div>
+            <div class="narration">
+                'Your imagination gave strength with humility. But now it feeds your ego, which will destroy you. Power must be guided by wisdom.'
+            </div>
+        </div>
+
+        <!-- Scene 19: Karkati's Choice and Transformation -->
+        <div class="scene" data-scene="19" data-duration="6000">
+            <div class="scene-background humility-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Ego shadow dissolving -->
+                    <g transform="translate(500, 250)" class="ego-dissolve" opacity="0.7">
+                        <ellipse cx="0" cy="80" rx="120" ry="180" fill="#1A202C"/>
+                        <circle cx="0" cy="0" r="100" fill="#000000" opacity="0.5"/>
+                    </g>
+                    <!-- Karkati bowing gratefully -->
+                    <g transform="translate(500, 380)">
+                        <ellipse cx="0" cy="40" rx="55" ry="50" fill="#7C3AED"/>
+                        <circle cx="-15" cy="0" r="45" fill="#A78BFA"/>
+                        <!-- Bowing posture -->
+                        <line x1="0" y1="40" x2="-50" y2="70" stroke="#7C3AED" stroke-width="10"/>
+                        <line x1="0" y1="40" x2="40" y2="80" stroke="#7C3AED" stroke-width="10"/>
+                    </g>
+                    <!-- Heart opening symbol -->
+                    <g transform="translate(500, 320)" class="heart-open">
+                        <path d="M 0,0 Q -30,-30 -50,-10 Q -50,10 0,40 Q 50,10 50,-10 Q 30,-30 0,0"
+                              fill="none" stroke="#F59E0B" stroke-width="4"/>
+                        <circle cx="0" cy="10" r="25" fill="#FCD34D" opacity="0.3"/>
+                    </g>
+                    <!-- Light returning -->
+                    <circle cx="500" cy="350" r="150" fill="none" stroke="#FCD34D" stroke-width="3" opacity="0.4">
+                        <animate attributeName="r" values="50;150;200" dur="5s" fill="freeze"/>
+                        <animate attributeName="opacity" values="0;0.6;0.8" dur="5s" fill="freeze"/>
+                    </circle>
+                </svg>
+            </div>
+            <div class="narration">
+                Karkati understood. She bowed in gratitude and chose to use her power for good, with compassion instead of ego.
+            </div>
+        </div>
+
+        <!-- Scene 20: Closing - Wisdom Achieved -->
+        <div class="scene" data-scene="20" data-duration="6000">
+            <div class="scene-background wisdom-complete-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Central mandala - Mind + Wisdom = True Power -->
+                    <g transform="translate(500, 280)" class="mandala-rotate">
+                        <!-- Outer ring -->
+                        <circle cx="0" cy="0" r="120" fill="none" stroke="#7C3AED" stroke-width="4" opacity="0.6"/>
+                        <!-- Inner ring -->
+                        <circle cx="0" cy="0" r="80" fill="none" stroke="#F59E0B" stroke-width="4" opacity="0.7"/>
+                        <!-- Core -->
+                        <circle cx="0" cy="0" r="40" fill="none" stroke="#FCD34D" stroke-width="3" opacity="0.8"/>
+                        <!-- Petals -->
+                        <ellipse cx="0" cy="-90" rx="20" ry="40" fill="#7C3AED" opacity="0.5"/>
+                        <ellipse cx="0" cy="90" rx="20" ry="40" fill="#7C3AED" opacity="0.5"/>
+                        <ellipse cx="-90" cy="0" rx="40" ry="20" fill="#F59E0B" opacity="0.5"/>
+                        <ellipse cx="90" cy="0" rx="40" ry="20" fill="#F59E0B" opacity="0.5"/>
+                        <ellipse cx="-65" cy="-65" rx="25" ry="35" fill="#A78BFA" opacity="0.5" transform="rotate(-45 -65 -65)"/>
+                        <ellipse cx="65" cy="-65" rx="25" ry="35" fill="#A78BFA" opacity="0.5" transform="rotate(45 65 -65)"/>
+                        <ellipse cx="-65" cy="65" rx="25" ry="35" fill="#FBBF24" opacity="0.5" transform="rotate(45 -65 65)"/>
+                        <ellipse cx="65" cy="65" rx="25" ry="35" fill="#FBBF24" opacity="0.5" transform="rotate(-45 65 65)"/>
+                        <!-- Center symbol -->
+                        <circle cx="0" cy="0" r="15" fill="#FCD34D"/>
+                    </g>
+                    <!-- Balanced Karkati helping smaller creatures -->
+                    <g transform="translate(280, 480)">
+                        <circle cx="0" cy="0" r="40" fill="#A78BFA"/>
+                        <ellipse cx="0" cy="35" rx="45" ry="55" fill="#7C3AED"/>
+                        <!-- Helping hand extended -->
+                        <line x1="-45" y1="10" x2="-80" y2="-10" stroke="#7C3AED" stroke-width="8"/>
+                    </g>
+                    <!-- Small creature being helped -->
+                    <g transform="translate(200, 470)">
+                        <circle cx="0" cy="0" r="18" fill="#10B981" opacity="0.8"/>
+                        <ellipse cx="0" cy="15" rx="20" ry="25" fill="#059669" opacity="0.8"/>
+                    </g>
+                    <!-- Another helper scene on right -->
+                    <g transform="translate(720, 490)">
+                        <circle cx="0" cy="0" r="40" fill="#A78BFA"/>
+                        <ellipse cx="0" cy="35" rx="45" ry="55" fill="#7C3AED"/>
+                        <line x1="45" y1="10" x2="75" y2="-10" stroke="#7C3AED" stroke-width="8"/>
+                    </g>
+                    <g transform="translate(795, 475)">
+                        <circle cx="0" cy="0" r="16" fill="#EC4899" opacity="0.8"/>
+                        <ellipse cx="0" cy="13" rx="18" ry="23" fill="#DB2777" opacity="0.8"/>
+                    </g>
+                    <!-- Wisdom text elements -->
+                    <text x="500" y="130" font-size="28" fill="#7C3AED" text-anchor="middle" font-weight="bold">MIND + WISDOM</text>
+                    <text x="500" y="440" font-size="32" fill="#F59E0B" text-anchor="middle" font-weight="bold">TRUE POWER</text>
+                </svg>
+                <div class="helping-glow" style="top: 70%; left: 22%;"></div>
+                <div class="helping-glow" style="top: 72%; left: 68%; animation-delay: 2s;"></div>
+                <div id="balanceElements"></div>
+            </div>
+            <div class="narration">
+                From that day, Karkati used her mind's power wisely. She learned: imagination is powerful, but must be guided by wisdom and compassion.
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">20</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        // Generate sparks for eureka scene
+        const sparks = document.getElementById('sparks');
+        if (sparks) {
+            for (let i = 0; i < 30; i++) {
+                const spark = document.createElement('div');
+                spark.className = 'spark';
+                spark.style.left = (55 + (Math.random() - 0.5) * 15) + '%';
+                spark.style.top = (40 + (Math.random() - 0.5) * 15) + '%';
+                spark.style.animationDelay = Math.random() * 2 + 's';
+                sparks.appendChild(spark);
+            }
+        }
+
+        // Generate magic sparkles for imagination scene
+        const magicSparkles = document.getElementById('magicSparkles');
+        if (magicSparkles) {
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'magical-sparkle';
+                sparkle.style.left = (30 + Math.random() * 40) + '%';
+                sparkle.style.bottom = (30 + Math.random() * 40) + '%';
+                sparkle.style.animationDelay = Math.random() * 6 + 's';
+                magicSparkles.appendChild(sparkle);
+            }
+        }
+
+        // Generate balance elements for final scene
+        const balanceElements = document.getElementById('balanceElements');
+        if (balanceElements) {
+            for (let i = 0; i < 20; i++) {
+                const element = document.createElement('div');
+                element.className = 'balance-complete';
+                element.style.position = 'absolute';
+                element.style.width = '3px';
+                element.style.height = '3px';
+                element.style.background = '#FCD34D';
+                element.style.borderRadius = '50%';
+                element.style.left = Math.random() * 100 + '%';
+                element.style.top = Math.random() * 100 + '%';
+                element.style.animationDelay = Math.random() * 12 + 's';
+                balanceElements.appendChild(element);
+            }
+        }
+
+        // Story logic
+        const scenes = document.querySelectorAll('.scene');
+        const sceneTitles = [
+            'Scene 1: Dark Forest',
+            'Scene 2: Karkati Introduction',
+            'Scene 3: Karkati\'s Hunger',
+            'Scene 4: Wandering into Sacred Forest',
+            'Scene 5: Seeing the Sages',
+            'Scene 6: Karkati\'s Question',
+            'Scene 7: Watching and Learning',
+            'Scene 8: The Idea Strikes',
+            'Scene 9: Beginning the Practice',
+            'Scene 10: Imagining the Feast',
+            'Scene 11: The Miracle Happens',
+            'Scene 12: Growing Stronger',
+            'Scene 13: Transformation Complete',
+            'Scene 14: Ego Rising',
+            'Scene 15: Causing Trouble',
+            'Scene 16: Lord Indra Appears',
+            'Scene 17: Indra\'s Wisdom Teaching',
+            'Scene 18: The Revelation Moment',
+            'Scene 19: Karkati\'s Choice and Transformation',
+            'Scene 20: Closing - Wisdom Achieved'
+        ];
+
+        let currentScene = 0;
+        let isPlaying = true;
+        let sceneTimer;
+
+        const playPauseBtn = document.getElementById('playPause');
+        const restartBtn = document.getElementById('restart');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const currentSpan = document.getElementById('current');
+        const totalSpan = document.getElementById('total');
+        const sceneTitleEl = document.getElementById('sceneTitle');
+
+        totalSpan.textContent = scenes.length;
+
+        function updateButtons() {
+            prevBtn.disabled = currentScene === 0;
+            nextBtn.disabled = currentScene === scenes.length - 1;
+        }
+
+        function showScene(index) {
+            scenes.forEach(scene => scene.classList.remove('active'));
+            scenes[index].classList.add('active');
+            currentSpan.textContent = index + 1;
+            sceneTitleEl.textContent = sceneTitles[index];
+            updateButtons();
+        }
+
+        function nextScene() {
+            if (currentScene < scenes.length - 1) {
+                currentScene++;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            } else {
+                pause();
+            }
+        }
+
+        function scheduleNext() {
+            clearTimeout(sceneTimer);
+            const duration = parseInt(scenes[currentScene].dataset.duration);
+            sceneTimer = setTimeout(nextScene, duration);
+        }
+
+        function play() {
+            isPlaying = true;
+            playPauseBtn.textContent = '⏸ Pause';
+            scheduleNext();
+        }
+
+        function pause() {
+            isPlaying = false;
+            playPauseBtn.textContent = '▶ Play';
+            clearTimeout(sceneTimer);
+        }
+
+        function restart() {
+            currentScene = 0;
+            showScene(currentScene);
+            if (isPlaying) {
+                scheduleNext();
+            }
+        }
+
+        function previousScene() {
+            if (currentScene > 0) {
+                clearTimeout(sceneTimer);
+                currentScene--;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            }
+        }
+
+        function nextSceneManual() {
+            if (currentScene < scenes.length - 1) {
+                clearTimeout(sceneTimer);
+                currentScene++;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            } else {
+                pause();
+            }
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pause();
+            } else {
+                play();
+            }
+        });
+
+        restartBtn.addEventListener('click', restart);
+        prevBtn.addEventListener('click', previousScene);
+        nextBtn.addEventListener('click', nextSceneManual);
+
+        // Initialize button states
+        updateButtons();
+
+        // Start the show
+        scheduleNext();
+    </script>
+</body>
+</html>

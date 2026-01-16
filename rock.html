@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Magical Rock - A Story of Infinite Worlds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .story-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .scene-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .narration {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 50%, transparent);
+            padding: 80px 120px 160px 120px;
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.8;
+            text-align: center;
+            text-shadow: 3px 3px 12px rgba(0,0,0,1);
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .control-btn:disabled:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(0);
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        .title {
+            position: fixed;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.9);
+            font-size: 24px;
+            z-index: 50;
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-weight: 300;
+        }
+
+        .scene-number {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            z-index: 50;
+            letter-spacing: 2px;
+        }
+
+        /* Scene 1: Himalayan Mountains */
+        .himalayan-bg {
+            background: linear-gradient(to bottom,
+                #E0F2FE 0%,
+                #BAE6FD 20%,
+                #7DD3FC 50%,
+                #4A5568 80%,
+                #2D3748 100%);
+        }
+
+        .mountain-peak {
+            position: absolute;
+            bottom: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 400px solid #4A5568;
+            animation: mountainFloat 20s ease-in-out infinite;
+        }
+
+        @keyframes mountainFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .mist {
+            position: absolute;
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(to top, rgba(247,250,252,0.7), transparent);
+            animation: mistFlow 15s ease-in-out infinite;
+        }
+
+        @keyframes mistFlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Scene 2: Two Sages Walking */
+        .sages-bg {
+            background: linear-gradient(135deg,
+                #4A5568 0%,
+                #2D3748 50%,
+                #1A202C 100%);
+        }
+
+        .spiritual-aura {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245,158,11,0.4) 0%, transparent 70%);
+            animation: auraPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 0.9; }
+        }
+
+        /* Scene 3: Discovery of the Rock */
+        .discovery-bg {
+            background: linear-gradient(to bottom,
+                #2D3748 0%,
+                #1A202C 100%);
+        }
+
+        .rock-glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(237,242,247,0.3) 0%, transparent 60%);
+            animation: gentleGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes gentleGlow {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Scene 4: Sages Using Inner Vision */
+        .vision-bg {
+            background: linear-gradient(to bottom,
+                #1E3A8A 0%,
+                #312E81 50%,
+                #1E1B4B 100%);
+        }
+
+        .third-eye-beam {
+            position: absolute;
+            width: 4px;
+            height: 200px;
+            background: linear-gradient(to bottom, rgba(245,158,11,0.8), transparent);
+            animation: beamPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes beamPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .mystical-wave {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 2px solid rgba(245,158,11,0.6);
+            animation: waveRipple 4s ease-out infinite;
+        }
+
+        @keyframes waveRipple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        /* Scene 5: First World Inside Rock */
+        .inner-world-bg {
+            background: radial-gradient(circle at center,
+                #F59E0B 0%,
+                #D97706 30%,
+                #92400E 60%,
+                #1A202C 100%);
+        }
+
+        .inner-landscape {
+            animation: zoomIn 6s ease-out forwards;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Scene 6: Going Deeper - Rock Within Rock */
+        .nested-bg {
+            background: radial-gradient(circle at center,
+                #10B981 0%,
+                #059669 30%,
+                #064E3B 60%,
+                #1A202C 100%);
+        }
+
+        .nested-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.3);
+            animation: nestedSpin 20s linear infinite;
+        }
+
+        @keyframes nestedSpin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Scene 7: Infinite Worlds Visual */
+        .fractal-bg {
+            background: radial-gradient(circle at center,
+                #F59E0B 0%,
+                #10B981 20%,
+                #3B82F6 40%,
+                #8B5CF6 60%,
+                #1A202C 100%);
+        }
+
+        .fractal-element {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.4);
+            animation: fractalPulse 12s ease-in-out infinite;
+        }
+
+        @keyframes fractalPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+            50% { transform: scale(1.2) rotate(180deg); opacity: 1; }
+        }
+
+        .mandala-petal {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(245,158,11,0.5) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: petalRotate 30s linear infinite;
+        }
+
+        @keyframes petalRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Scene 8: Sages' Realization */
+        .realization-bg {
+            background: linear-gradient(135deg,
+                #F59E0B 0%,
+                #FCD34D 50%,
+                #FBBF24 100%);
+        }
+
+        .enlightened-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(245,158,11,0.4) 50%, transparent 70%);
+            animation: enlightenmentPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes enlightenmentPulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+
+        /* Scene 9: The Wisdom Moment */
+        .wisdom-bg {
+            background: radial-gradient(circle at center,
+                #1E3A8A 0%,
+                #1E1B4B 50%,
+                #000000 100%);
+        }
+
+        .cosmic-connection {
+            position: absolute;
+            width: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            animation: connectionPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes connectionPulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .unity-symbol {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid rgba(245,158,11,0.7);
+            animation: unityExpand 10s ease-in-out infinite;
+        }
+
+        @keyframes unityExpand {
+            0%, 100% { transform: scale(0.8); opacity: 0.4; }
+            50% { transform: scale(1.2); opacity: 1; }
+        }
+
+        /* Scene 10: Closing */
+        .closing-bg {
+            background: linear-gradient(to bottom,
+                #1E1B4B 0%,
+                #1A202C 50%,
+                #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: starTwinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .peaceful-glow {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245,158,11,0.2) 0%, transparent 70%);
+            animation: peacefulPulse 12s ease-in-out infinite;
+        }
+
+        @keyframes peacefulPulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+
+        .crystal-rotate {
+            animation: crystalSpin 25s linear infinite;
+        }
+
+        @keyframes crystalSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="title">The Magical Rock</div>
+    <div class="scene-number" id="sceneTitle">Scene 1: Himalayan Mountains</div>
+
+    <div class="story-container">
+        <!-- Scene 1: Opening - Himalayan Mountains -->
+        <div class="scene active" data-scene="1" data-duration="6000">
+            <div class="scene-background himalayan-bg">
+                <div class="mountain-peak" style="left: 10%;"></div>
+                <div class="mountain-peak" style="left: 30%; transform: scale(0.8);"></div>
+                <div class="mountain-peak" style="left: 50%; transform: scale(1.2);"></div>
+                <div class="mountain-peak" style="left: 70%; transform: scale(0.9);"></div>
+                <div class="mist" style="bottom: 200px;"></div>
+                <div class="mist" style="bottom: 100px; animation-delay: 3s;"></div>
+            </div>
+            <div class="narration">
+                Long ago, in the peaceful Himalayas, two wise sages walked through the mountains.
+            </div>
+        </div>
+
+        <!-- Scene 2: Two Sages Walking -->
+        <div class="scene" data-scene="2" data-duration="6000">
+            <div class="scene-background sages-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sage 1 -->
+                    <g transform="translate(350, 300)">
+                        <ellipse cx="0" cy="40" rx="40" ry="60" fill="#CD853F"/>
+                        <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                        <circle cx="0" cy="-8" r="8" fill="#F59E0B"/>
+                        <line x1="0" y1="100" x2="0" y2="200" stroke="#8B7355" stroke-width="8"/>
+                        <line x1="0" y1="40" x2="-30" y2="100" stroke="#CD853F" stroke-width="6"/>
+                    </g>
+                    <!-- Sage 2 -->
+                    <g transform="translate(600, 300)">
+                        <ellipse cx="0" cy="40" rx="40" ry="60" fill="#D2691E"/>
+                        <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                        <circle cx="0" cy="-8" r="8" fill="#F59E0B"/>
+                        <line x1="0" y1="100" x2="0" y2="200" stroke="#8B7355" stroke-width="8"/>
+                        <line x1="0" y1="40" x2="30" y2="100" stroke="#D2691E" stroke-width="6"/>
+                    </g>
+                </svg>
+                <div class="spiritual-aura" style="top: 30%; left: 30%;"></div>
+                <div class="spiritual-aura" style="top: 30%; left: 55%; animation-delay: 2s;"></div>
+            </div>
+            <div class="narration">
+                They loved to explore and learn about the mysteries of the universe.
+            </div>
+        </div>
+
+        <!-- Scene 3: Discovery of the Rock -->
+        <div class="scene" data-scene="3" data-duration="6000">
+            <div class="scene-background discovery-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Rock crystal shape -->
+                    <g transform="translate(500, 300)">
+                        <polygon points="0,-60 50,-20 40,50 -40,50 -50,-20"
+                                 fill="#4A5568" stroke="#718096" stroke-width="3"/>
+                        <polygon points="0,-60 50,-20 20,-10" fill="#718096" opacity="0.7"/>
+                        <polygon points="0,-60 -50,-20 -20,-10" fill="#718096" opacity="0.7"/>
+                        <polygon points="20,-10 50,-20 40,50 10,40" fill="#2D3748" opacity="0.5"/>
+                    </g>
+                </svg>
+                <div class="rock-glow" style="top: 40%; left: 43%;"></div>
+            </div>
+            <div class="narration">
+                One day, they noticed a simple, ordinary-looking rock on the ground.
+            </div>
+        </div>
+
+        <!-- Scene 4: Sages Using Inner Vision -->
+        <div class="scene" data-scene="4" data-duration="6000">
+            <div class="scene-background vision-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sage faces with third eye -->
+                    <g transform="translate(300, 200)">
+                        <circle cx="0" cy="0" r="40" fill="#8B4513"/>
+                        <circle cx="0" cy="-15" r="10" fill="#F59E0B"/>
+                        <path d="M0,-15 L30,0 L60,-100" stroke="none" fill="url(#visionBeam)"/>
+                    </g>
+                    <g transform="translate(700, 200)">
+                        <circle cx="0" cy="0" r="40" fill="#8B4513"/>
+                        <circle cx="0" cy="-15" r="10" fill="#F59E0B"/>
+                        <path d="M0,-15 L-30,0 L-60,-100" stroke="none" fill="url(#visionBeam)"/>
+                    </g>
+                    <!-- Central rock -->
+                    <polygon points="500,350 550,380 540,450 460,450 450,380"
+                             fill="#4A5568" stroke="#F59E0B" stroke-width="3"/>
+                    <defs>
+                        <linearGradient id="visionBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#F59E0B;stop-opacity:0.8"/>
+                            <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:0"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="mystical-wave" style="top: 50%; left: 48%;"></div>
+                <div class="mystical-wave" style="top: 50%; left: 48%; animation-delay: 1s;"></div>
+                <div class="mystical-wave" style="top: 50%; left: 48%; animation-delay: 2s;"></div>
+            </div>
+            <div class="narration">
+                But these sages had special powers. They could see things that normal eyes couldn't see.
+            </div>
+        </div>
+
+        <!-- Scene 5: First World Inside Rock -->
+        <div class="scene" data-scene="5" data-duration="6000">
+            <div class="scene-background inner-world-bg">
+                <svg class="inner-landscape" width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sky within -->
+                    <rect x="200" y="150" width="600" height="300" fill="url(#innerSky)" stroke="#F59E0B" stroke-width="4"/>
+                    <!-- Miniature landscape -->
+                    <polygon points="300,350 400,250 500,350" fill="#10B981" opacity="0.6"/>
+                    <polygon points="500,350 600,280 700,350" fill="#059669" opacity="0.6"/>
+                    <circle cx="650" cy="200" r="30" fill="#FCD34D" opacity="0.8"/>
+                    <defs>
+                        <linearGradient id="innerSky" x1="0%" y1="0%" x2="0%" y2="100%">
+                            <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:0.6"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="narration">
+                When they looked deeply with their inner vision, they saw an entire world inside!
+            </div>
+        </div>
+
+        <!-- Scene 6: Going Deeper - Rock Within Rock -->
+        <div class="scene" data-scene="6" data-duration="6000">
+            <div class="scene-background nested-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Outer world frame -->
+                    <rect x="100" y="100" width="800" height="400" fill="none" stroke="#10B981" stroke-width="3" opacity="0.5"/>
+                    <!-- Inner rock -->
+                    <polygon points="500,280 550,310 540,370 460,370 450,310"
+                             fill="#4A5568" stroke="#EDF2F7" stroke-width="3"/>
+                    <!-- Nested circles indicating recursion -->
+                    <circle cx="500" cy="320" r="100" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                    <circle cx="500" cy="320" r="70" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"/>
+                    <circle cx="500" cy="320" r="40" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+                </svg>
+                <div class="nested-circle" style="top: 50%; left: 50%; width: 300px; height: 300px;"></div>
+                <div class="nested-circle" style="top: 50%; left: 50%; width: 400px; height: 400px; animation-delay: 3s;"></div>
+            </div>
+            <div class="narration">
+                The sages looked even closer. Inside that world, they found another rock.
+            </div>
+        </div>
+
+        <!-- Scene 7: Infinite Worlds Visual -->
+        <div class="scene" data-scene="7" data-duration="7000">
+            <div class="scene-background fractal-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sacred geometry - nested spheres -->
+                    <circle cx="500" cy="300" r="200" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="3"/>
+                    <circle cx="500" cy="300" r="150" fill="none" stroke="rgba(245,158,11,0.6)" stroke-width="2"/>
+                    <circle cx="500" cy="300" r="100" fill="none" stroke="rgba(16,185,129,0.6)" stroke-width="2"/>
+                    <circle cx="500" cy="300" r="50" fill="none" stroke="rgba(59,130,246,0.6)" stroke-width="2"/>
+                    <!-- Mandala petals -->
+                    <g class="crystal-rotate" transform-origin="500 300">
+                        <ellipse cx="500" cy="150" rx="40" ry="80" fill="rgba(245,158,11,0.3)"/>
+                        <ellipse cx="650" cy="300" rx="40" ry="80" fill="rgba(16,185,129,0.3)" transform="rotate(90 650 300)"/>
+                        <ellipse cx="500" cy="450" rx="40" ry="80" fill="rgba(59,130,246,0.3)"/>
+                        <ellipse cx="350" cy="300" rx="40" ry="80" fill="rgba(139,92,246,0.3)" transform="rotate(90 350 300)"/>
+                    </g>
+                    <!-- Smaller nested rocks -->
+                    <g transform="translate(500, 300)">
+                        <polygon points="0,-30 25,-10 20,25 -20,25 -25,-10" fill="#4A5568" opacity="0.6"/>
+                    </g>
+                    <g transform="translate(380, 220) scale(0.6)">
+                        <polygon points="0,-30 25,-10 20,25 -20,25 -25,-10" fill="#4A5568" opacity="0.5"/>
+                    </g>
+                    <g transform="translate(620, 380) scale(0.6)">
+                        <polygon points="0,-30 25,-10 20,25 -20,25 -25,-10" fill="#4A5568" opacity="0.5"/>
+                    </g>
+                </svg>
+                <div class="fractal-element" style="top: 30%; left: 30%; width: 150px; height: 150px;"></div>
+                <div class="fractal-element" style="top: 30%; left: 60%; width: 150px; height: 150px; animation-delay: 2s;"></div>
+                <div class="fractal-element" style="top: 60%; left: 45%; width: 150px; height: 150px; animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                And inside that rock, another world! Rock after rock, world after world.
+            </div>
+        </div>
+
+        <!-- Scene 8: Sages' Realization -->
+        <div class="scene" data-scene="8" data-duration="6000">
+            <div class="scene-background realization-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Two sage silhouettes facing each other -->
+                    <g transform="translate(350, 300)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <ellipse cx="0" cy="60" rx="50" ry="70" fill="#CD853F"/>
+                        <circle cx="0" cy="-12" r="12" fill="#FCD34D"/>
+                    </g>
+                    <g transform="translate(650, 300)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <ellipse cx="0" cy="60" rx="50" ry="70" fill="#D2691E"/>
+                        <circle cx="0" cy="-12" r="12" fill="#FCD34D"/>
+                    </g>
+                    <!-- Connection line between them -->
+                    <line x1="395" y1="300" x2="605" y2="300" stroke="#FCD34D" stroke-width="4" opacity="0.7">
+                        <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+                    </line>
+                </svg>
+                <div class="enlightened-glow" style="top: 35%; left: 25%;"></div>
+                <div class="enlightened-glow" style="top: 35%; left: 55%; animation-delay: 1s;"></div>
+            </div>
+            <div class="narration">
+                The sages smiled at each other. They understood a great truth.
+            </div>
+        </div>
+
+        <!-- Scene 9: The Wisdom Moment -->
+        <div class="scene" data-scene="9" data-duration="7000">
+            <div class="scene-background wisdom-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Macro - atoms -->
+                    <g transform="translate(250, 180)">
+                        <circle cx="0" cy="0" r="20" fill="#3B82F6" opacity="0.7"/>
+                        <ellipse cx="0" cy="0" rx="60" ry="20" fill="none" stroke="#10B981" stroke-width="2"/>
+                        <ellipse cx="0" cy="0" rx="20" ry="60" fill="none" stroke="#10B981" stroke-width="2"/>
+                        <circle cx="60" cy="0" r="8" fill="#F59E0B"/>
+                        <circle cx="-60" cy="0" r="8" fill="#F59E0B"/>
+                        <circle cx="0" cy="60" r="8" fill="#F59E0B"/>
+                        <circle cx="0" cy="-60" r="8" fill="#F59E0B"/>
+                    </g>
+                    <!-- Micro - galaxy -->
+                    <g transform="translate(750, 420)">
+                        <circle cx="0" cy="0" r="20" fill="#FCD34D" opacity="0.8"/>
+                        <ellipse cx="0" cy="0" rx="80" ry="30" fill="none" stroke="#8B5CF6" stroke-width="2"/>
+                        <ellipse cx="0" cy="0" rx="30" ry="80" fill="none" stroke="#8B5CF6" stroke-width="2"/>
+                        <circle cx="70" cy="0" r="6" fill="#3B82F6" opacity="0.7"/>
+                        <circle cx="-70" cy="0" r="6" fill="#3B82F6" opacity="0.7"/>
+                        <circle cx="0" cy="70" r="6" fill="#3B82F6" opacity="0.7"/>
+                        <circle cx="0" cy="-70" r="6" fill="#3B82F6" opacity="0.7"/>
+                    </g>
+                    <!-- Connecting web -->
+                    <line x1="300" y1="200" x2="720" y2="400" stroke="rgba(245,158,11,0.4)" stroke-width="2"/>
+                    <line x1="200" y1="180" x2="780" y2="420" stroke="rgba(245,158,11,0.4)" stroke-width="2"/>
+                    <!-- Central unity symbol -->
+                    <circle cx="500" cy="300" r="50" fill="none" stroke="#F59E0B" stroke-width="4">
+                        <animate attributeName="r" values="50;70;50" dur="6s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+                <div class="unity-symbol" style="top: 40%; left: 42%;"></div>
+                <div id="cosmicWeb"></div>
+            </div>
+            <div class="narration">
+                The whole universe exists in every tiny thing. Everything is connected.
+            </div>
+        </div>
+
+        <!-- Scene 10: Closing -->
+        <div class="scene" data-scene="10" data-duration="6000">
+            <div class="scene-background closing-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sages bowing to the rock -->
+                    <g transform="translate(400, 350)">
+                        <ellipse cx="0" cy="30" rx="45" ry="40" fill="#CD853F"/>
+                        <circle cx="-20" cy="0" r="30" fill="#8B4513"/>
+                        <line x1="0" y1="30" x2="-50" y2="50" stroke="#CD853F" stroke-width="6"/>
+                    </g>
+                    <g transform="translate(600, 350)">
+                        <ellipse cx="0" cy="30" rx="45" ry="40" fill="#D2691E"/>
+                        <circle cx="20" cy="0" r="30" fill="#8B4513"/>
+                        <line x1="0" y1="30" x2="50" y2="50" stroke="#D2691E" stroke-width="6"/>
+                    </g>
+                    <!-- The rock, glowing softly -->
+                    <g transform="translate(500, 400)">
+                        <polygon points="0,-40 35,-15 28,30 -28,30 -35,-15"
+                                 fill="#4A5568" stroke="#F59E0B" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="60" fill="none" stroke="#F59E0B" stroke-width="1" opacity="0.4">
+                            <animate attributeName="r" values="60;80;60" dur="8s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.4;0.7;0.4" dur="8s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                </svg>
+                <div class="peaceful-glow" style="top: 50%; left: 42%;"></div>
+                <div id="starField"></div>
+            </div>
+            <div class="narration">
+                They bowed to the rock respectfully, knowing that magic and mystery exist everywhere.
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">10</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        // Generate stars for closing scene
+        const starField = document.getElementById('starField');
+        if (starField) {
+            for (let i = 0; i < 100; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 70 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                starField.appendChild(star);
+            }
+        }
+
+        // Generate cosmic web for wisdom scene
+        const cosmicWeb = document.getElementById('cosmicWeb');
+        if (cosmicWeb) {
+            for (let i = 0; i < 20; i++) {
+                const connection = document.createElement('div');
+                connection.className = 'cosmic-connection';
+                connection.style.left = Math.random() * 100 + '%';
+                connection.style.top = Math.random() * 100 + '%';
+                connection.style.width = (100 + Math.random() * 300) + 'px';
+                connection.style.transform = `rotate(${Math.random() * 360}deg)`;
+                connection.style.animationDelay = Math.random() * 8 + 's';
+                cosmicWeb.appendChild(connection);
+            }
+        }
+
+        // Story logic
+        const scenes = document.querySelectorAll('.scene');
+        const sceneTitles = [
+            'Scene 1: Himalayan Mountains',
+            'Scene 2: Two Sages Walking',
+            'Scene 3: Discovery of the Rock',
+            'Scene 4: Sages Using Inner Vision',
+            'Scene 5: First World Inside Rock',
+            'Scene 6: Going Deeper - Rock Within Rock',
+            'Scene 7: Infinite Worlds Visual',
+            'Scene 8: Sages\' Realization',
+            'Scene 9: The Wisdom Moment',
+            'Scene 10: Closing'
+        ];
+
+        let currentScene = 0;
+        let isPlaying = true;
+        let sceneTimer;
+
+        const playPauseBtn = document.getElementById('playPause');
+        const restartBtn = document.getElementById('restart');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const currentSpan = document.getElementById('current');
+        const totalSpan = document.getElementById('total');
+        const sceneTitleEl = document.getElementById('sceneTitle');
+
+        totalSpan.textContent = scenes.length;
+
+        function updateButtons() {
+            prevBtn.disabled = currentScene === 0;
+            nextBtn.disabled = currentScene === scenes.length - 1;
+        }
+
+        function showScene(index) {
+            scenes.forEach(scene => scene.classList.remove('active'));
+            scenes[index].classList.add('active');
+            currentSpan.textContent = index + 1;
+            sceneTitleEl.textContent = sceneTitles[index];
+            updateButtons();
+        }
+
+        function nextScene() {
+            if (currentScene < scenes.length - 1) {
+                currentScene++;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            } else {
+                pause();
+            }
+        }
+
+        function scheduleNext() {
+            clearTimeout(sceneTimer);
+            const duration = parseInt(scenes[currentScene].dataset.duration);
+            sceneTimer = setTimeout(nextScene, duration);
+        }
+
+        function play() {
+            isPlaying = true;
+            playPauseBtn.textContent = '⏸ Pause';
+            scheduleNext();
+        }
+
+        function pause() {
+            isPlaying = false;
+            playPauseBtn.textContent = '▶ Play';
+            clearTimeout(sceneTimer);
+        }
+
+        function restart() {
+            currentScene = 0;
+            showScene(currentScene);
+            if (isPlaying) {
+                scheduleNext();
+            }
+        }
+
+        function previousScene() {
+            if (currentScene > 0) {
+                clearTimeout(sceneTimer);
+                currentScene--;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            }
+        }
+
+        function nextSceneManual() {
+            if (currentScene < scenes.length - 1) {
+                clearTimeout(sceneTimer);
+                currentScene++;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            } else {
+                pause();
+            }
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pause();
+            } else {
+                play();
+            }
+        });
+
+        restartBtn.addEventListener('click', restart);
+        prevBtn.addEventListener('click', previousScene);
+        nextBtn.addEventListener('click', nextSceneManual);
+
+        // Initialize button states
+        updateButtons();
+
+        // Start the show
+        scheduleNext();
+    </script>
+</body>
+</html>

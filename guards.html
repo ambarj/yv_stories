@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Ten Forest Guards - Yoga Vasishtha</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #064E3B 0%, #1F2937 50%, #065F46 100%);
+            color: #F3F4F6;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .scene {
+            opacity: 0;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .artwork {
+            width: 100%;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .narration {
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+            font-size: 38px;
+            line-height: 1.6;
+            padding: 40px;
+            padding-bottom: 160px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            50% { transform: translateX(10px) rotate(3deg); }
+        }
+
+        @keyframes flow {
+            0% { transform: translateX(-50px); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateX(50px); opacity: 0; }
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        @keyframes expand {
+            0%, 100% { transform: scale(0.95); }
+            50% { transform: scale(1.05); }
+        }
+
+        .rotate-slow { animation: rotate 30s linear infinite; }
+        .rotate-medium { animation: rotate 20s linear infinite; }
+        .pulse { animation: pulse 6s ease-in-out infinite; }
+        .sway { animation: sway 8s ease-in-out infinite; }
+        .flow { animation: flow 12s ease-in-out infinite; }
+        .fade { animation: fadeInOut 10s ease-in-out infinite; }
+        .expand { animation: expand 8s ease-in-out infinite; }
+    </style>
+</head>
+<body>
+
+    <!-- Scene 1: Village friends -->
+    <div class="scene active" id="scene1">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="200" fill="#065F46" opacity="0.3" class="pulse"/>
+                <circle cx="400" cy="250" r="150" fill="#064E3B" opacity="0.5" class="expand"/>
+                <g class="sway">
+                    <line x1="400" y1="100" x2="400" y2="350" stroke="#78350F" stroke-width="8"/>
+                    <circle cx="400" cy="80" r="80" fill="#065F46" opacity="0.6"/>
+                    <circle cx="380" cy="70" r="60" fill="#047857" opacity="0.5"/>
+                    <circle cx="420" cy="90" r="70" fill="#059669" opacity="0.5"/>
+                </g>
+                <g class="fade">
+                    <circle cx="350" cy="320" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="380" cy="310" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="410" cy="315" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="440" cy="320" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="370" cy="340" r="15" fill="#FCD34D" opacity="0.8"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">Ten friends lived in a peaceful village at the edge of an ancient forest. They spent their days together, laughing, working, and sharing stories under the old banyan tree.</div>
+    </div>
+
+    <!-- Scene 2: Deciding to venture -->
+    <div class="scene" id="scene2">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="sway">
+                    <rect x="50" y="100" width="15" height="300" fill="#064E3B" opacity="0.6"/>
+                    <rect x="150" y="80" width="15" height="320" fill="#065F46" opacity="0.6"/>
+                    <rect x="250" y="120" width="15" height="280" fill="#047857" opacity="0.6"/>
+                    <rect x="550" y="90" width="15" height="310" fill="#064E3B" opacity="0.6"/>
+                    <rect x="650" y="110" width="15" height="290" fill="#065F46" opacity="0.6"/>
+                    <rect x="750" y="100" width="15" height="300" fill="#047857" opacity="0.6"/>
+                </g>
+                <path d="M 100,400 Q 400,350 700,400" stroke="#F59E0B" stroke-width="4" fill="none" opacity="0.7" class="pulse"/>
+                <g class="fade">
+                    <circle cx="300" cy="360" r="8" fill="#FCD34D"/>
+                    <circle cx="350" cy="355" r="8" fill="#FCD34D"/>
+                    <circle cx="400" cy="350" r="8" fill="#FCD34D"/>
+                    <circle cx="450" cy="355" r="8" fill="#FCD34D"/>
+                    <circle cx="500" cy="360" r="8" fill="#FCD34D"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">One day, they decided to venture deep into the forest to gather rare herbs. 'Stay together,' said the eldest. 'The forest is vast and mysterious.'</div>
+    </div>
+
+    <!-- Scene 3: Walking through forest -->
+    <div class="scene" id="scene3">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="rotate-slow">
+                    <rect x="100" y="50" width="10" height="400" fill="#064E3B" opacity="0.4" transform="rotate(-10 105 250)"/>
+                    <rect x="200" y="50" width="10" height="400" fill="#065F46" opacity="0.4" transform="rotate(5 205 250)"/>
+                    <rect x="300" y="50" width="10" height="400" fill="#047857" opacity="0.4" transform="rotate(-8 305 250)"/>
+                    <rect x="400" y="50" width="10" height="400" fill="#059669" opacity="0.4" transform="rotate(3 405 250)"/>
+                    <rect x="500" y="50" width="10" height="400" fill="#064E3B" opacity="0.4" transform="rotate(-6 505 250)"/>
+                    <rect x="600" y="50" width="10" height="400" fill="#065F46" opacity="0.4" transform="rotate(8 605 250)"/>
+                    <rect x="700" y="50" width="10" height="400" fill="#047857" opacity="0.4" transform="rotate(-4 705 250)"/>
+                </g>
+                <circle cx="400" cy="250" r="120" fill="#F59E0B" opacity="0.1" class="expand"/>
+                <circle cx="400" cy="250" r="80" fill="#FCD34D" opacity="0.2" class="pulse"/>
+            </svg>
+        </div>
+        <div class="narration">They walked for hours, marveling at towering trees and singing birds. The forest seemed endless, filled with beauty and wonder at every turn.</div>
+    </div>
+
+    <!-- Scene 4: Reaching the river -->
+    <div class="scene" id="scene4">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <rect x="0" y="300" width="800" height="200" fill="#0369A1" opacity="0.5"/>
+                <g class="flow">
+                    <ellipse cx="200" cy="320" rx="60" ry="20" fill="#0891B2" opacity="0.6"/>
+                    <ellipse cx="400" cy="340" rx="50" ry="18" fill="#0891B2" opacity="0.6"/>
+                    <ellipse cx="600" cy="330" rx="55" ry="19" fill="#0891B2" opacity="0.6"/>
+                </g>
+                <circle cx="150" cy="150" r="80" fill="#F59E0B" opacity="0.7" class="fade"/>
+                <path d="M 0,300 Q 200,280 400,300 T 800,300" stroke="#0891B2" stroke-width="3" fill="none" opacity="0.8" class="pulse"/>
+                <g class="sway">
+                    <rect x="50" y="200" width="8" height="100" fill="#065F46" opacity="0.5"/>
+                    <rect x="120" y="220" width="8" height="80" fill="#064E3B" opacity="0.5"/>
+                    <rect x="700" y="210" width="8" height="90" fill="#065F46" opacity="0.5"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">As evening approached, they reached a wide river. The water sparkled in the fading sunlight. 'We must cross,' they agreed, 'before darkness falls.'</div>
+    </div>
+
+    <!-- Scene 5: Crossing the river -->
+    <div class="scene" id="scene5">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <rect x="0" y="200" width="800" height="300" fill="#0369A1" opacity="0.6"/>
+                <g class="flow">
+                    <line x1="0" y1="250" x2="800" y2="250" stroke="#0891B2" stroke-width="4" opacity="0.7"/>
+                    <line x1="0" y1="300" x2="800" y2="300" stroke="#0891B2" stroke-width="4" opacity="0.7"/>
+                    <line x1="0" y1="350" x2="800" y2="350" stroke="#0891B2" stroke-width="4" opacity="0.7"/>
+                    <line x1="0" y1="400" x2="800" y2="400" stroke="#0891B2" stroke-width="4" opacity="0.7"/>
+                </g>
+                <g class="sway">
+                    <circle cx="150" cy="320" r="12" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="250" cy="340" r="12" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="350" cy="310" r="12" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="450" cy="350" r="12" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="550" cy="330" r="12" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="650" cy="320" r="12" fill="#FCD34D" opacity="0.9"/>
+                </g>
+                <path d="M 0,200 Q 400,190 800,200" stroke="#064E3B" stroke-width="6" fill="none" opacity="0.7"/>
+            </svg>
+        </div>
+        <div class="narration">One by one, they waded through the rushing water. The current was strong, pulling at their legs. Each friend struggled but made it across safely.</div>
+    </div>
+
+    <!-- Scene 6: On far shore, worried -->
+    <div class="scene" id="scene6">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <rect x="0" y="350" width="800" height="150" fill="#065F46" opacity="0.5"/>
+                <rect x="0" y="0" width="800" height="350" fill="#0369A1" opacity="0.3"/>
+                <g class="fade">
+                    <circle cx="250" cy="380" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="300" cy="385" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="350" cy="375" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="400" cy="390" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="450" cy="380" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="500" cy="385" r="15" fill="#FCD34D" opacity="0.8"/>
+                    <circle cx="550" cy="375" r="15" fill="#FCD34D" opacity="0.8"/>
+                </g>
+                <circle cx="300" cy="360" r="40" fill="#F59E0B" opacity="0.3" class="expand"/>
+                <text x="400" y="200" font-size="80" fill="#4B5563" opacity="0.6" text-anchor="middle" class="pulse">?</text>
+            </svg>
+        </div>
+        <div class="narration">On the far shore, they collapsed, exhausted and dripping. The eldest suddenly looked around with worried eyes. 'We must count ourselves,' he said urgently. 'Did everyone make it?'</div>
+    </div>
+
+    <!-- Scene 7: First count - only nine! -->
+    <div class="scene" id="scene7">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="fade">
+                    <circle cx="200" cy="250" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="280" cy="250" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="360" cy="250" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="440" cy="250" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="520" cy="250" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="600" cy="250" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="300" cy="350" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="400" cy="350" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <circle cx="500" cy="350" r="25" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                </g>
+                <circle cx="400" cy="150" r="35" fill="#4B5563" opacity="0.3" stroke-dasharray="5,5" stroke="#1F2937" stroke-width="3" class="pulse"/>
+                <text x="400" y="165" font-size="50" fill="#EF4444" opacity="0.9" text-anchor="middle" class="expand">9</text>
+            </svg>
+        </div>
+        <div class="narration">The eldest began counting, pointing at each friend: 'One, two, three, four, five, six, seven, eight, nine...' His face went pale. 'Only nine! Someone drowned!'</div>
+    </div>
+
+    <!-- Scene 8: Panic spreads -->
+    <div class="scene" id="scene8">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="expand">
+                    <circle cx="200" cy="250" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="280" cy="250" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="360" cy="250" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="440" cy="250" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="520" cy="250" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="600" cy="250" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="300" cy="350" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="400" cy="350" r="25" fill="#4B5563" opacity="0.7"/>
+                    <circle cx="500" cy="350" r="25" fill="#4B5563" opacity="0.7"/>
+                </g>
+                <circle cx="400" cy="250" r="180" fill="#EF4444" opacity="0.1" class="pulse"/>
+                <circle cx="400" cy="250" r="140" fill="#DC2626" opacity="0.1" class="expand"/>
+                <text x="400" y="140" font-size="70" fill="#EF4444" opacity="0.8" text-anchor="middle" class="fade">9</text>
+            </svg>
+        </div>
+        <div class="narration">Panic spread through the group. Another friend counted: 'One, two, three... eight, nine.' His voice shook. 'Only nine! Who is missing?'</div>
+    </div>
+
+    <!-- Scene 9: Tears flow -->
+    <div class="scene" id="scene9">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g>
+                    <circle cx="200" cy="250" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="280" cy="250" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="360" cy="250" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="440" cy="250" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="520" cy="250" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="600" cy="250" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="300" cy="350" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="400" cy="350" r="22" fill="#1F2937" opacity="0.8"/>
+                    <circle cx="500" cy="350" r="22" fill="#1F2937" opacity="0.8"/>
+                </g>
+                <g class="flow">
+                    <ellipse cx="200" cy="280" rx="3" ry="15" fill="#0891B2" opacity="0.6"/>
+                    <ellipse cx="360" cy="285" rx="3" ry="15" fill="#0891B2" opacity="0.6"/>
+                    <ellipse cx="520" cy="280" rx="3" ry="15" fill="#0891B2" opacity="0.6"/>
+                    <ellipse cx="400" cy="380" rx="3" ry="15" fill="#0891B2" opacity="0.6"/>
+                </g>
+                <text x="400" y="450" font-size="60" fill="#4B5563" opacity="0.5" text-anchor="middle" class="pulse">?</text>
+            </svg>
+        </div>
+        <div class="narration">A third friend tried counting. Again, only nine. Tears began to flow. 'One of us is gone! Lost to the river!' They wept for their missing companion.</div>
+    </div>
+
+    <!-- Scene 10: Everyone counts - always nine -->
+    <div class="scene" id="scene10">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="rotate-medium">
+                    <circle cx="400" cy="250" r="120" fill="none" stroke="#4B5563" stroke-width="2" opacity="0.4"/>
+                    <circle cx="400" cy="130" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="500" cy="180" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="530" cy="290" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="460" cy="380" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="340" cy="380" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="270" cy="290" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="300" cy="180" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="400" cy="250" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="480" cy="250" r="20" fill="#1F2937" opacity="0.7"/>
+                </g>
+                <text x="400" y="110" font-size="90" fill="#EF4444" opacity="0.7" text-anchor="middle" class="pulse">9</text>
+            </svg>
+        </div>
+        <div class="narration">Each friend took turns counting. Every time, the same terrible result: only nine people. Their grief grew deeper. Who had the river claimed?</div>
+    </div>
+
+    <!-- Scene 11: Wise traveler appears -->
+    <div class="scene" id="scene11">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="650" cy="250" r="80" fill="#F59E0B" opacity="0.6" class="expand"/>
+                <circle cx="650" cy="250" r="60" fill="#FBBF24" opacity="0.7" class="pulse"/>
+                <circle cx="650" cy="220" r="25" fill="#FCD34D" opacity="0.9"/>
+                <rect x="630" y="245" width="40" height="80" fill="#F59E0B" opacity="0.8"/>
+                <g class="fade">
+                    <circle cx="200" cy="300" r="18" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="260" cy="300" r="18" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="320" cy="300" r="18" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="230" cy="360" r="18" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="290" cy="360" r="18" fill="#1F2937" opacity="0.7"/>
+                </g>
+                <path d="M 400,300 L 620,240" stroke="#F59E0B" stroke-width="3" opacity="0.5" class="pulse"/>
+            </svg>
+        </div>
+        <div class="narration">A wise traveler happened upon them and saw their distress. 'Why do you weep, friends?' she asked gently. 'What tragedy has befallen you?'</div>
+    </div>
+
+    <!-- Scene 12: "We were ten, now only nine!" -->
+    <div class="scene" id="scene12">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g>
+                    <circle cx="150" cy="280" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="210" cy="280" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="270" cy="280" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="330" cy="280" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="390" cy="280" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="180" cy="340" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="240" cy="340" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="300" cy="340" r="20" fill="#1F2937" opacity="0.7"/>
+                    <circle cx="360" cy="340" r="20" fill="#1F2937" opacity="0.7"/>
+                </g>
+                <text x="500" y="250" font-size="100" fill="#4B5563" opacity="0.4" text-anchor="middle">10</text>
+                <line x1="450" y1="200" x2="550" y2="300" stroke="#EF4444" stroke-width="6" opacity="0.7" class="pulse"/>
+                <text x="500" y="360" font-size="100" fill="#EF4444" opacity="0.7" text-anchor="middle" class="expand">9</text>
+            </svg>
+        </div>
+        <div class="narration">'We were ten when we entered the river,' sobbed the eldest, 'but now we are only nine. One friend has drowned, but we don't know which one!'</div>
+    </div>
+
+    <!-- Scene 13: Count again -->
+    <div class="scene" id="scene13">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="600" cy="250" r="70" fill="#F59E0B" opacity="0.5" class="pulse"/>
+                <circle cx="600" cy="220" r="22" fill="#FCD34D" opacity="0.9"/>
+                <rect x="582" y="242" width="36" height="70" fill="#F59E0B" opacity="0.8"/>
+                <g class="expand">
+                    <circle cx="200" cy="250" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="260" cy="250" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="320" cy="250" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="380" cy="250" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="230" cy="310" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="290" cy="310" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="350" cy="310" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="410" cy="310" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                    <circle cx="320" cy="370" r="18" fill="#1F2937" opacity="0.7" stroke="#F59E0B" stroke-width="2"/>
+                </g>
+                <text x="400" y="450" font-size="70" fill="#EF4444" opacity="0.6" text-anchor="middle" class="fade">9</text>
+            </svg>
+        </div>
+        <div class="narration">The wise woman smiled kindly. 'Count yourselves once more,' she said. The eldest counted: 'One, two, three... eight, nine. See? Only nine remain!'</div>
+    </div>
+
+    <!-- Scene 14: "You forget to count yourself!" -->
+    <div class="scene" id="scene14">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="150" fill="#FBBF24" opacity="0.2" class="expand"/>
+                <circle cx="400" cy="250" r="100" fill="#F59E0B" opacity="0.3" class="pulse"/>
+                <circle cx="600" cy="200" r="50" fill="#F59E0B" opacity="0.7" class="pulse"/>
+                <circle cx="600" cy="180" r="18" fill="#FCD34D" opacity="0.9"/>
+                <rect x="585" y="198" width="30" height="50" fill="#F59E0B" opacity="0.8"/>
+                <text x="400" y="270" font-size="120" fill="#F3F4F6" opacity="0.8" text-anchor="middle" class="expand">!</text>
+            </svg>
+        </div>
+        <div class="narration">The traveler's eyes twinkled with understanding. 'Ah, I see your mistake. When you count, you forget to count yourself! You are looking for the tenth, but you ARE the tenth.'</div>
+    </div>
+
+    <!-- Scene 15: Counting with tenth included -->
+    <div class="scene" id="scene15">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="fade">
+                    <circle cx="200" cy="200" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="200" y="210" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">1</text>
+
+                    <circle cx="280" cy="200" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="280" y="210" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">2</text>
+
+                    <circle cx="360" cy="200" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="360" y="210" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">3</text>
+
+                    <circle cx="440" cy="200" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="440" y="210" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">4</text>
+
+                    <circle cx="520" cy="200" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="520" y="210" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">5</text>
+
+                    <circle cx="600" cy="200" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="600" y="210" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">6</text>
+
+                    <circle cx="280" cy="300" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="280" y="310" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">7</text>
+
+                    <circle cx="400" cy="300" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="400" y="310" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">8</text>
+
+                    <circle cx="520" cy="300" r="22" fill="#FCD34D" opacity="0.8" stroke="#F59E0B" stroke-width="3"/>
+                    <text x="520" y="310" font-size="20" fill="#1F2937" text-anchor="middle" font-weight="bold">9</text>
+
+                    <circle cx="400" cy="400" r="28" fill="#FBBF24" opacity="0.9" stroke="#F59E0B" stroke-width="4" class="expand"/>
+                    <text x="400" y="415" font-size="28" fill="#1F2937" text-anchor="middle" font-weight="bold">10</text>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">She pointed at each friend, counting aloud: 'One, two, three, four, five, six, seven, eight, nine...' Then she pointed at the counter himself: 'And YOU are ten!'</div>
+    </div>
+
+    <!-- Scene 16: Realization dawns -->
+    <div class="scene" id="scene16">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="150" r="100" fill="#FBBF24" opacity="0.7" class="expand"/>
+                <circle cx="400" cy="150" r="130" fill="#FCD34D" opacity="0.4" class="pulse"/>
+                <circle cx="400" cy="150" r="160" fill="#F59E0B" opacity="0.2" class="expand"/>
+                <g class="fade">
+                    <line x1="400" y1="150" x2="250" y2="80" stroke="#FBBF24" stroke-width="4" opacity="0.7"/>
+                    <line x1="400" y1="150" x2="550" y2="80" stroke="#FBBF24" stroke-width="4" opacity="0.7"/>
+                    <line x1="400" y1="150" x2="200" y2="200" stroke="#FCD34D" stroke-width="4" opacity="0.7"/>
+                    <line x1="400" y1="150" x2="600" y2="200" stroke="#FCD34D" stroke-width="4" opacity="0.7"/>
+                    <line x1="400" y1="150" x2="250" y2="250" stroke="#F59E0B" stroke-width="4" opacity="0.7"/>
+                    <line x1="400" y1="150" x2="550" y2="250" stroke="#F59E0B" stroke-width="4" opacity="0.7"/>
+                </g>
+                <g>
+                    <circle cx="300" cy="350" r="20" fill="#F3F4F6" opacity="0.8" class="pulse"/>
+                    <circle cx="370" cy="350" r="20" fill="#F3F4F6" opacity="0.8" class="pulse"/>
+                    <circle cx="440" cy="350" r="20" fill="#F3F4F6" opacity="0.8" class="pulse"/>
+                    <circle cx="510" cy="350" r="20" fill="#F3F4F6" opacity="0.8" class="pulse"/>
+                </g>
+            </svg>
+        </div>
+        <div class="narration">Realization dawned on their faces like sunrise. Each friend had counted everyone else but forgotten to include themselves! The 'missing' friend was never missing at all.</div>
+    </div>
+
+    <!-- Scene 17: Joy erupts! -->
+    <div class="scene" id="scene17">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <g class="expand">
+                    <circle cx="200" cy="250" r="25" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="280" cy="220" r="25" fill="#FBBF24" opacity="0.9"/>
+                    <circle cx="360" cy="250" r="25" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="440" cy="230" r="25" fill="#FBBF24" opacity="0.9"/>
+                    <circle cx="520" cy="250" r="25" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="600" cy="240" r="25" fill="#FBBF24" opacity="0.9"/>
+                    <circle cx="300" cy="340" r="25" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="400" cy="330" r="25" fill="#FBBF24" opacity="0.9"/>
+                    <circle cx="500" cy="340" r="25" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="400" cy="420" r="25" fill="#FBBF24" opacity="0.9"/>
+                </g>
+                <g class="rotate-medium">
+                    <circle cx="400" cy="250" r="180" fill="none" stroke="#F59E0B" stroke-width="3" opacity="0.5"/>
+                    <circle cx="400" cy="250" r="150" fill="none" stroke="#FBBF24" stroke-width="3" opacity="0.4"/>
+                    <circle cx="400" cy="250" r="120" fill="none" stroke="#FCD34D" stroke-width="3" opacity="0.3"/>
+                </g>
+                <text x="400" y="130" font-size="80" fill="#F3F4F6" opacity="0.9" text-anchor="middle" class="pulse">10!</text>
+            </svg>
+        </div>
+        <div class="narration">Joy erupted! They laughed at their confusion, tears of grief transforming into tears of relief. All ten friends were safe. No one had been lost to the river.</div>
+    </div>
+
+    <!-- Scene 18: Wise traveler teaches -->
+    <div class="scene" id="scene18">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="600" cy="250" r="80" fill="#F59E0B" opacity="0.7" class="pulse"/>
+                <circle cx="600" cy="220" r="28" fill="#FCD34D" opacity="0.9"/>
+                <rect x="578" y="248" width="44" height="85" fill="#F59E0B" opacity="0.8"/>
+                <circle cx="600" cy="160" r="50" fill="#FBBF24" opacity="0.4" class="expand"/>
+                <path d="M 550,250 L 250,250" stroke="#F59E0B" stroke-width="4" opacity="0.6" class="fade"/>
+                <g class="pulse">
+                    <circle cx="200" cy="250" r="20" fill="#F3F4F6" opacity="0.6"/>
+                    <circle cx="200" cy="250" r="12" fill="#1F2937" opacity="0.7"/>
+                </g>
+                <circle cx="400" cy="400" r="80" fill="#FBBF24" opacity="0.2" class="expand"/>
+                <text x="400" y="420" font-size="50" fill="#F3F4F6" opacity="0.6" text-anchor="middle" class="fade">search</text>
+            </svg>
+        </div>
+        <div class="narration">The wise traveler spoke: 'This is like life itself. We search everywhere for completeness, happiness, and peace—looking outside ourselves for what we imagine is missing.'</div>
+    </div>
+
+    <!-- Scene 19: "You ARE already complete" -->
+    <div class="scene" id="scene19">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="180" fill="#FBBF24" opacity="0.3" class="expand"/>
+                <circle cx="400" cy="250" r="140" fill="#F59E0B" opacity="0.4" class="pulse"/>
+                <circle cx="400" cy="250" r="100" fill="#FCD34D" opacity="0.5" class="expand"/>
+                <circle cx="400" cy="250" r="60" fill="#F3F4F6" opacity="0.7" class="pulse"/>
+                <g class="rotate-slow">
+                    <circle cx="400" cy="100" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="550" cy="180" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="580" cy="300" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="500" cy="410" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="300" cy="410" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="220" cy="300" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="250" cy="180" r="15" fill="#FBBF24" opacity="0.8"/>
+                    <circle cx="400" cy="250" r="15" fill="#F3F4F6" opacity="0.9"/>
+                </g>
+                <text x="400" y="270" font-size="60" fill="#F3F4F6" opacity="0.9" text-anchor="middle">YOU</text>
+            </svg>
+        </div>
+        <div class="narration">'But like the tenth friend, what we seek is never truly lost. We ARE already complete. We just forget to count ourselves in the equation of our own wholeness.'</div>
+    </div>
+
+    <!-- Scene 20: Return home wiser -->
+    <div class="scene" id="scene20">
+        <div class="artwork">
+            <svg width="800" height="500" viewBox="0 0 800 500">
+                <circle cx="400" cy="250" r="200" fill="#F59E0B" opacity="0.2" class="pulse"/>
+                <circle cx="400" cy="250" r="150" fill="#FBBF24" opacity="0.3" class="expand"/>
+                <g class="sway">
+                    <line x1="400" y1="120" x2="400" y2="350" stroke="#78350F" stroke-width="10"/>
+                    <circle cx="400" cy="90" r="90" fill="#065F46" opacity="0.7"/>
+                    <circle cx="370" cy="75" r="65" fill="#047857" opacity="0.6"/>
+                    <circle cx="430" cy="100" r="75" fill="#059669" opacity="0.6"/>
+                </g>
+                <g class="fade">
+                    <circle cx="320" cy="340" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="360" cy="330" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="400" cy="335" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="440" cy="330" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="480" cy="340" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="340" cy="370" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="380" cy="365" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="420" cy="368" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="460" cy="365" r="18" fill="#FCD34D" opacity="0.9"/>
+                    <circle cx="400" cy="395" r="18" fill="#FBBF24" opacity="0.9"/>
+                </g>
+                <circle cx="400" cy="250" r="100" fill="#F3F4F6" opacity="0.1" class="expand"/>
+            </svg>
+        </div>
+        <div class="narration">The friends thanked the traveler and returned home wiser. They never forgot the lesson: the treasure you seek is not somewhere else. You are already whole, already complete, already home.</div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">20</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        const sceneDurations = [11, 10, 9, 10, 10, 12, 13, 10, 11, 10, 10, 11, 11, 13, 13, 12, 11, 12, 13, 14];
+        let currentScene = 1;
+        let isPlaying = true;
+        let timer = null;
+
+        function showScene(n) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById('scene' + n).classList.add('active');
+            document.getElementById('current').textContent = n;
+            currentScene = n;
+            updateButtons();
+
+            if (isPlaying && n < sceneDurations.length) {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    if (currentScene < sceneDurations.length) {
+                        showScene(currentScene + 1);
+                    }
+                }, sceneDurations[n - 1] * 1000);
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prev').disabled = currentScene === 1;
+            document.getElementById('next').disabled = currentScene === sceneDurations.length;
+        }
+
+        document.getElementById('playPause').addEventListener('click', function() {
+            isPlaying = !isPlaying;
+            this.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+            if (isPlaying && currentScene < sceneDurations.length) {
+                showScene(currentScene);
+            } else {
+                clearTimeout(timer);
+            }
+        });
+
+        document.getElementById('prev').addEventListener('click', function() {
+            if (currentScene > 1) {
+                clearTimeout(timer);
+                showScene(currentScene - 1);
+            }
+        });
+
+        document.getElementById('next').addEventListener('click', function() {
+            if (currentScene < sceneDurations.length) {
+                clearTimeout(timer);
+                showScene(currentScene + 1);
+            }
+        });
+
+        document.getElementById('restart').addEventListener('click', function() {
+            clearTimeout(timer);
+            isPlaying = true;
+            document.getElementById('playPause').textContent = '⏸ Pause';
+            showScene(1);
+        });
+
+        showScene(1);
+    </script>
+</body>
+</html>

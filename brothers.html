@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Three Brothers and Their Worlds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .story-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .scene-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .narration {
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 50%, transparent);
+            padding: 80px 120px 160px 120px;
+            color: #fff;
+            font-size: 38px;
+            line-height: 1.8;
+            text-align: center;
+            text-shadow: 3px 3px 12px rgba(0,0,0,1);
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .control-btn:disabled:hover {
+            background: rgba(255,255,255,0.15);
+            border-color: rgba(255,255,255,0.4);
+            transform: translateY(0);
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        .title {
+            position: fixed;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.9);
+            font-size: 24px;
+            z-index: 50;
+            text-align: center;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.8);
+            font-weight: 300;
+        }
+
+        .scene-number {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.6);
+            font-size: 16px;
+            z-index: 50;
+            letter-spacing: 2px;
+        }
+
+        /* Scene 1: Royal Palace */
+        .palace-bg {
+            background: linear-gradient(to bottom,
+                #CD853F 0%,
+                #A0522D 30%,
+                #8B4513 60%,
+                #6B4423 100%);
+        }
+
+        .palace-structure {
+            animation: palaceFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes palaceFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .royal-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,215,0,0.3) 0%, transparent 70%);
+            animation: royalPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes royalPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
+        }
+
+        /* Scene 2: Three Young Princes */
+        .unified-bg {
+            background: linear-gradient(135deg,
+                #8B4513 0%,
+                #A0522D 50%,
+                #CD853F 100%);
+        }
+
+        .unity-aura {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.3);
+            animation: unityPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes unityPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 0.9; }
+        }
+
+        /* Scene 3: Princes Together */
+        .shared-bg {
+            background: linear-gradient(to bottom,
+                #A0522D 0%,
+                #8B4513 50%,
+                #6B4423 100%);
+        }
+
+        /* Scene 4: Wise Sage Arrives */
+        .sage-arrival-bg {
+            background: radial-gradient(circle at center,
+                #F59E0B 0%,
+                #D97706 30%,
+                #8B4513 60%,
+                #1A202C 100%);
+        }
+
+        .mystical-aura {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245,158,11,0.5) 0%, transparent 70%);
+            animation: mysticPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes mysticPulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+
+        /* Scene 5: The Prophecy */
+        .prophecy-bg {
+            background: linear-gradient(to bottom,
+                #2D3748 0%,
+                #1A202C 50%,
+                #000000 100%);
+        }
+
+        .path-glow {
+            position: absolute;
+            width: 3px;
+            height: 300px;
+            animation: pathGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes pathGlow {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Warrior theme - Red */
+        .warrior-bg {
+            background: linear-gradient(135deg,
+                #DC2626 0%,
+                #991B1B 50%,
+                #7F1D1D 100%);
+        }
+
+        .warrior-stream {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(220,38,38,0.6) 0%, transparent 70%);
+            animation: warriorPulse 5s ease-in-out infinite;
+        }
+
+        @keyframes warriorPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+            50% { transform: scale(1.3) rotate(180deg); opacity: 1; }
+        }
+
+        /* Scholar theme - Blue */
+        .scholar-bg {
+            background: linear-gradient(135deg,
+                #2563EB 0%,
+                #1E40AF 50%,
+                #1E3A8A 100%);
+        }
+
+        .scholar-stream {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(37,99,235,0.6) 0%, transparent 70%);
+            animation: scholarPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes scholarPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* Hermit theme - Green */
+        .hermit-bg {
+            background: linear-gradient(135deg,
+                #059669 0%,
+                #047857 50%,
+                #065F46 100%);
+        }
+
+        .hermit-stream {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(5,150,105,0.6) 0%, transparent 70%);
+            animation: hermitPulse 7s ease-in-out infinite;
+        }
+
+        @keyframes hermitPulse {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* Years pass animation */
+        .timeline-bg {
+            background: linear-gradient(to right,
+                #DC2626 0%,
+                #991B1B 20%,
+                #2563EB 40%,
+                #1E40AF 60%,
+                #059669 80%,
+                #047857 100%);
+        }
+
+        .timeline-pulse {
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            background: rgba(255,255,255,0.5);
+            top: 50%;
+            animation: timeFlow 20s linear infinite;
+        }
+
+        @keyframes timeFlow {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Reunion scene */
+        .reunion-bg {
+            background: radial-gradient(circle at center,
+                #CD853F 0%,
+                #8B4513 40%,
+                #2D3748 100%);
+        }
+
+        .convergence-line {
+            position: absolute;
+            width: 3px;
+            height: 400px;
+            animation: convergePulse 6s ease-in-out infinite;
+        }
+
+        @keyframes convergePulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Sage returns */
+        .sage-return-bg {
+            background: radial-gradient(circle at center,
+                #F59E0B 0%,
+                #D97706 30%,
+                #8B4513 50%,
+                #1A202C 100%);
+        }
+
+        /* Mind as painter */
+        .painter-bg {
+            background: linear-gradient(to bottom,
+                #1E1B4B 0%,
+                #312E81 30%,
+                #1E3A8A 60%,
+                #000000 100%);
+        }
+
+        .paint-flow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            animation: paintPulse 10s ease-in-out infinite;
+        }
+
+        @keyframes paintPulse {
+            0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.4) rotate(360deg); opacity: 1; }
+        }
+
+        /* Enlightenment */
+        .enlightenment-bg {
+            background: radial-gradient(circle at center,
+                #FCD34D 0%,
+                #F59E0B 30%,
+                #8B4513 60%,
+                #1A202C 100%);
+        }
+
+        .enlightened-aura {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(252,211,77,0.6) 0%, transparent 70%);
+            animation: enlightenAura 6s ease-in-out infinite;
+        }
+
+        @keyframes enlightenAura {
+            0%, 100% { transform: scale(1); opacity: 0.6; }
+            50% { transform: scale(1.5); opacity: 1; }
+        }
+
+        /* Unity in diversity */
+        .harmony-bg {
+            background: linear-gradient(135deg,
+                #DC2626 0%,
+                #2563EB 50%,
+                #059669 100%);
+        }
+
+        .harmony-wave {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.4);
+            animation: harmonyRipple 8s ease-out infinite;
+        }
+
+        @keyframes harmonyRipple {
+            0% { transform: scale(0); opacity: 1; }
+            100% { transform: scale(3); opacity: 0; }
+        }
+
+        /* Closing message */
+        .closing-bg {
+            background: linear-gradient(to bottom,
+                #1E1B4B 0%,
+                #1A202C 50%,
+                #000000 100%);
+        }
+
+        .star {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: white;
+            border-radius: 50%;
+            animation: starTwinkle 4s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+
+        .choice-glow {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            animation: choicePulse 8s ease-in-out infinite;
+        }
+
+        @keyframes choicePulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.9; }
+        }
+
+        .rotate-slow {
+            animation: rotateSlow 30s linear infinite;
+        }
+
+        @keyframes rotateSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .diverge-animate {
+            animation: divergeAnimation 25s ease-out forwards;
+        }
+
+        @keyframes divergeAnimation {
+            0% { opacity: 0; transform: translateY(0) scale(1); }
+            50% { opacity: 1; }
+            100% { opacity: 1; transform: translateY(-50px) scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="title">The Three Brothers and Their Worlds</div>
+    <div class="scene-number" id="sceneTitle">Scene 1: Royal Palace</div>
+
+    <div class="story-container">
+        <!-- Scene 1: Opening - Royal Palace -->
+        <div class="scene active" data-scene="1" data-duration="6000">
+            <div class="scene-background palace-bg">
+                <svg class="palace-structure" width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Palace structure -->
+                    <g transform="translate(500, 400)">
+                        <!-- Main palace -->
+                        <rect x="-200" y="-150" width="400" height="150" fill="#8B4513" stroke="#CD853F" stroke-width="3"/>
+                        <!-- Towers -->
+                        <rect x="-220" y="-200" width="60" height="200" fill="#A0522D" stroke="#CD853F" stroke-width="2"/>
+                        <rect x="160" y="-200" width="60" height="200" fill="#A0522D" stroke="#CD853F" stroke-width="2"/>
+                        <!-- Central dome -->
+                        <ellipse cx="0" cy="-150" rx="80" ry="50" fill="#CD853F" stroke="#FFD700" stroke-width="2"/>
+                        <!-- Royal symbol -->
+                        <circle cx="0" cy="-150" r="25" fill="#FFD700" opacity="0.8">
+                            <animate attributeName="opacity" values="0.5;1;0.5" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                </svg>
+                <div class="royal-glow" style="top: 35%; left: 40%;"></div>
+            </div>
+            <div class="narration">
+                Once upon a time, there lived a great king named Viduratha.
+            </div>
+        </div>
+
+        <!-- Scene 2: Three Young Princes -->
+        <div class="scene" data-scene="2" data-duration="6000">
+            <div class="scene-background unified-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three princes side by side - unified -->
+                    <g transform="translate(350, 300)">
+                        <circle cx="0" cy="0" r="50" fill="#8B4513" opacity="0.9"/>
+                        <circle cx="0" cy="-15" r="8" fill="#CD853F"/>
+                        <rect x="-40" y="50" width="80" height="100" fill="#A0522D" rx="5"/>
+                    </g>
+                    <g transform="translate(500, 300)">
+                        <circle cx="0" cy="0" r="50" fill="#8B4513" opacity="0.9"/>
+                        <circle cx="0" cy="-15" r="8" fill="#CD853F"/>
+                        <rect x="-40" y="50" width="80" height="100" fill="#A0522D" rx="5"/>
+                    </g>
+                    <g transform="translate(650, 300)">
+                        <circle cx="0" cy="0" r="50" fill="#8B4513" opacity="0.9"/>
+                        <circle cx="0" cy="-15" r="8" fill="#CD853F"/>
+                        <rect x="-40" y="50" width="80" height="100" fill="#A0522D" rx="5"/>
+                    </g>
+                    <!-- Unity circle around all three -->
+                    <circle cx="500" cy="320" r="200" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="3">
+                        <animate attributeName="r" values="200;220;200" dur="8s" repeatCount="indefinite"/>
+                    </circle>
+                </svg>
+                <div class="unity-aura" style="top: 40%; left: 38%;"></div>
+            </div>
+            <div class="narration">
+                He had three young princes who grew up together in the same palace.
+            </div>
+        </div>
+
+        <!-- Scene 3: Princes Together -->
+        <div class="scene" data-scene="3" data-duration="6000">
+            <div class="scene-background shared-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Central table/teacher symbol -->
+                    <ellipse cx="500" cy="300" rx="150" ry="80" fill="#6B4423" stroke="#CD853F" stroke-width="3"/>
+                    <!-- Three princes around center -->
+                    <g transform="translate(350, 280)">
+                        <circle cx="0" cy="0" r="40" fill="#8B4513"/>
+                        <rect x="-30" y="40" width="60" height="80" fill="#A0522D" rx="5"/>
+                    </g>
+                    <g transform="translate(500, 220)">
+                        <circle cx="0" cy="0" r="40" fill="#8B4513"/>
+                        <rect x="-30" y="40" width="60" height="80" fill="#A0522D" rx="5"/>
+                    </g>
+                    <g transform="translate(650, 280)">
+                        <circle cx="0" cy="0" r="40" fill="#8B4513"/>
+                        <rect x="-30" y="40" width="60" height="80" fill="#A0522D" rx="5"/>
+                    </g>
+                    <!-- Shared wisdom rays -->
+                    <line x1="500" y1="300" x2="350" y2="280" stroke="#F59E0B" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite"/>
+                    </line>
+                    <line x1="500" y1="300" x2="500" y2="220" stroke="#F59E0B" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="1s"/>
+                    </line>
+                    <line x1="500" y1="300" x2="650" y2="280" stroke="#F59E0B" stroke-width="2" opacity="0.6">
+                        <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" begin="2s"/>
+                    </line>
+                </svg>
+            </div>
+            <div class="narration">
+                The three brothers ate the same food and learned from the same teachers.
+            </div>
+        </div>
+
+        <!-- Scene 4: Wise Sage Arrives -->
+        <div class="scene" data-scene="4" data-duration="6000">
+            <div class="scene-background sage-arrival-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sage figure with mystical aura -->
+                    <g transform="translate(500, 350)">
+                        <ellipse cx="0" cy="40" rx="60" ry="90" fill="#D97706"/>
+                        <circle cx="0" cy="0" r="50" fill="#8B4513"/>
+                        <circle cx="0" cy="-10" r="15" fill="#FCD34D">
+                            <animate attributeName="r" values="15;20;15" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Staff -->
+                        <line x1="-60" y1="140" x2="-60" y2="-60" stroke="#A0522D" stroke-width="6"/>
+                        <circle cx="-60" cy="-60" r="20" fill="none" stroke="#F59E0B" stroke-width="3">
+                            <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                </svg>
+                <div class="mystical-aura" style="top: 40%; left: 42%;"></div>
+                <div class="mystical-aura" style="top: 40%; left: 42%; animation-delay: 1.5s;"></div>
+            </div>
+            <div class="narration">
+                One day, a wise sage visited and told the king something mysterious.
+            </div>
+        </div>
+
+        <!-- Scene 5: The Prophecy -->
+        <div class="scene" data-scene="5" data-duration="6000">
+            <div class="scene-background prophecy-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three paths beginning to diverge -->
+                    <g transform="translate(500, 500)">
+                        <!-- Starting point -->
+                        <circle cx="0" cy="0" r="25" fill="#F59E0B">
+                            <animate attributeName="r" values="25;30;25" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Red path (warrior) -->
+                        <path d="M0,0 Q-150,-100 -250,-250" fill="none" stroke="#DC2626" stroke-width="4" opacity="0.7" stroke-dasharray="10,5">
+                            <animate attributeName="stroke-dashoffset" from="0" to="-150" dur="6s" repeatCount="indefinite"/>
+                        </path>
+                        <!-- Blue path (scholar) -->
+                        <path d="M0,0 L0,-300" fill="none" stroke="#2563EB" stroke-width="4" opacity="0.7" stroke-dasharray="10,5">
+                            <animate attributeName="stroke-dashoffset" from="0" to="-150" dur="6s" repeatCount="indefinite"/>
+                        </path>
+                        <!-- Green path (hermit) -->
+                        <path d="M0,0 Q150,-100 250,-250" fill="none" stroke="#059669" stroke-width="4" opacity="0.7" stroke-dasharray="10,5">
+                            <animate attributeName="stroke-dashoffset" from="0" to="-150" dur="6s" repeatCount="indefinite"/>
+                        </path>
+                    </g>
+                </svg>
+                <div class="path-glow" style="top: 20%; left: 25%; background: linear-gradient(to bottom, rgba(220,38,38,0.6), transparent);"></div>
+                <div class="path-glow" style="top: 20%; left: 50%; background: linear-gradient(to bottom, rgba(37,99,235,0.6), transparent);"></div>
+                <div class="path-glow" style="top: 20%; left: 75%; background: linear-gradient(to bottom, rgba(5,150,105,0.6), transparent);"></div>
+            </div>
+            <div class="narration">
+                'Your three sons will each live completely different lives, even though they start from the same place.'
+            </div>
+        </div>
+
+        <!-- Scene 6: First Prince - Childhood Dreams -->
+        <div class="scene" data-scene="6" data-duration="6000">
+            <div class="scene-background warrior-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Young prince with warrior thoughts -->
+                    <g transform="translate(300, 350)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#DC2626" rx="5"/>
+                    </g>
+                    <!-- Thought streams - warrior symbols -->
+                    <g class="diverge-animate">
+                        <!-- Sword symbol -->
+                        <g transform="translate(550, 200)">
+                            <rect x="-8" y="0" width="16" height="100" fill="#991B1B" stroke="#FFD700" stroke-width="2"/>
+                            <rect x="-30" y="30" width="60" height="10" fill="#7F1D1D"/>
+                            <polygon points="0,-15 15,0 0,0 -15,0" fill="#CD853F"/>
+                        </g>
+                        <!-- Shield symbol -->
+                        <g transform="translate(700, 300)">
+                            <path d="M0,0 L40,10 L35,70 L0,85 L-35,70 L-40,10 Z" fill="#991B1B" stroke="#FFD700" stroke-width="3"/>
+                            <circle cx="0" cy="40" r="15" fill="#FFD700"/>
+                        </g>
+                        <!-- Battle energy -->
+                        <polygon points="600,400 620,440 600,480 580,440" fill="#DC2626" opacity="0.6">
+                            <animateTransform attributeName="transform" type="rotate" from="0 600 440" to="360 600 440" dur="8s" repeatCount="indefinite"/>
+                        </polygon>
+                    </g>
+                </svg>
+                <div class="warrior-stream" style="top: 30%; left: 55%;"></div>
+                <div class="warrior-stream" style="top: 50%; left: 70%; animation-delay: 1s;"></div>
+            </div>
+            <div class="narration">
+                The eldest prince loved adventure and bravery. He constantly thought about courage and battles.
+            </div>
+        </div>
+
+        <!-- Scene 7: First Prince - Warrior King -->
+        <div class="scene" data-scene="7" data-duration="7000">
+            <div class="scene-background warrior-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Warrior king figure -->
+                    <g transform="translate(500, 350)">
+                        <!-- Crown -->
+                        <polygon points="-40,-60 -20,-90 0,-80 20,-90 40,-60" fill="#FFD700" stroke="#FFA500" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="55" fill="#8B4513"/>
+                        <rect x="-50" y="55" width="100" height="120" fill="#DC2626" stroke="#991B1B" stroke-width="3" rx="5"/>
+                        <!-- Sword in hand -->
+                        <g transform="translate(80, 100)">
+                            <rect x="-6" y="0" width="12" height="80" fill="#7F1D1D" stroke="#FFD700" stroke-width="2"/>
+                            <rect x="-25" y="25" width="50" height="8" fill="#991B1B"/>
+                        </g>
+                    </g>
+                    <!-- Battle formations - geometric patterns -->
+                    <g opacity="0.5">
+                        <polygon points="200,150 250,180 200,210" fill="#DC2626" class="rotate-slow" transform-origin="225 180"/>
+                        <polygon points="800,400 850,430 800,460" fill="#991B1B" class="rotate-slow" transform-origin="825 430"/>
+                        <rect x="150" y="450" width="40" height="40" fill="#7F1D1D" transform="rotate(45 170 470)"/>
+                        <rect x="750" y="150" width="40" height="40" fill="#DC2626" transform="rotate(45 770 170)"/>
+                    </g>
+                </svg>
+                <div class="warrior-stream" style="top: 20%; left: 20%;"></div>
+                <div class="warrior-stream" style="top: 60%; left: 75%;"></div>
+            </div>
+            <div class="narration">
+                His thoughts shaped his reality. He became a great warrior king, fought battles, and lived a life full of glory!
+            </div>
+        </div>
+
+        <!-- Scene 8: Second Prince - Childhood Dreams -->
+        <div class="scene" data-scene="8" data-duration="6000">
+            <div class="scene-background scholar-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Young prince with scholar thoughts -->
+                    <g transform="translate(300, 350)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#2563EB" rx="5"/>
+                    </g>
+                    <!-- Thought streams - book and music symbols -->
+                    <g class="diverge-animate">
+                        <!-- Book symbol -->
+                        <g transform="translate(550, 220)">
+                            <rect x="-40" y="0" width="80" height="100" fill="#1E40AF" stroke="#FCD34D" stroke-width="3" rx="3"/>
+                            <line x1="-20" y1="30" x2="20" y2="30" stroke="#FCD34D" stroke-width="2"/>
+                            <line x1="-20" y1="50" x2="20" y2="50" stroke="#FCD34D" stroke-width="2"/>
+                            <line x1="-20" y1="70" x2="20" y2="70" stroke="#FCD34D" stroke-width="2"/>
+                        </g>
+                        <!-- Musical notes -->
+                        <g transform="translate(680, 350)">
+                            <circle cx="0" cy="40" r="12" fill="#1E3A8A"/>
+                            <rect x="10" y="-20" width="3" height="60" fill="#1E3A8A"/>
+                            <circle cx="35" cy="35" r="12" fill="#1E3A8A"/>
+                            <rect x="45" y="-25" width="3" height="60" fill="#1E3A8A"/>
+                            <path d="M13,-20 Q30,-10 48,-25" fill="none" stroke="#1E3A8A" stroke-width="3"/>
+                        </g>
+                        <!-- Scroll -->
+                        <g transform="translate(700, 200)">
+                            <rect x="-5" y="0" width="10" height="80" fill="#A0522D"/>
+                            <rect x="-40" y="10" width="80" height="60" fill="#FCD34D" stroke="#D97706" stroke-width="2" rx="3"/>
+                        </g>
+                    </g>
+                </svg>
+                <div class="scholar-stream" style="top: 35%; left: 55%;"></div>
+                <div class="scholar-stream" style="top: 55%; left: 68%; animation-delay: 1.5s;"></div>
+            </div>
+            <div class="narration">
+                The middle prince loved books and music. He thought about knowledge and poetry.
+            </div>
+        </div>
+
+        <!-- Scene 9: Second Prince - Scholar Poet -->
+        <div class="scene" data-scene="9" data-duration="7000">
+            <div class="scene-background scholar-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Scholar figure -->
+                    <g transform="translate(500, 350)">
+                        <circle cx="0" cy="0" r="55" fill="#8B4513"/>
+                        <rect x="-50" y="55" width="100" height="120" fill="#2563EB" stroke="#1E40AF" stroke-width="3" rx="5"/>
+                        <!-- Book in hand -->
+                        <g transform="translate(-80, 100)">
+                            <rect x="-25" y="-15" width="50" height="60" fill="#1E40AF" stroke="#FCD34D" stroke-width="2" rx="2"/>
+                        </g>
+                        <!-- Quill pen -->
+                        <g transform="translate(70, 90)">
+                            <line x1="0" y1="0" x2="-10" y2="40" stroke="#A0522D" stroke-width="3"/>
+                            <path d="M0,0 Q-5,-15 -15,-10 Q-10,-5 0,0" fill="#FCD34D"/>
+                        </g>
+                    </g>
+                    <!-- Library patterns - flowing scripts -->
+                    <g opacity="0.4">
+                        <circle cx="200" cy="200" r="60" fill="none" stroke="#FCD34D" stroke-width="2"/>
+                        <circle cx="800" cy="400" r="80" fill="none" stroke="#FCD34D" stroke-width="2"/>
+                        <!-- Flowing script lines -->
+                        <path d="M150,450 Q200,430 250,450 T350,450" fill="none" stroke="#FCD34D" stroke-width="2"/>
+                        <path d="M650,150 Q700,170 750,150 T850,150" fill="none" stroke="#FCD34D" stroke-width="2"/>
+                    </g>
+                </svg>
+                <div class="scholar-stream" style="top: 25%; left: 18%;"></div>
+                <div class="scholar-stream" style="top: 65%; left: 78%;"></div>
+            </div>
+            <div class="narration">
+                His thoughts created his world. He became a renowned scholar and poet, and lived peacefully.
+            </div>
+        </div>
+
+        <!-- Scene 10: Third Prince - Childhood Dreams -->
+        <div class="scene" data-scene="10" data-duration="6000">
+            <div class="scene-background hermit-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Young prince with hermit thoughts -->
+                    <g transform="translate(300, 350)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#059669" rx="5"/>
+                    </g>
+                    <!-- Thought streams - nature symbols -->
+                    <g class="diverge-animate">
+                        <!-- Meditation symbol -->
+                        <g transform="translate(550, 250)">
+                            <circle cx="0" cy="0" r="50" fill="none" stroke="#047857" stroke-width="3"/>
+                            <circle cx="0" cy="0" r="35" fill="none" stroke="#10B981" stroke-width="2"/>
+                            <circle cx="0" cy="0" r="20" fill="none" stroke="#34D399" stroke-width="2"/>
+                            <circle cx="0" cy="0" r="8" fill="#34D399"/>
+                        </g>
+                        <!-- Tree symbol -->
+                        <g transform="translate(700, 350)">
+                            <rect x="-8" y="50" width="16" height="60" fill="#6B4423"/>
+                            <circle cx="0" cy="30" r="40" fill="#059669" opacity="0.7"/>
+                            <circle cx="-25" cy="20" r="30" fill="#047857" opacity="0.7"/>
+                            <circle cx="25" cy="20" r="30" fill="#047857" opacity="0.7"/>
+                        </g>
+                        <!-- Leaf/nature element -->
+                        <g transform="translate(600, 400)">
+                            <ellipse cx="0" cy="0" rx="20" ry="40" fill="#10B981" transform="rotate(30)"/>
+                            <ellipse cx="0" cy="0" rx="20" ry="40" fill="#059669" transform="rotate(-30)"/>
+                        </g>
+                    </g>
+                </svg>
+                <div class="hermit-stream" style="top: 38%; left: 55%;"></div>
+                <div class="hermit-stream" style="top: 58%; left: 70%; animation-delay: 2s;"></div>
+            </div>
+            <div class="narration">
+                The youngest prince wondered about the meaning of everything. He thought about nature and inner peace.
+            </div>
+        </div>
+
+        <!-- Scene 11: Third Prince - Forest Hermit -->
+        <div class="scene" data-scene="11" data-duration="7000">
+            <div class="scene-background hermit-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Hermit figure -->
+                    <g transform="translate(500, 380)">
+                        <circle cx="0" cy="0" r="55" fill="#8B4513"/>
+                        <rect x="-50" y="55" width="100" height="120" fill="#059669" stroke="#047857" stroke-width="3" rx="5"/>
+                        <!-- Walking stick -->
+                        <line x1="-80" y1="80" x2="-85" y2="180" stroke="#6B4423" stroke-width="5"/>
+                    </g>
+                    <!-- Forest/mountain scene -->
+                    <g opacity="0.6">
+                        <!-- Mountains -->
+                        <polygon points="150,500 250,300 350,500" fill="#047857"/>
+                        <polygon points="700,500 800,320 900,500" fill="#065F46"/>
+                        <!-- Trees -->
+                        <g transform="translate(200, 450)">
+                            <rect x="-6" y="20" width="12" height="50" fill="#6B4423"/>
+                            <circle cx="0" cy="10" r="30" fill="#10B981"/>
+                        </g>
+                        <g transform="translate(750, 470)">
+                            <rect x="-6" y="10" width="12" height="40" fill="#6B4423"/>
+                            <circle cx="0" cy="0" r="25" fill="#059669"/>
+                        </g>
+                        <!-- Stars for tranquility -->
+                        <circle cx="300" cy="100" r="3" fill="#FCD34D">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="700" cy="120" r="3" fill="#FCD34D">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" begin="1s"/>
+                        </circle>
+                        <circle cx="500" cy="80" r="3" fill="#FCD34D">
+                            <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite" begin="2s"/>
+                        </circle>
+                    </g>
+                </svg>
+                <div class="hermit-stream" style="top: 20%; left: 25%;"></div>
+                <div class="hermit-stream" style="top: 25%; left: 72%;"></div>
+            </div>
+            <div class="narration">
+                His thoughts guided him away from the palace. He became a peaceful hermit and found deep joy in simplicity.
+            </div>
+        </div>
+
+        <!-- Scene 12: Years Pass Montage -->
+        <div class="scene" data-scene="12" data-duration="6000">
+            <div class="scene-background timeline-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three parallel timelines -->
+                    <g>
+                        <!-- Red timeline (warrior) -->
+                        <line x1="0" y1="200" x2="1000" y2="200" stroke="#DC2626" stroke-width="6" opacity="0.7"/>
+                        <circle cx="200" cy="200" r="15" fill="#991B1B"/>
+                        <circle cx="500" cy="200" r="15" fill="#7F1D1D"/>
+                        <circle cx="800" cy="200" r="15" fill="#DC2626"/>
+
+                        <!-- Blue timeline (scholar) -->
+                        <line x1="0" y1="300" x2="1000" y2="300" stroke="#2563EB" stroke-width="6" opacity="0.7"/>
+                        <circle cx="250" cy="300" r="15" fill="#1E40AF"/>
+                        <circle cx="550" cy="300" r="15" fill="#1E3A8A"/>
+                        <circle cx="850" cy="300" r="15" fill="#2563EB"/>
+
+                        <!-- Green timeline (hermit) -->
+                        <line x1="0" y1="400" x2="1000" y2="400" stroke="#059669" stroke-width="6" opacity="0.7"/>
+                        <circle cx="220" cy="400" r="15" fill="#047857"/>
+                        <circle cx="520" cy="400" r="15" fill="#065F46"/>
+                        <circle cx="820" cy="400" r="15" fill="#059669"/>
+                    </g>
+                    <!-- Time flow indicators -->
+                    <text x="100" y="150" fill="white" font-size="24" opacity="0.6">TIME FLOWS...</text>
+                    <text x="700" y="500" fill="white" font-size="24" opacity="0.6">YEARS PASS...</text>
+                </svg>
+                <div class="timeline-pulse"></div>
+                <div class="timeline-pulse" style="animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                Years passed. Each brother lived in his own world, shaped by his own thoughts.
+            </div>
+        </div>
+
+        <!-- Scene 13: The Reunion - Meeting -->
+        <div class="scene" data-scene="13" data-duration="6000">
+            <div class="scene-background reunion-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three paths converging -->
+                    <g>
+                        <!-- Paths coming together -->
+                        <path d="M150,100 Q300,200 500,300" fill="none" stroke="#DC2626" stroke-width="5" opacity="0.7"/>
+                        <path d="M500,50 L500,300" fill="none" stroke="#2563EB" stroke-width="5" opacity="0.7"/>
+                        <path d="M850,100 Q700,200 500,300" fill="none" stroke="#059669" stroke-width="5" opacity="0.7"/>
+
+                        <!-- Center convergence point -->
+                        <circle cx="500" cy="300" r="40" fill="#F59E0B">
+                            <animate attributeName="r" values="40;50;40" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Three brothers approaching -->
+                        <g transform="translate(250, 200)">
+                            <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                            <rect x="-25" y="35" width="50" height="70" fill="#DC2626" rx="5"/>
+                        </g>
+                        <g transform="translate(500, 150)">
+                            <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                            <rect x="-25" y="35" width="50" height="70" fill="#2563EB" rx="5"/>
+                        </g>
+                        <g transform="translate(750, 200)">
+                            <circle cx="0" cy="0" r="35" fill="#8B4513"/>
+                            <rect x="-25" y="35" width="50" height="70" fill="#059669" rx="5"/>
+                        </g>
+                    </g>
+                </svg>
+                <div class="convergence-line" style="top: 10%; left: 24%; background: linear-gradient(135deg, rgba(220,38,38,0.6), transparent);"></div>
+                <div class="convergence-line" style="top: 10%; left: 50%; background: linear-gradient(to bottom, rgba(37,99,235,0.6), transparent);"></div>
+                <div class="convergence-line" style="top: 10%; left: 76%; background: linear-gradient(-135deg, rgba(5,150,105,0.6), transparent);"></div>
+            </div>
+            <div class="narration">
+                Many years later, the three brothers met again.
+            </div>
+        </div>
+
+        <!-- Scene 14: The Reunion - Amazement -->
+        <div class="scene" data-scene="14" data-duration="6000">
+            <div class="scene-background reunion-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three brothers with distinct auras -->
+                    <g transform="translate(300, 320)">
+                        <circle cx="0" cy="0" r="100" fill="rgba(220,38,38,0.3)" opacity="0.7"/>
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#DC2626" rx="5"/>
+                        <!-- Warrior symbols around -->
+                        <polygon points="0,-130 10,-110 0,-105 -10,-110" fill="#991B1B"/>
+                    </g>
+                    <g transform="translate(500, 320)">
+                        <circle cx="0" cy="0" r="100" fill="rgba(37,99,235,0.3)" opacity="0.7"/>
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#2563EB" rx="5"/>
+                        <!-- Book symbol above -->
+                        <rect x="-15" y="-120" width="30" height="35" fill="#1E40AF" stroke="#FCD34D" stroke-width="2"/>
+                    </g>
+                    <g transform="translate(700, 320)">
+                        <circle cx="0" cy="0" r="100" fill="rgba(5,150,105,0.3)" opacity="0.7"/>
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#059669" rx="5"/>
+                        <!-- Leaf symbol above -->
+                        <ellipse cx="0" cy="-115" rx="12" ry="20" fill="#10B981"/>
+                    </g>
+                    <!-- Exclamation marks -->
+                    <text x="280" y="250" fill="white" font-size="40" opacity="0.8">!</text>
+                    <text x="480" y="250" fill="white" font-size="40" opacity="0.8">!</text>
+                    <text x="680" y="250" fill="white" font-size="40" opacity="0.8">!</text>
+                </svg>
+            </div>
+            <div class="narration">
+                They were amazed! They had started from the same place but lived three completely different lives!
+            </div>
+        </div>
+
+        <!-- Scene 15: Sage Returns -->
+        <div class="scene" data-scene="15" data-duration="6000">
+            <div class="scene-background sage-return-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Sage figure with knowing smile -->
+                    <g transform="translate(500, 350)">
+                        <ellipse cx="0" cy="50" rx="65" ry="95" fill="#D97706"/>
+                        <circle cx="0" cy="0" r="55" fill="#8B4513"/>
+                        <circle cx="0" cy="-12" r="18" fill="#FCD34D">
+                            <animate attributeName="opacity" values="0.7;1;0.7" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Gentle smile curve -->
+                        <path d="M-20,10 Q0,20 20,10" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Staff -->
+                        <line x1="-70" y1="150" x2="-70" y2="-50" stroke="#A0522D" stroke-width="7"/>
+                        <circle cx="-70" cy="-50" r="22" fill="none" stroke="#F59E0B" stroke-width="4">
+                            <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                    </g>
+                    <!-- Wisdom rays -->
+                    <g opacity="0.5">
+                        <line x1="500" y1="300" x2="350" y2="150" stroke="#FCD34D" stroke-width="2"/>
+                        <line x1="500" y1="300" x2="650" y2="150" stroke="#FCD34D" stroke-width="2"/>
+                        <line x1="500" y1="300" x2="300" y2="350" stroke="#FCD34D" stroke-width="2"/>
+                        <line x1="500" y1="300" x2="700" y2="350" stroke="#FCD34D" stroke-width="2"/>
+                    </g>
+                </svg>
+                <div class="mystical-aura" style="top: 40%; left: 42%;"></div>
+            </div>
+            <div class="narration">
+                The wise sage appeared again with a gentle smile.
+            </div>
+        </div>
+
+        <!-- Scene 16: The Wisdom - Visual Metaphor -->
+        <div class="scene" data-scene="16" data-duration="7000">
+            <div class="scene-background painter-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three thought-streams becoming realities -->
+                    <g>
+                        <!-- Red stream (warrior path) -->
+                        <path d="M200,100 Q250,150 300,200 T400,350" fill="none" stroke="#DC2626" stroke-width="8" opacity="0.7">
+                            <animate attributeName="stroke-dasharray" values="0,1000;1000,0" dur="8s" repeatCount="indefinite"/>
+                        </path>
+                        <rect x="380" y="380" width="100" height="120" fill="#DC2626" opacity="0.6" rx="5"/>
+
+                        <!-- Blue stream (scholar path) -->
+                        <path d="M500,80 L500,300" fill="none" stroke="#2563EB" stroke-width="8" opacity="0.7">
+                            <animate attributeName="stroke-dasharray" values="0,1000;1000,0" dur="8s" repeatCount="indefinite" begin="1s"/>
+                        </path>
+                        <rect x="450" y="330" width="100" height="120" fill="#2563EB" opacity="0.6" rx="5"/>
+
+                        <!-- Green stream (hermit path) -->
+                        <path d="M800,100 Q750,150 700,200 T600,350" fill="none" stroke="#059669" stroke-width="8" opacity="0.7">
+                            <animate attributeName="stroke-dasharray" values="0,1000;1000,0" dur="8s" repeatCount="indefinite" begin="2s"/>
+                        </path>
+                        <rect x="520" y="380" width="100" height="120" fill="#059669" opacity="0.6" rx="5"/>
+
+                        <!-- Thought origins (heads) -->
+                        <circle cx="200" cy="80" r="25" fill="#8B4513"/>
+                        <circle cx="500" cy="60" r="25" fill="#8B4513"/>
+                        <circle cx="800" cy="80" r="25" fill="#8B4513"/>
+
+                        <!-- Paint brush strokes -->
+                        <path d="M180,90 Q200,120 220,100" fill="none" stroke="#DC2626" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M480,70 Q500,100 520,70" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                        <path d="M780,90 Q800,120 820,100" fill="none" stroke="#059669" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                    </g>
+                </svg>
+                <div class="paint-flow" style="top: 45%; left: 25%; background: radial-gradient(circle, rgba(220,38,38,0.4) 0%, transparent 70%);"></div>
+                <div class="paint-flow" style="top: 40%; left: 40%; background: radial-gradient(circle, rgba(37,99,235,0.4) 0%, transparent 70%);"></div>
+                <div class="paint-flow" style="top: 45%; left: 55%; background: radial-gradient(circle, rgba(5,150,105,0.4) 0%, transparent 70%);"></div>
+            </div>
+            <div class="narration">
+                'Your thoughts created your worlds. Each of you experienced what you focused on.'
+            </div>
+        </div>
+
+        <!-- Scene 17: Mind as Painter -->
+        <div class="scene" data-scene="17" data-duration="6000">
+            <div class="scene-background painter-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Central consciousness/light -->
+                    <g transform="translate(500, 200)">
+                        <circle cx="0" cy="0" r="80" fill="url(#consciousnessGradient)">
+                            <animate attributeName="r" values="80;100;80" dur="6s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Mind/brain symbol -->
+                        <path d="M-30,-10 Q-40,-30 -20,-40 Q0,-45 20,-40 Q40,-30 30,-10 Q35,0 20,10 Q0,15 -20,10 Q-35,0 -30,-10" fill="rgba(255,255,255,0.3)" stroke="white" stroke-width="2"/>
+                    </g>
+
+                    <!-- Three canvases being painted -->
+                    <g>
+                        <!-- Red canvas (left) -->
+                        <rect x="100" y="350" width="150" height="180" fill="#1A202C" stroke="#DC2626" stroke-width="4" rx="5"/>
+                        <path d="M500,200 L175,440" stroke="url(#redBeam)" stroke-width="4"/>
+
+                        <!-- Blue canvas (center) -->
+                        <rect x="425" y="380" width="150" height="180" fill="#1A202C" stroke="#2563EB" stroke-width="4" rx="5"/>
+                        <path d="M500,200 L500,470" stroke="url(#blueBeam)" stroke-width="4"/>
+
+                        <!-- Green canvas (right) -->
+                        <rect x="750" y="350" width="150" height="180" fill="#1A202C" stroke="#059669" stroke-width="4" rx="5"/>
+                        <path d="M500,200 L825,440" stroke="url(#greenBeam)" stroke-width="4"/>
+                    </g>
+
+                    <defs>
+                        <radialGradient id="consciousnessGradient">
+                            <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:1"/>
+                            <stop offset="100%" style="stop-color:#F59E0B;stop-opacity:0.6"/>
+                        </radialGradient>
+                        <linearGradient id="redBeam">
+                            <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:0.8"/>
+                            <stop offset="100%" style="stop-color:#DC2626;stop-opacity:0.8"/>
+                        </linearGradient>
+                        <linearGradient id="blueBeam">
+                            <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:0.8"/>
+                            <stop offset="100%" style="stop-color:#2563EB;stop-opacity:0.8"/>
+                        </linearGradient>
+                        <linearGradient id="greenBeam">
+                            <stop offset="0%" style="stop-color:#FCD34D;stop-opacity:0.8"/>
+                            <stop offset="100%" style="stop-color:#059669;stop-opacity:0.8"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <div class="narration">
+                'Your mind is the painter, and life is the canvas.'
+            </div>
+        </div>
+
+        <!-- Scene 18: Brothers' Understanding -->
+        <div class="scene" data-scene="18" data-duration="6000">
+            <div class="scene-background enlightenment-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three brothers in enlightened state -->
+                    <g transform="translate(300, 350)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#DC2626" rx="5"/>
+                        <!-- Lotus/lightbulb above head -->
+                        <g transform="translate(0, -80)">
+                            <circle cx="0" cy="0" r="35" fill="none" stroke="#FCD34D" stroke-width="3">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <path d="M-15,-10 L0,15 L15,-10" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                    <g transform="translate(500, 350)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#2563EB" rx="5"/>
+                        <g transform="translate(0, -80)">
+                            <circle cx="0" cy="0" r="35" fill="none" stroke="#FCD34D" stroke-width="3">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite" begin="0.5s"/>
+                            </circle>
+                            <path d="M-15,-10 L0,15 L15,-10" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                    <g transform="translate(700, 350)">
+                        <circle cx="0" cy="0" r="45" fill="#8B4513"/>
+                        <rect x="-35" y="45" width="70" height="90" fill="#059669" rx="5"/>
+                        <g transform="translate(0, -80)">
+                            <circle cx="0" cy="0" r="35" fill="none" stroke="#FCD34D" stroke-width="3">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="3s" repeatCount="indefinite" begin="1s"/>
+                            </circle>
+                            <path d="M-15,-10 L0,15 L15,-10" fill="none" stroke="#FFD700" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+                    </g>
+                    <!-- Connection between understanding -->
+                    <line x1="345" y1="350" x2="455" y2="350" stroke="#FCD34D" stroke-width="3" opacity="0.6"/>
+                    <line x1="545" y1="350" x2="655" y2="350" stroke="#FCD34D" stroke-width="3" opacity="0.6"/>
+                </svg>
+                <div class="enlightened-aura" style="top: 40%; left: 23%;"></div>
+                <div class="enlightened-aura" style="top: 40%; left: 42%; animation-delay: 0.5s;"></div>
+                <div class="enlightened-aura" style="top: 40%; left: 61%; animation-delay: 1s;"></div>
+            </div>
+            <div class="narration">
+                The brothers understood: we each create our own reality through what we think about.
+            </div>
+        </div>
+
+        <!-- Scene 19: Unity in Diversity -->
+        <div class="scene" data-scene="19" data-duration="6000">
+            <div class="scene-background harmony-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three paths visible but harmonious -->
+                    <g transform="translate(500, 300)">
+                        <!-- Center unity point -->
+                        <circle cx="0" cy="0" r="50" fill="#F59E0B">
+                            <animate attributeName="r" values="50;60;50" dur="5s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Three paths radiating outward -->
+                        <g class="rotate-slow" transform-origin="0 0">
+                            <!-- Red path -->
+                            <path d="M0,0 L-200,-150" stroke="#DC2626" stroke-width="6" opacity="0.7"/>
+                            <circle cx="-200" cy="-150" r="40" fill="#991B1B"/>
+
+                            <!-- Blue path -->
+                            <path d="M0,0 L0,-250" stroke="#2563EB" stroke-width="6" opacity="0.7"/>
+                            <circle cx="0" cy="-250" r="40" fill="#1E40AF"/>
+
+                            <!-- Green path -->
+                            <path d="M0,0 L200,-150" stroke="#059669" stroke-width="6" opacity="0.7"/>
+                            <circle cx="200" cy="-150" r="40" fill="#047857"/>
+                        </g>
+
+                        <!-- Harmony circles -->
+                        <circle cx="0" cy="0" r="150" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                        <circle cx="0" cy="0" r="220" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2"/>
+                    </g>
+                </svg>
+                <div class="harmony-wave" style="top: 50%; left: 40%;"></div>
+                <div class="harmony-wave" style="top: 50%; left: 40%; animation-delay: 2s;"></div>
+                <div class="harmony-wave" style="top: 50%; left: 40%; animation-delay: 4s;"></div>
+            </div>
+            <div class="narration">
+                Our thoughts are powerful - they shape our experiences and our destiny.
+            </div>
+        </div>
+
+        <!-- Scene 20: Closing Message -->
+        <div class="scene" data-scene="20" data-duration="6000">
+            <div class="scene-background closing-bg">
+                <svg width="100%" height="100%" viewBox="0 0 1000 600">
+                    <!-- Three paths from one origin to three destinations -->
+                    <g>
+                        <!-- Origin point -->
+                        <circle cx="500" cy="500" r="30" fill="#F59E0B">
+                            <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Red path to warrior destination -->
+                        <path d="M500,500 Q350,350 250,200" fill="none" stroke="#DC2626" stroke-width="5" opacity="0.6" stroke-dasharray="10,5"/>
+                        <g transform="translate(250, 150)">
+                            <rect x="-40" y="-40" width="80" height="80" fill="#991B1B" opacity="0.7" rx="5"/>
+                            <polygon points="0,-20 10,-5 0,0 -10,-5" fill="#FFD700"/>
+                        </g>
+
+                        <!-- Blue path to scholar destination -->
+                        <path d="M500,500 L500,200" fill="none" stroke="#2563EB" stroke-width="5" opacity="0.6" stroke-dasharray="10,5"/>
+                        <g transform="translate(500, 150)">
+                            <rect x="-40" y="-40" width="80" height="80" fill="#1E40AF" opacity="0.7" rx="5"/>
+                            <rect x="-20" y="-15" width="40" height="30" fill="#FCD34D"/>
+                        </g>
+
+                        <!-- Green path to hermit destination -->
+                        <path d="M500,500 Q650,350 750,200" fill="none" stroke="#059669" stroke-width="5" opacity="0.6" stroke-dasharray="10,5"/>
+                        <g transform="translate(750, 150)">
+                            <rect x="-40" y="-40" width="80" height="80" fill="#047857" opacity="0.7" rx="5"/>
+                            <circle cx="0" cy="-10" r="20" fill="#10B981"/>
+                        </g>
+
+                        <!-- Viewer's choice implied - question mark or open path -->
+                        <text x="450" y="580" fill="white" font-size="32" opacity="0.8">Your path...?</text>
+                    </g>
+                </svg>
+                <div class="choice-glow" style="top: 20%; left: 20%; background: radial-gradient(circle, rgba(220,38,38,0.4) 0%, transparent 70%);"></div>
+                <div class="choice-glow" style="top: 20%; left: 43%; background: radial-gradient(circle, rgba(37,99,235,0.4) 0%, transparent 70%);"></div>
+                <div class="choice-glow" style="top: 20%; left: 66%; background: radial-gradient(circle, rgba(5,150,105,0.4) 0%, transparent 70%);"></div>
+                <div id="starField"></div>
+            </div>
+            <div class="narration">
+                Each person's journey is unique. What you focus on, grows in your life.
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">20</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        // Generate stars for closing scene
+        const starField = document.getElementById('starField');
+        if (starField) {
+            for (let i = 0; i < 150; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 70 + '%';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                starField.appendChild(star);
+            }
+        }
+
+        // Story logic
+        const scenes = document.querySelectorAll('.scene');
+        const sceneTitles = [
+            'Scene 1: Royal Palace',
+            'Scene 2: Three Young Princes',
+            'Scene 3: Princes Together',
+            'Scene 4: Wise Sage Arrives',
+            'Scene 5: The Prophecy',
+            'Scene 6: First Prince - Childhood Dreams',
+            'Scene 7: First Prince - Warrior King',
+            'Scene 8: Second Prince - Childhood Dreams',
+            'Scene 9: Second Prince - Scholar Poet',
+            'Scene 10: Third Prince - Childhood Dreams',
+            'Scene 11: Third Prince - Forest Hermit',
+            'Scene 12: Years Pass Montage',
+            'Scene 13: The Reunion - Meeting',
+            'Scene 14: The Reunion - Amazement',
+            'Scene 15: Sage Returns',
+            'Scene 16: The Wisdom - Visual Metaphor',
+            'Scene 17: Mind as Painter',
+            'Scene 18: Brothers\' Understanding',
+            'Scene 19: Unity in Diversity',
+            'Scene 20: Closing Message'
+        ];
+
+        let currentScene = 0;
+        let isPlaying = true;
+        let sceneTimer;
+
+        const playPauseBtn = document.getElementById('playPause');
+        const restartBtn = document.getElementById('restart');
+        const prevBtn = document.getElementById('prev');
+        const nextBtn = document.getElementById('next');
+        const currentSpan = document.getElementById('current');
+        const totalSpan = document.getElementById('total');
+        const sceneTitleEl = document.getElementById('sceneTitle');
+
+        totalSpan.textContent = scenes.length;
+
+        function updateButtons() {
+            prevBtn.disabled = currentScene === 0;
+            nextBtn.disabled = currentScene === scenes.length - 1;
+        }
+
+        function showScene(index) {
+            scenes.forEach(scene => scene.classList.remove('active'));
+            scenes[index].classList.add('active');
+            currentSpan.textContent = index + 1;
+            sceneTitleEl.textContent = sceneTitles[index];
+            updateButtons();
+        }
+
+        function nextScene() {
+            if (currentScene < scenes.length - 1) {
+                currentScene++;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            } else {
+                pause();
+            }
+        }
+
+        function scheduleNext() {
+            clearTimeout(sceneTimer);
+            const duration = parseInt(scenes[currentScene].dataset.duration);
+            sceneTimer = setTimeout(nextScene, duration);
+        }
+
+        function play() {
+            isPlaying = true;
+            playPauseBtn.textContent = '⏸ Pause';
+            scheduleNext();
+        }
+
+        function pause() {
+            isPlaying = false;
+            playPauseBtn.textContent = '▶ Play';
+            clearTimeout(sceneTimer);
+        }
+
+        function restart() {
+            currentScene = 0;
+            showScene(currentScene);
+            if (isPlaying) {
+                scheduleNext();
+            }
+        }
+
+        function previousScene() {
+            if (currentScene > 0) {
+                clearTimeout(sceneTimer);
+                currentScene--;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            }
+        }
+
+        function nextSceneManual() {
+            if (currentScene < scenes.length - 1) {
+                clearTimeout(sceneTimer);
+                currentScene++;
+                showScene(currentScene);
+                if (isPlaying) {
+                    scheduleNext();
+                }
+            } else {
+                pause();
+            }
+        }
+
+        playPauseBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                pause();
+            } else {
+                play();
+            }
+        });
+
+        restartBtn.addEventListener('click', restart);
+        prevBtn.addEventListener('click', previousScene);
+        nextBtn.addEventListener('click', nextSceneManual);
+
+        // Initialize button states
+        updateButtons();
+
+        // Start the show
+        scheduleNext();
+    </script>
+</body>
+</html>

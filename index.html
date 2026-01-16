@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yoga Vasishtha Stories - Ancient Wisdom for Modern Minds</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #e8e8e8;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Sacred Geometry Background */
+        .sacred-geometry {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .geometry-circle {
+            position: absolute;
+            border: 1px solid #d4af37;
+            border-radius: 50%;
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        .geo1 { width: 300px; height: 300px; top: 10%; left: 10%; animation-delay: 0s; }
+        .geo2 { width: 400px; height: 400px; top: 50%; right: 5%; animation-delay: 2s; }
+        .geo3 { width: 250px; height: 250px; bottom: 15%; left: 50%; animation-delay: 4s; }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.08; }
+            50% { transform: scale(1.1); opacity: 0.15; }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(212, 175, 55, 0.4);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+        }
+
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #d4af37 0%, #f8e45f 50%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: #b8b8d1;
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #c8c8d8;
+            text-align: center;
+        }
+
+        /* Story Grid */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .story-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .story-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.3);
+            border-color: rgba(212, 175, 55, 0.6);
+        }
+
+        .story-card:hover::before {
+            opacity: 1;
+        }
+
+        .svg-container {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .story-card:hover .svg-container svg {
+            transform: scale(1.05);
+        }
+
+        .svg-container svg {
+            width: 100%;
+            height: 100%;
+            transition: transform 0.4s ease;
+        }
+
+        .story-title {
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: #f0e6d2;
+        }
+
+        .story-tagline {
+            font-size: 0.95rem;
+            color: #b8b8d1;
+            font-style: italic;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .story-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: #d4af37;
+            padding-top: 15px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: #8888a8;
+            font-size: 0.9rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* SVG Animations */
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes rotateReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .rotate { animation: rotate 20s linear infinite; }
+        .rotate-reverse { animation: rotateReverse 15s linear infinite; }
+        .breathe { animation: breathe 4s ease-in-out infinite; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .subtitle { font-size: 1.1rem; }
+            .stories-grid { grid-template-columns: 1fr; gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Sacred Geometry Background -->
+    <div class="sacred-geometry">
+        <div class="geometry-circle geo1"></div>
+        <div class="geometry-circle geo2"></div>
+        <div class="geometry-circle geo3"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <header>
+            <h1>Yoga Vasishtha Stories</h1>
+            <p class="subtitle">Ancient Wisdom for Modern Minds</p>
+            <p class="intro">
+                Journey through timeless tales from the sacred text Yoga Vasishtha, where reality bends,
+                consciousness expands, and profound truths emerge from enchanting narratives.
+                Each story is a doorway to deeper understanding.
+            </p>
+        </header>
+
+        <div class="stories-grid">
+            <!-- Story 1: Queen Leela's Dream -->
+            <a href="leela.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="leelaGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#6b46c1;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Outer mandala -->
+                        <g class="rotate">
+                            <circle cx="100" cy="100" r="85" fill="none" stroke="url(#leelaGrad1)" stroke-width="1.5" opacity="0.4"/>
+                            <circle cx="100" cy="100" r="75" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.3"/>
+                            <path d="M 100 15 L 100 25 M 100 175 L 100 185 M 15 100 L 25 100 M 175 100 L 185 100" stroke="#d4af37" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Middle layer -->
+                        <g class="rotate-reverse">
+                            <circle cx="100" cy="100" r="60" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.5"/>
+                            <circle cx="100" cy="100" r="45" fill="none" stroke="#6b46c1" stroke-width="1.5" opacity="0.6"/>
+                            <path d="M 100 40 L 100 55 M 100 145 L 100 160 M 40 100 L 55 100 M 145 100 L 160 100" stroke="#6b46c1" stroke-width="1.5" opacity="0.6"/>
+                        </g>
+
+                        <!-- Inner core -->
+                        <g class="breathe">
+                            <circle cx="100" cy="100" r="30" fill="none" stroke="#d4af37" stroke-width="2" opacity="0.8"/>
+                            <circle cx="100" cy="100" r="20" fill="none" stroke="#f8e45f" stroke-width="1.5"/>
+                            <circle cx="100" cy="100" r="8" fill="#d4af37" opacity="0.9"/>
+                        </g>
+
+                        <!-- Lotus petals -->
+                        <g opacity="0.4">
+                            <path d="M 100 40 Q 80 60 100 80 Q 120 60 100 40" fill="#6b46c1"/>
+                            <path d="M 160 100 Q 140 80 120 100 Q 140 120 160 100" fill="#6b46c1" transform="rotate(90 100 100)"/>
+                            <path d="M 100 160 Q 120 140 100 120 Q 80 140 100 160" fill="#6b46c1" transform="rotate(180 100 100)"/>
+                            <path d="M 40 100 Q 60 120 80 100 Q 60 80 40 100" fill="#6b46c1" transform="rotate(270 100 100)"/>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="story-title">Queen Leela's Dream</h2>
+                <p class="story-tagline">A journey through infinite realities and compassion</p>
+                <div class="story-meta">
+                    <span>~6 minutes</span>
+                    <span>Ages 10+</span>
+                </div>
+            </a>
+
+            <!-- Story 2: The Three Brothers -->
+            <a href="brothers.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="brothersGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#dc2626;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ea580c;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="brothersGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="brothersGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#16a34a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#22c55e;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Earth circle base -->
+                        <circle cx="100" cy="100" r="70" fill="none" stroke="#78583d" stroke-width="2" opacity="0.3"/>
+                        <circle cx="100" cy="100" r="60" fill="rgba(120, 88, 61, 0.1)"/>
+
+                        <!-- Three paths emanating from center -->
+                        <g class="breathe">
+                            <!-- Path 1 - Red (Upper) -->
+                            <path d="M 100 100 L 100 20" stroke="url(#brothersGrad1)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                            <circle cx="100" cy="20" r="12" fill="#dc2626" opacity="0.8"/>
+                            <path d="M 90 100 L 85 30" stroke="url(#brothersGrad1)" stroke-width="2" opacity="0.4"/>
+                            <path d="M 110 100 L 115 30" stroke="url(#brothersGrad1)" stroke-width="2" opacity="0.4"/>
+
+                            <!-- Path 2 - Blue (Lower Left) -->
+                            <path d="M 100 100 L 30 160" stroke="url(#brothersGrad2)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                            <circle cx="30" cy="160" r="12" fill="#2563eb" opacity="0.8"/>
+                            <path d="M 95 110 L 20 165" stroke="url(#brothersGrad2)" stroke-width="2" opacity="0.4"/>
+                            <path d="M 105 95 L 35 155" stroke="url(#brothersGrad2)" stroke-width="2" opacity="0.4"/>
+
+                            <!-- Path 3 - Green (Lower Right) -->
+                            <path d="M 100 100 L 170 160" stroke="url(#brothersGrad3)" stroke-width="4" stroke-linecap="round" opacity="0.8"/>
+                            <circle cx="170" cy="160" r="12" fill="#16a34a" opacity="0.8"/>
+                            <path d="M 105 110 L 180 165" stroke="url(#brothersGrad3)" stroke-width="2" opacity="0.4"/>
+                            <path d="M 95 95 L 165 155" stroke="url(#brothersGrad3)" stroke-width="2" opacity="0.4"/>
+                        </g>
+
+                        <!-- Central core (origin point) -->
+                        <g class="rotate">
+                            <circle cx="100" cy="100" r="18" fill="none" stroke="#d4af37" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="12" fill="#78583d" opacity="0.8"/>
+                            <circle cx="100" cy="100" r="6" fill="#d4af37"/>
+                        </g>
+
+                        <!-- Decorative elements at endpoints -->
+                        <g opacity="0.6">
+                            <circle cx="100" cy="20" r="18" fill="none" stroke="#dc2626" stroke-width="1.5"/>
+                            <circle cx="30" cy="160" r="18" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+                            <circle cx="170" cy="160" r="18" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="story-title">The Three Brothers</h2>
+                <p class="story-tagline">Three paths shaped by three minds</p>
+                <div class="story-meta">
+                    <span>~2 minutes</span>
+                    <span>Ages 8+</span>
+                </div>
+            </a>
+
+            <!-- Story 3: The Magical Rock -->
+            <a href="rock.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="rockGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#e0f2fe;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="rockGlow">
+                                <stop offset="0%" style="stop-color:#f8e45f;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Outer crystal structure -->
+                        <g class="rotate">
+                            <polygon points="100,20 160,70 140,140 60,140 40,70"
+                                     fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.4"/>
+                            <polygon points="100,30 150,75 135,135 65,135 50,75"
+                                     fill="none" stroke="#e0f2fe" stroke-width="1.5" opacity="0.5"/>
+                        </g>
+
+                        <!-- Middle nested spheres -->
+                        <g class="breathe">
+                            <circle cx="100" cy="100" r="60" fill="none" stroke="url(#rockGrad1)" stroke-width="2" opacity="0.6"/>
+                            <circle cx="100" cy="100" r="50" fill="none" stroke="#e0f2fe" stroke-width="1.5" opacity="0.5"/>
+                            <circle cx="100" cy="100" r="40" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.7"/>
+                        </g>
+
+                        <!-- Inner fractal -->
+                        <g class="rotate-reverse">
+                            <polygon points="100,70 115,85 115,115 100,130 85,115 85,85"
+                                     fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" stroke-width="2"/>
+                            <polygon points="100,80 108,88 108,112 100,120 92,112 92,88"
+                                     fill="rgba(224, 242, 254, 0.3)" stroke="#e0f2fe" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Central glowing core -->
+                        <circle cx="100" cy="100" r="35" fill="url(#rockGlow)" opacity="0.4"/>
+                        <circle cx="100" cy="100" r="15" fill="none" stroke="#d4af37" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="8" fill="#f8e45f" opacity="0.9">
+                            <animate attributeName="r" values="8;12;8" dur="3s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0.9;0.6;0.9" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Crystalline rays -->
+                        <g opacity="0.3">
+                            <line x1="100" y1="100" x2="100" y2="40" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="145" y2="65" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="145" y2="135" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="100" y2="160" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="55" y2="135" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="55" y2="65" stroke="#d4af37" stroke-width="1"/>
+                        </g>
+
+                        <!-- Outer glow points -->
+                        <g opacity="0.6">
+                            <circle cx="100" cy="40" r="4" fill="#e0f2fe"/>
+                            <circle cx="145" cy="65" r="4" fill="#e0f2fe"/>
+                            <circle cx="145" cy="135" r="4" fill="#e0f2fe"/>
+                            <circle cx="100" cy="160" r="4" fill="#e0f2fe"/>
+                            <circle cx="55" cy="135" r="4" fill="#e0f2fe"/>
+                            <circle cx="55" cy="65" r="4" fill="#e0f2fe"/>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="story-title">The Magical Rock</h2>
+                <p class="story-tagline">Infinite worlds within a stone</p>
+                <div class="story-meta">
+                    <span>~1 minute</span>
+                    <span>Ages 8+</span>
+                </div>
+            </a>
+
+            <!-- Story 4: Karkati's Secret Power -->
+            <a href="karkati.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="karkatiGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#134e4a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#5b21b6;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="karkatiGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#d4af37;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#f8e45f;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="transformGlow">
+                                <stop offset="0%" style="stop-color:#f8e45f;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Dark half (bottom) -->
+                        <path d="M 40 100 Q 40 160 100 160 Q 160 160 160 100 L 100 100 Z"
+                              fill="url(#karkatiGrad1)" opacity="0.7"/>
+
+                        <!-- Light half (top) -->
+                        <path d="M 40 100 Q 40 40 100 40 Q 160 40 160 100 L 100 100 Z"
+                              fill="url(#karkatiGrad2)" opacity="0.7"/>
+
+                        <!-- Rotating outer ring -->
+                        <g class="rotate">
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="#5b21b6" stroke-width="2" opacity="0.4"
+                                    stroke-dasharray="10 5"/>
+                            <circle cx="100" cy="100" r="65" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.3"
+                                    stroke-dasharray="5 10"/>
+                        </g>
+
+                        <!-- Transformation spiral -->
+                        <g class="rotate-reverse" opacity="0.5">
+                            <path d="M 100 100 Q 120 80 130 100 Q 120 120 100 120 Q 80 120 70 100 Q 80 80 100 85"
+                                  fill="none" stroke="#14b8a6" stroke-width="2"/>
+                            <path d="M 100 100 Q 80 120 70 100 Q 80 80 100 80 Q 120 80 130 100 Q 120 120 100 115"
+                                  fill="none" stroke="#d4af37" stroke-width="2"/>
+                        </g>
+
+                        <!-- Central transformation symbol -->
+                        <g class="breathe">
+                            <circle cx="100" cy="100" r="45" fill="url(#transformGlow)"/>
+                            <circle cx="100" cy="100" r="30" fill="none" stroke="#5b21b6" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="30" fill="none" stroke="#d4af37" stroke-width="2"
+                                    stroke-dasharray="0 47 47 47" transform="rotate(90 100 100)"/>
+                        </g>
+
+                        <!-- Dividing line with energy -->
+                        <line x1="40" y1="100" x2="160" y2="100" stroke="#f8e45f" stroke-width="2" opacity="0.8">
+                            <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2s" repeatCount="indefinite"/>
+                        </line>
+
+                        <!-- Inner power core -->
+                        <circle cx="100" cy="100" r="12" fill="none" stroke="#f8e45f" stroke-width="2"/>
+                        <circle cx="100" cy="100" r="6" fill="#d4af37">
+                            <animate attributeName="r" values="6;9;6" dur="2.5s" repeatCount="indefinite"/>
+                        </circle>
+
+                        <!-- Emanating power rays -->
+                        <g opacity="0.4">
+                            <line x1="100" y1="70" x2="100" y2="50" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="121" y1="79" x2="135" y2="65" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="130" y1="100" x2="150" y2="100" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="121" y1="121" x2="135" y2="135" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="100" y1="130" x2="100" y2="150" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="79" y1="121" x2="65" y2="135" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="70" y1="100" x2="50" y2="100" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="79" y1="79" x2="65" y2="65" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Outer circle boundary -->
+                        <circle cx="100" cy="100" r="75" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.5"/>
+                    </svg>
+                </div>
+                <h2 class="story-title">Karkati's Secret Power</h2>
+                <p class="story-tagline">The mind's power and wisdom's guidance</p>
+                <div class="story-meta">
+                    <span>~2 minutes</span>
+                    <span>Ages 10+</span>
+                </div>
+            </a>
+
+            <!-- Story 5: The Ten Forest Guards -->
+            <a href="guards.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="guardsGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#166534;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#16a34a;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="guardsGlow">
+                                <stop offset="0%" style="stop-color:#f8e45f;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#16a34a;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Tree trunk/root base -->
+                        <g opacity="0.5">
+                            <path d="M 100 100 L 95 180" stroke="#78583d" stroke-width="4" stroke-linecap="round"/>
+                            <path d="M 100 100 L 105 180" stroke="#78583d" stroke-width="4" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Outer circle of 10 guards -->
+                        <g class="rotate">
+                            <circle cx="100" cy="30" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="140" cy="45" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="165" cy="80" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="165" cy="120" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="140" cy="155" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="100" cy="170" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="60" cy="155" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="35" cy="120" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="35" cy="80" r="10" fill="#16a34a" opacity="0.7"/>
+                            <circle cx="60" cy="45" r="10" fill="#16a34a" opacity="0.7"/>
+
+                            <!-- Connecting circle -->
+                            <circle cx="100" cy="100" r="70" fill="none" stroke="#16a34a" stroke-width="1.5" opacity="0.4"/>
+                        </g>
+
+                        <!-- Inner wisdom circle -->
+                        <g class="breathe">
+                            <circle cx="100" cy="100" r="50" fill="url(#guardsGlow)"/>
+                            <circle cx="100" cy="100" r="40" fill="none" stroke="url(#guardsGrad1)" stroke-width="2"/>
+                        </g>
+
+                        <!-- Central treasure/wisdom core -->
+                        <g class="rotate-reverse">
+                            <circle cx="100" cy="100" r="25" fill="none" stroke="#d4af37" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="18" fill="none" stroke="#f8e45f" stroke-width="1.5"/>
+                            <circle cx="100" cy="100" r="12" fill="#d4af37" opacity="0.8">
+                                <animate attributeName="r" values="12;15;12" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                        </g>
+
+                        <!-- Radial lines connecting center to guards -->
+                        <g opacity="0.3">
+                            <line x1="100" y1="100" x2="100" y2="30" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="140" y2="45" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="165" y2="80" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="165" y2="120" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="140" y2="155" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="100" y2="170" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="60" y2="155" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="35" y2="120" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="35" y2="80" stroke="#d4af37" stroke-width="1"/>
+                            <line x1="100" y1="100" x2="60" y2="45" stroke="#d4af37" stroke-width="1"/>
+                        </g>
+
+                        <!-- Guard halos -->
+                        <g opacity="0.4">
+                            <circle cx="100" cy="30" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="140" cy="45" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="165" cy="80" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="165" cy="120" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="140" cy="155" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="100" cy="170" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="60" cy="155" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="35" cy="120" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="35" cy="80" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                            <circle cx="60" cy="45" r="14" fill="none" stroke="#d4af37" stroke-width="1"/>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="story-title">The Ten Forest Guards</h2>
+                <p class="story-tagline">The treasure you seek is already within</p>
+                <div class="story-meta">
+                    <span>~2 minutes</span>
+                    <span>Ages 8+</span>
+                </div>
+            </a>
+
+            <!-- Story 6: The Story of Ahalya -->
+            <a href="ahalya.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ahalyaGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#6b7280;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#d4af37;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#f8f8ff;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="ahalyaGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#374151;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#9ca3af;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Stone form (left side) -->
+                        <g opacity="0.6">
+                            <rect x="30" y="70" width="50" height="70" fill="url(#ahalyaGrad2)" rx="5"/>
+                            <rect x="35" y="75" width="40" height="60" fill="none" stroke="#6b7280" stroke-width="1.5"/>
+                            <circle cx="55" cy="85" r="3" fill="#4b5563"/>
+                            <circle cx="55" cy="95" r="3" fill="#4b5563"/>
+                            <circle cx="55" cy="105" r="3" fill="#4b5563"/>
+                        </g>
+
+                        <!-- Transformation wave -->
+                        <g class="breathe" opacity="0.7">
+                            <path d="M 80 50 Q 100 40 120 50 Q 140 60 160 50"
+                                  fill="none" stroke="url(#ahalyaGrad1)" stroke-width="3"/>
+                            <path d="M 80 80 Q 100 70 120 80 Q 140 90 160 80"
+                                  fill="none" stroke="url(#ahalyaGrad1)" stroke-width="2.5"/>
+                            <path d="M 80 110 Q 100 100 120 110 Q 140 120 160 110"
+                                  fill="none" stroke="url(#ahalyaGrad1)" stroke-width="2"/>
+                            <path d="M 80 140 Q 100 130 120 140 Q 140 150 160 140"
+                                  fill="none" stroke="url(#ahalyaGrad1)" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Human form (right side) -->
+                        <g class="rotate-reverse" opacity="0.8">
+                            <!-- Head -->
+                            <circle cx="145" cy="80" r="15" fill="none" stroke="#f8f8ff" stroke-width="2"/>
+                            <circle cx="145" cy="80" r="12" fill="#d4af37" opacity="0.3"/>
+
+                            <!-- Body outline -->
+                            <ellipse cx="145" cy="115" rx="12" ry="20" fill="none" stroke="#f8f8ff" stroke-width="2"/>
+
+                            <!-- Arms -->
+                            <path d="M 133 105 L 120 100" stroke="#f8f8ff" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M 157 105 L 170 100" stroke="#f8f8ff" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Divine light rays -->
+                        <g opacity="0.4">
+                            <line x1="100" y1="20" x2="100" y2="50" stroke="#f8e45f" stroke-width="2" stroke-linecap="round">
+                                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="85" y1="25" x2="90" y2="50" stroke="#f8e45f" stroke-width="1.5" stroke-linecap="round">
+                                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+                            </line>
+                            <line x1="115" y1="25" x2="110" y2="50" stroke="#f8e45f" stroke-width="1.5" stroke-linecap="round">
+                                <animate attributeName="opacity" values="0.4;0.8;0.4" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+                            </line>
+                        </g>
+
+                        <!-- Central transformation mandala -->
+                        <g class="rotate" opacity="0.5">
+                            <circle cx="100" cy="100" r="55" fill="none" stroke="#d4af37" stroke-width="1" stroke-dasharray="5 5"/>
+                            <circle cx="100" cy="100" r="65" fill="none" stroke="#f8f8ff" stroke-width="1" stroke-dasharray="3 7"/>
+                        </g>
+
+                        <!-- Grace particles -->
+                        <circle cx="95" cy="60" r="2" fill="#f8e45f">
+                            <animate attributeName="cy" values="60;170;60" dur="4s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0;1;1;0" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="105" cy="70" r="2" fill="#d4af37">
+                            <animate attributeName="cy" values="70;180;70" dur="5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0;1;1;0" dur="5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="100" cy="55" r="2" fill="#f8f8ff">
+                            <animate attributeName="cy" values="55;165;55" dur="4.5s" repeatCount="indefinite"/>
+                            <animate attributeName="opacity" values="0;1;1;0" dur="4.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+                </div>
+                <h2 class="story-title">The Story of Ahalya</h2>
+                <p class="story-tagline">From stone to grace through divine compassion</p>
+                <div class="story-meta">
+                    <span>~2 minutes</span>
+                    <span>Ages 10+</span>
+                </div>
+            </a>
+
+            <!-- Story 7: The Story of Prahlada -->
+            <a href="prahlada.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="prahladaGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#7c2d12;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#dc2626;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="prahladaGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#3b82f6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="prahladaShield">
+                                <stop offset="0%" style="stop-color:#d4af37;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.2" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Dark demon aura (background) -->
+                        <g opacity="0.4">
+                            <circle cx="100" cy="100" r="80" fill="url(#prahladaGrad1)"/>
+                        </g>
+
+                        <!-- Pillar -->
+                        <g opacity="0.7">
+                            <rect x="85" y="40" width="30" height="120" fill="#78583d" stroke="#6b4423" stroke-width="2"/>
+                            <rect x="88" y="43" width="24" height="114" fill="none" stroke="#d4af37" stroke-width="1" opacity="0.4"/>
+                            <!-- Pillar rings -->
+                            <line x1="85" y1="70" x2="115" y2="70" stroke="#6b4423" stroke-width="2"/>
+                            <line x1="85" y1="100" x2="115" y2="100" stroke="#6b4423" stroke-width="2"/>
+                            <line x1="85" y1="130" x2="115" y2="130" stroke="#6b4423" stroke-width="2"/>
+                        </g>
+
+                        <!-- Divine emergence from pillar -->
+                        <g class="breathe">
+                            <path d="M 100 80 L 80 60 L 90 50 L 100 55 L 110 50 L 120 60 Z"
+                                  fill="url(#prahladaGrad2)" opacity="0.8"/>
+                            <circle cx="100" cy="65" r="8" fill="#d4af37"/>
+                            <path d="M 95 65 L 90 55" stroke="#f8e45f" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M 105 65 L 110 55" stroke="#f8e45f" stroke-width="2" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Protective shield around small figure (Prahlada) -->
+                        <g class="rotate-reverse">
+                            <circle cx="100" cy="140" r="30" fill="url(#prahladaShield)"/>
+                            <circle cx="100" cy="140" r="28" fill="none" stroke="#3b82f6" stroke-width="2" opacity="0.7"/>
+                            <circle cx="100" cy="140" r="24" fill="none" stroke="#d4af37" stroke-width="1.5" opacity="0.8"/>
+                        </g>
+
+                        <!-- Small figure of Prahlada in prayer -->
+                        <g>
+                            <circle cx="100" cy="135" r="6" fill="#f8e45f"/>
+                            <rect x="97" y="141" width="6" height="10" fill="#3b82f6" rx="1"/>
+                            <!-- Praying hands -->
+                            <circle cx="100" cy="145" r="2" fill="#d4af37"/>
+                        </g>
+
+                        <!-- Divine light rays -->
+                        <g opacity="0.5">
+                            <line x1="100" y1="55" x2="100" y2="110" stroke="#f8e45f" stroke-width="2">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+                            </line>
+                            <line x1="95" y1="58" x2="95" y2="108" stroke="#d4af37" stroke-width="1.5">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" begin="0.3s"/>
+                            </line>
+                            <line x1="105" y1="58" x2="105" y2="108" stroke="#d4af37" stroke-width="1.5">
+                                <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite" begin="0.6s"/>
+                            </line>
+                        </g>
+
+                        <!-- Outer protective circle -->
+                        <circle cx="100" cy="100" r="85" fill="none" stroke="url(#prahladaGrad2)" stroke-width="2" opacity="0.4" class="rotate"/>
+
+                        <!-- Faith symbols radiating -->
+                        <g opacity="0.4">
+                            <circle cx="100" cy="20" r="3" fill="#d4af37"/>
+                            <circle cx="150" cy="50" r="3" fill="#d4af37"/>
+                            <circle cx="170" cy="100" r="3" fill="#d4af37"/>
+                            <circle cx="150" cy="150" r="3" fill="#d4af37"/>
+                            <circle cx="50" cy="150" r="3" fill="#d4af37"/>
+                            <circle cx="30" cy="100" r="3" fill="#d4af37"/>
+                            <circle cx="50" cy="50" r="3" fill="#d4af37"/>
+                        </g>
+                    </svg>
+                </div>
+                <h2 class="story-title">The Story of Prahlada</h2>
+                <p class="story-tagline">Unwavering faith conquers all darkness</p>
+                <div class="story-meta">
+                    <span>~2 minutes</span>
+                    <span>Ages 10+</span>
+                </div>
+            </a>
+
+            <!-- Story 8: Bhusunda the Crow -->
+            <a href="bhusunda.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bhusundaGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" style="stop-color:#1e1b4b;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#5b21b6;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+                            </linearGradient>
+                            <radialGradient id="cosmicGlow">
+                                <stop offset="0%" style="stop-color:#f8e45f;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#5b21b6;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Cosmic background -->
+                        <circle cx="100" cy="100" r="90" fill="url(#bhusundaGrad1)" opacity="0.3"/>
+
+                        <!-- Universe cycles -->
+                        <g class="rotate" opacity="0.5">
+                            <circle cx="100" cy="100" r="75" fill="none" stroke="#5b21b6" stroke-width="1.5" stroke-dasharray="15 5"/>
+                            <circle cx="100" cy="100" r="65" fill="none" stroke="#3b82f6" stroke-width="1" stroke-dasharray="10 10"/>
+                            <circle cx="100" cy="100" r="55" fill="none" stroke="#5b21b6" stroke-width="1" stroke-dasharray="5 15"/>
+                        </g>
+
+                        <!-- Ancient tree (World Tree) -->
+                        <g>
+                            <!-- Trunk -->
+                            <rect x="92" y="100" width="16" height="80" fill="#78583d" stroke="#6b4423" stroke-width="2" rx="2"/>
+
+                            <!-- Branches -->
+                            <path d="M 100 110 Q 70 90 60 85" stroke="#78583d" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <path d="M 100 110 Q 130 90 140 85" stroke="#78583d" stroke-width="4" stroke-linecap="round" fill="none"/>
+                            <path d="M 100 120 Q 65 110 55 105" stroke="#78583d" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <path d="M 100 120 Q 135 110 145 105" stroke="#78583d" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+                            <!-- Cosmic leaves -->
+                            <circle cx="60" cy="85" r="8" fill="#5b21b6" opacity="0.6"/>
+                            <circle cx="140" cy="85" r="8" fill="#5b21b6" opacity="0.6"/>
+                            <circle cx="55" cy="105" r="6" fill="#3b82f6" opacity="0.6"/>
+                            <circle cx="145" cy="105" r="6" fill="#3b82f6" opacity="0.6"/>
+                        </g>
+
+                        <!-- Crow silhouette on tree -->
+                        <g class="breathe">
+                            <!-- Body -->
+                            <ellipse cx="100" cy="95" rx="12" ry="10" fill="#1e1b4b"/>
+                            <!-- Head -->
+                            <circle cx="100" cy="87" r="7" fill="#1e1b4b"/>
+                            <!-- Beak -->
+                            <path d="M 107 87 L 114 87" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Eye (all-seeing) -->
+                            <circle cx="103" cy="86" r="2" fill="#f8e45f">
+                                <animate attributeName="r" values="2;3;2" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <!-- Wings -->
+                            <path d="M 88 95 Q 75 92 70 100" stroke="#1e1b4b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M 112 95 Q 125 92 130 100" stroke="#1e1b4b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <!-- Tail -->
+                            <path d="M 100 105 L 100 115" stroke="#1e1b4b" stroke-width="3" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- All-seeing cosmic eye emanation -->
+                        <g class="rotate-reverse" opacity="0.6">
+                            <circle cx="100" cy="86" r="20" fill="none" stroke="#f8e45f" stroke-width="1"/>
+                            <circle cx="100" cy="86" r="15" fill="url(#cosmicGlow)"/>
+                            <path d="M 85 86 Q 100 76 115 86 Q 100 96 85 86" fill="none" stroke="#d4af37" stroke-width="1.5"/>
+                        </g>
+
+                        <!-- Time cycle markers -->
+                        <g opacity="0.4">
+                            <circle cx="100" cy="25" r="4" fill="#d4af37"/>
+                            <circle cx="145" cy="45" r="4" fill="#d4af37"/>
+                            <circle cx="165" cy="100" r="4" fill="#d4af37"/>
+                            <circle cx="145" cy="155" r="4" fill="#d4af37"/>
+                            <circle cx="100" cy="175" r="4" fill="#d4af37"/>
+                            <circle cx="55" cy="155" r="4" fill="#d4af37"/>
+                            <circle cx="35" cy="100" r="4" fill="#d4af37"/>
+                            <circle cx="55" cy="45" r="4" fill="#d4af37"/>
+                        </g>
+
+                        <!-- Ancient wisdom particles -->
+                        <circle cx="120" cy="60" r="2" fill="#f8e45f" opacity="0.7">
+                            <animate attributeName="cy" values="60;140;60" dur="6s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="80" cy="70" r="2" fill="#d4af37" opacity="0.7">
+                            <animate attributeName="cy" values="70;150;70" dur="7s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="110" cy="65" r="1.5" fill="#3b82f6" opacity="0.7">
+                            <animate attributeName="cy" values="65;145;65" dur="6.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+                </div>
+                <h2 class="story-title">Bhusunda the Crow</h2>
+                <p class="story-tagline">The ancient witness beyond time</p>
+                <div class="story-meta">
+                    <span>~2.5 minutes</span>
+                    <span>Ages 10+</span>
+                </div>
+            </a>
+
+            <!-- Story 9: Bhrigu's Journey -->
+            <a href="bhrigu.html" class="story-card">
+                <div class="svg-container">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bhriguGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#7c2d12;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#dc2626;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#ea580c;stop-opacity:1" />
+                            </linearGradient>
+                            <linearGradient id="bhriguGrad2" x1="100%" y1="0%" x2="0%" y2="0%">
+                                <stop offset="0%" style="stop-color:#fef3c7;stop-opacity:1" />
+                                <stop offset="50%" style="stop-color:#fde047;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#d4af37;stop-opacity:1" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Split background -->
+                        <!-- Hell half (left) -->
+                        <path d="M 100 100 L 20 100 L 20 20 L 100 20 Z" fill="url(#bhriguGrad1)" opacity="0.6"/>
+                        <path d="M 100 100 L 20 100 L 20 180 L 100 180 Z" fill="url(#bhriguGrad1)" opacity="0.6"/>
+
+                        <!-- Heaven half (right) -->
+                        <path d="M 100 100 L 180 100 L 180 20 L 100 20 Z" fill="url(#bhriguGrad2)" opacity="0.6"/>
+                        <path d="M 100 100 L 180 100 L 180 180 L 100 180 Z" fill="url(#bhriguGrad2)" opacity="0.6"/>
+
+                        <!-- Hell side elements -->
+                        <g opacity="0.7">
+                            <!-- Flames -->
+                            <path d="M 40 140 Q 35 120 40 110 Q 45 120 40 140" fill="#dc2626">
+                                <animate attributeName="d"
+                                    values="M 40 140 Q 35 120 40 110 Q 45 120 40 140;
+                                            M 40 140 Q 38 118 40 110 Q 42 118 40 140;
+                                            M 40 140 Q 35 120 40 110 Q 45 120 40 140"
+                                    dur="2s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M 55 150 Q 50 130 55 120 Q 60 130 55 150" fill="#ea580c">
+                                <animate attributeName="d"
+                                    values="M 55 150 Q 50 130 55 120 Q 60 130 55 150;
+                                            M 55 150 Q 53 128 55 120 Q 57 128 55 150;
+                                            M 55 150 Q 50 130 55 120 Q 60 130 55 150"
+                                    dur="1.8s" repeatCount="indefinite"/>
+                            </path>
+                            <path d="M 70 145 Q 65 125 70 115 Q 75 125 70 145" fill="#dc2626">
+                                <animate attributeName="d"
+                                    values="M 70 145 Q 65 125 70 115 Q 75 125 70 145;
+                                            M 70 145 Q 68 123 70 115 Q 72 123 70 145;
+                                            M 70 145 Q 65 125 70 115 Q 75 125 70 145"
+                                    dur="2.2s" repeatCount="indefinite"/>
+                            </path>
+
+                            <!-- Dark swirls -->
+                            <circle cx="50" cy="60" r="8" fill="none" stroke="#7c2d12" stroke-width="2" class="rotate"/>
+                            <circle cx="70" cy="75" r="6" fill="none" stroke="#dc2626" stroke-width="1.5" class="rotate-reverse"/>
+                        </g>
+
+                        <!-- Heaven side elements -->
+                        <g opacity="0.7">
+                            <!-- Light rays -->
+                            <line x1="130" y1="45" x2="130" y2="65" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="150" y1="50" x2="150" y2="70" stroke="#fde047" stroke-width="2" stroke-linecap="round"/>
+                            <line x1="140" y1="55" x2="140" y2="75" stroke="#d4af37" stroke-width="1.5" stroke-linecap="round"/>
+
+                            <!-- Peaceful clouds -->
+                            <ellipse cx="140" cy="130" rx="25" ry="12" fill="#fef3c7" opacity="0.6"/>
+                            <ellipse cx="155" cy="135" rx="18" ry="10" fill="#fde047" opacity="0.4"/>
+
+                            <!-- Light orbs -->
+                            <circle cx="145" cy="60" r="5" fill="#d4af37" opacity="0.8">
+                                <animate attributeName="opacity" values="0.8;0.4;0.8" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="160" cy="70" r="4" fill="#fde047" opacity="0.8">
+                                <animate attributeName="opacity" values="0.8;0.4;0.8" dur="2.5s" repeatCount="indefinite" begin="0.5s"/>
+                            </circle>
+                        </g>
+
+                        <!-- Central dividing line (mind) -->
+                        <line x1="100" y1="20" x2="100" y2="180" stroke="#6b46c1" stroke-width="3">
+                            <animate attributeName="stroke-width" values="3;5;3" dur="2s" repeatCount="indefinite"/>
+                        </line>
+
+                        <!-- Central mind/consciousness symbol -->
+                        <g class="breathe">
+                            <circle cx="100" cy="100" r="35" fill="rgba(107, 70, 193, 0.3)"/>
+                            <circle cx="100" cy="100" r="28" fill="none" stroke="#6b46c1" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="20" fill="none" stroke="#d4af37" stroke-width="2"/>
+                        </g>
+
+                        <!-- Mind state indicator -->
+                        <g class="rotate-reverse">
+                            <circle cx="100" cy="100" r="12" fill="none" stroke="#f8e45f" stroke-width="2"/>
+                            <circle cx="100" cy="100" r="6" fill="#d4af37">
+                                <animate attributeName="r" values="6;9;6" dur="2.5s" repeatCount="indefinite"/>
+                            </circle>
+                        </g>
+
+                        <!-- Journey path (figure moving between states) -->
+                        <g opacity="0.6">
+                            <circle cx="50" cy="100" r="5" fill="#dc2626"/>
+                            <circle cx="75" cy="100" r="5" fill="#6b46c1"/>
+                            <circle cx="100" cy="100" r="5" fill="#d4af37"/>
+                            <circle cx="125" cy="100" r="5" fill="#6b46c1"/>
+                            <circle cx="150" cy="100" r="5" fill="#fde047"/>
+                        </g>
+
+                        <!-- Outer frame -->
+                        <rect x="25" y="25" width="150" height="150" fill="none" stroke="#6b46c1" stroke-width="2" opacity="0.4"/>
+                    </svg>
+                </div>
+                <h2 class="story-title">Bhrigu's Journey</h2>
+                <p class="story-tagline">Heaven and hell dwell in your mind</p>
+                <div class="story-meta">
+                    <span>~3 minutes</span>
+                    <span>Ages 10+</span>
+                </div>
+            </a>
+        </div>
+
+        <footer>
+            <p>From the ancient Sanskrit text Yoga Vasishtha</p>
+            <p style="margin-top: 10px; opacity: 0.7;">Stories adapted for contemplation and understanding</p>
+        </footer>
+    </div>
+
+    <script>
+        // Generate floating particles
+        const particlesContainer = document.getElementById('particles');
+        const particleCount = 30;
+
+        for (let i = 0; i < particleCount; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhusunda the Crow - Cosmic Witness</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: linear-gradient(135deg, #064E3B 0%, #1F2937 50%, #065F46 100%);
+            color: #F3F4F6;
+            overflow: hidden;
+            min-height: 100vh;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.15);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            backdrop-filter: blur(15px);
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.7);
+            transform: translateY(-2px);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+        }
+
+        .progress {
+            background: rgba(255,255,255,0.15);
+            padding: 12px 25px;
+            border-radius: 25px;
+            color: white;
+            font-size: 16px;
+            backdrop-filter: blur(15px);
+            font-weight: 500;
+        }
+
+        .scene {
+            opacity: 0;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transition: opacity 2s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .artwork {
+            width: 100%;
+            height: 60vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .narration {
+            width: 90%;
+            max-width: 1000px;
+            text-align: center;
+            font-size: 38px;
+            line-height: 1.6;
+            padding: 40px;
+            padding-bottom: 160px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+            background: linear-gradient(to top, rgba(0,0,0,0.95), rgba(0,0,0,0.8) 50%, transparent);
+        }
+
+        /* Animations for SVG elements */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes expand {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>        </div>
+    </div>
+
+
+
+    <!-- Scene 1: The Cosmic Tree at the North Pole -->
+    <div class="scene active" data-scene="1">
+        <div class="artwork">
+            <svg viewBox="0 0 800 400" width="800" height="400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="cosmicGlow1">
+                                <stop offset="0%" style="stop-color:#7C3AED;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <!-- Cosmic background -->
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <circle cx="400" cy="200" r="200" fill="url(#cosmicGlow1)" opacity="0.3">
+                            <animate attributeName="r" values="200;220;200" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- The cosmic tree -->
+                        <path d="M 400 350 Q 380 280 390 220 Q 395 180 400 150" stroke="#059669" stroke-width="8" fill="none"/>
+                        <path d="M 400 350 Q 420 280 410 220 Q 405 180 400 150" stroke="#047857" stroke-width="8" fill="none"/>
+                        <!-- Tree branches -->
+                        <circle cx="350" cy="180" r="40" fill="#059669" opacity="0.7"/>
+                        <circle cx="450" cy="180" r="40" fill="#059669" opacity="0.7"/>
+                        <circle cx="400" cy="150" r="45" fill="#047857" opacity="0.8"/>
+                        <circle cx="320" cy="220" r="35" fill="#059669" opacity="0.6"/>
+                        <circle cx="480" cy="220" r="35" fill="#059669" opacity="0.6"/>
+                        <!-- Stars -->
+                        <circle cx="150" cy="80" r="2" fill="#fff"/>
+                        <circle cx="650" cy="120" r="2" fill="#fff"/>
+                        <circle cx="200" cy="150" r="1.5" fill="#fff"/>
+                        <circle cx="600" cy="180" r="1.5" fill="#fff"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    At the north pole of the universe stands a cosmic wish-fulfilling tree, ancient beyond measure.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 2: Bhusunda the Ancient Crow -->
+        <div class="scene" data-scene="2">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="crowAura">
+                                <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:0.6" />
+                                <stop offset="100%" style="stop-color:#0EA5E9;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Tree silhouette -->
+                        <circle cx="400" cy="300" r="80" fill="#047857" opacity="0.3"/>
+                        <!-- Bhusunda - stylized crow -->
+                        <ellipse cx="400" cy="200" rx="60" ry="50" fill="#1e293b"/>
+                        <circle cx="400" cy="200" r="70" fill="url(#crowAura)">
+                            <animate attributeName="opacity" values="0.3;0.6;0.3" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Head -->
+                        <circle cx="400" cy="170" r="35" fill="#0f172a"/>
+                        <!-- Beak -->
+                        <path d="M 435 170 L 460 168 L 435 175 Z" fill="#fbbf24"/>
+                        <!-- Eye (wise) -->
+                        <circle cx="415" cy="165" r="6" fill="#3B82F6"/>
+                        <circle cx="417" cy="163" r="2" fill="#fff"/>
+                        <!-- Wings suggestion -->
+                        <ellipse cx="350" cy="210" rx="40" ry="25" fill="#0f172a" opacity="0.8"/>
+                        <ellipse cx="450" cy="210" rx="40" ry="25" fill="#0f172a" opacity="0.8"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Upon this tree lives Bhusunda, a crow who has existed for countless ages.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 3: First Universe -->
+        <div class="scene" data-scene="3">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="universeGlow1">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:0.8" />
+                                <stop offset="50%" style="stop-color:#3B82F6;stop-opacity:0.4" />
+                                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#000"/>
+                        <!-- Birth of universe -->
+                        <circle cx="400" cy="200" r="80" fill="url(#universeGlow1)">
+                            <animate attributeName="r" values="0;80;100" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="400" cy="200" r="60" fill="#3B82F6" opacity="0.3">
+                            <animate attributeName="r" values="0;60;80" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Spiral galaxies forming -->
+                        <g opacity="0.6">
+                            <circle cx="300" cy="150" r="3" fill="#0EA5E9"/>
+                            <circle cx="500" cy="250" r="3" fill="#0EA5E9"/>
+                            <circle cx="250" cy="280" r="2" fill="#6366F1"/>
+                            <circle cx="550" cy="120" r="2" fill="#6366F1"/>
+                        </g>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Bhusunda has witnessed the birth of universes, matter condensing from cosmic light.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 4: Universe Flourishing -->
+        <div class="scene" data-scene="4">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Multiple galaxies -->
+                        <circle cx="200" cy="120" r="40" fill="#3B82F6" opacity="0.4"/>
+                        <circle cx="200" cy="120" r="25" fill="#0EA5E9" opacity="0.6"/>
+                        <circle cx="600" cy="150" r="35" fill="#7C3AED" opacity="0.4"/>
+                        <circle cx="600" cy="150" r="20" fill="#6366F1" opacity="0.6"/>
+                        <circle cx="400" cy="280" r="45" fill="#3B82F6" opacity="0.4"/>
+                        <circle cx="400" cy="280" r="30" fill="#0EA5E9" opacity="0.6"/>
+                        <!-- Stars everywhere -->
+                        <circle cx="150" cy="200" r="2" fill="#fff"/>
+                        <circle cx="350" cy="100" r="2" fill="#fff"/>
+                        <circle cx="650" cy="250" r="2" fill="#fff"/>
+                        <circle cx="450" cy="180" r="1.5" fill="#fff"/>
+                        <circle cx="550" cy="320" r="1.5" fill="#fff"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    He has watched worlds flourish with life, galaxies spiral in their celestial dance.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 5: First Dissolution -->
+        <div class="scene" data-scene="5">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="dissolutionFire">
+                                <stop offset="0%" style="stop-color:#fbbf24;stop-opacity:0.8" />
+                                <stop offset="50%" style="stop-color:#ef4444;stop-opacity:0.4" />
+                                <stop offset="100%" style="stop-color:#7C3AED;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Dissolving universe -->
+                        <circle cx="400" cy="200" r="120" fill="url(#dissolutionFire)" opacity="0.6">
+                            <animate attributeName="r" values="120;100;120" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Fragmenting matter -->
+                        <circle cx="350" cy="150" r="20" fill="#ef4444" opacity="0.5">
+                            <animate attributeName="cy" values="150;100;150" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="450" cy="250" r="20" fill="#f59e0b" opacity="0.5">
+                            <animate attributeName="cy" values="250;300;250" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+        </div>
+        <div class="narration">
+                    And he has seen it all dissolve in cosmic fire, returning to the void.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 6: The Void Between Cycles -->
+        <div class="scene" data-scene="6">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#000"/>
+                        <!-- Just emptiness with subtle cosmic energy -->
+                        <circle cx="400" cy="200" r="5" fill="#6366F1" opacity="0.3">
+                            <animate attributeName="opacity" values="0.1;0.3;0.1" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+        </div>
+        <div class="narration">
+                    In the vast silence between creations, only Bhusunda remains, perched and watching.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 7: Second Universe Born -->
+        <div class="scene" data-scene="7">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="rebirth">
+                                <stop offset="0%" style="stop-color:#0EA5E9;stop-opacity:1" />
+                                <stop offset="100%" style="stop-color:#6366F1;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#000"/>
+                        <circle cx="400" cy="200" r="50" fill="url(#rebirth)">
+                            <animate attributeName="r" values="10;50;70" dur="2.5s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="400" cy="200" r="30" fill="#3B82F6" opacity="0.6">
+                            <animate attributeName="r" values="5;30;50" dur="2.5s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Again, a universe is born. The eternal cycle continues, but Bhusunda is unmoved.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 8: Cosmic Floods -->
+        <div class="scene" data-scene="8">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Water waves -->
+                        <path d="M 0 250 Q 100 230 200 250 T 400 250 T 600 250 T 800 250 L 800 400 L 0 400 Z" fill="#0EA5E9" opacity="0.3"/>
+                        <path d="M 0 270 Q 100 250 200 270 T 400 270 T 600 270 T 800 270 L 800 400 L 0 400 Z" fill="#3B82F6" opacity="0.4"/>
+                        <path d="M 0 290 Q 100 270 200 290 T 400 290 T 600 290 T 800 290 L 800 400 L 0 400 Z" fill="#0EA5E9" opacity="0.5"/>
+                        <!-- Crow perched above -->
+                        <ellipse cx="400" cy="150" rx="30" ry="25" fill="#0f172a"/>
+                        <circle cx="400" cy="135" r="20" fill="#0f172a"/>
+                        <circle cx="405" cy="133" r="3" fill="#3B82F6"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    He has survived the great floods that submerge all worlds beneath cosmic oceans.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 9: Cosmic Fires -->
+        <div class="scene" data-scene="9">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Flames -->
+                        <path d="M 100 400 Q 120 300 100 250 Q 90 200 100 150" fill="#ef4444" opacity="0.5"/>
+                        <path d="M 200 400 Q 220 320 210 270 Q 200 220 210 180" fill="#f59e0b" opacity="0.5"/>
+                        <path d="M 300 400 Q 310 310 300 260 Q 295 210 300 170" fill="#fbbf24" opacity="0.5"/>
+                        <path d="M 500 400 Q 510 310 500 260 Q 495 210 500 170" fill="#f59e0b" opacity="0.5"/>
+                        <path d="M 600 400 Q 620 320 610 270 Q 600 220 610 180" fill="#ef4444" opacity="0.5"/>
+                        <path d="M 700 400 Q 720 300 700 250 Q 690 200 700 150" fill="#fbbf24" opacity="0.5"/>
+                        <!-- Crow untouched at top -->
+                        <ellipse cx="400" cy="100" rx="30" ry="25" fill="#0f172a"/>
+                        <circle cx="400" cy="85" r="20" fill="#0f172a"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    He has endured the fires of dissolution that consume all existence.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 10: Ages Passing -->
+        <div class="scene" data-scene="10">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Time spiral -->
+                        <g opacity="0.4">
+                            <circle cx="400" cy="200" r="120" fill="none" stroke="#3B82F6" stroke-width="2"/>
+                            <circle cx="400" cy="200" r="90" fill="none" stroke="#0EA5E9" stroke-width="2"/>
+                            <circle cx="400" cy="200" r="60" fill="none" stroke="#6366F1" stroke-width="2"/>
+                            <circle cx="400" cy="200" r="30" fill="none" stroke="#7C3AED" stroke-width="2"/>
+                        </g>
+                        <!-- Crow at center -->
+                        <ellipse cx="400" cy="200" rx="25" ry="20" fill="#0f172a"/>
+                        <circle cx="400" cy="190" r="15" fill="#0f172a"/>
+                        <circle cx="405" cy="188" r="3" fill="#3B82F6"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Countless ages pass like moments. Time itself seems to bow before his presence.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 11: Civilizations Rise -->
+        <div class="scene" data-scene="11">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Cities/structures -->
+                        <rect x="150" y="250" width="60" height="100" fill="#3B82F6" opacity="0.5"/>
+                        <polygon points="180,250 150,220 210,220" fill="#0EA5E9" opacity="0.5"/>
+                        <rect x="250" y="270" width="50" height="80" fill="#6366F1" opacity="0.5"/>
+                        <polygon points="275,270 250,245 300,245" fill="#7C3AED" opacity="0.5"/>
+                        <rect x="500" y="260" width="55" height="90" fill="#3B82F6" opacity="0.5"/>
+                        <rect x="590" y="280" width="45" height="70" fill="#0EA5E9" opacity="0.5"/>
+                        <!-- Crow watching from above -->
+                        <ellipse cx="400" cy="120" rx="30" ry="25" fill="#0f172a"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    He observes civilizations rise, reaching for the heavens in their glory.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 12: Civilizations Fall -->
+        <div class="scene" data-scene="12">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Crumbling structures -->
+                        <rect x="150" y="280" width="60" height="70" fill="#3B82F6" opacity="0.3" transform="rotate(-15 180 315)"/>
+                        <rect x="250" y="290" width="50" height="60" fill="#6366F1" opacity="0.25" transform="rotate(10 275 320)"/>
+                        <rect x="500" y="285" width="55" height="65" fill="#3B82F6" opacity="0.2" transform="rotate(-20 527 317)"/>
+                        <rect x="590" y="300" width="45" height="50" fill="#0EA5E9" opacity="0.2" transform="rotate(12 612 325)"/>
+                        <!-- Debris -->
+                        <circle cx="200" cy="340" r="5" fill="#475569" opacity="0.5"/>
+                        <circle cx="300" cy="350" r="4" fill="#475569" opacity="0.5"/>
+                        <circle cx="550" cy="345" r="6" fill="#475569" opacity="0.5"/>
+                        <!-- Crow unchanged -->
+                        <ellipse cx="400" cy="120" rx="30" ry="25" fill="#0f172a"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    And watches them crumble to dust, empires reduced to whispers in the wind.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 13: Joy and Sorrow -->
+        <div class="scene" data-scene="13">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Left side - Joy (bright) -->
+                        <circle cx="250" cy="200" r="80" fill="#fbbf24" opacity="0.3"/>
+                        <circle cx="250" cy="200" r="60" fill="#f59e0b" opacity="0.4"/>
+                        <path d="M 230 210 Q 250 225 270 210" stroke="#fbbf24" stroke-width="3" fill="none"/>
+                        <!-- Right side - Sorrow (dark) -->
+                        <circle cx="550" cy="200" r="80" fill="#3B82F6" opacity="0.2"/>
+                        <circle cx="550" cy="200" r="60" fill="#0EA5E9" opacity="0.3"/>
+                        <path d="M 530 220 Q 550 205 570 220" stroke="#0EA5E9" stroke-width="3" fill="none"/>
+                        <!-- Crow in center, balanced -->
+                        <ellipse cx="400" cy="200" rx="30" ry="25" fill="#0f172a"/>
+                        <circle cx="400" cy="190" r="20" fill="#0f172a"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Joy and sorrow, victory and defeat—all pass before his unwavering gaze.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 14: Birth and Death -->
+        <div class="scene" data-scene="14">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="lifeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" style="stop-color:#0EA5E9;stop-opacity:0.5" />
+                                <stop offset="50%" style="stop-color:#fbbf24;stop-opacity:0.8" />
+                                <stop offset="100%" style="stop-color:#0f172a;stop-opacity:0.5" />
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Life cycle wave -->
+                        <path d="M 0 200 Q 200 100 400 200 T 800 200" stroke="url(#lifeGradient)" stroke-width="6" fill="none"/>
+                        <!-- Birth -->
+                        <circle cx="200" cy="100" r="25" fill="#0EA5E9" opacity="0.6">
+                            <animate attributeName="r" values="20;25;20" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Death -->
+                        <circle cx="600" cy="100" r="25" fill="#1e293b" opacity="0.6">
+                            <animate attributeName="r" values="25;20;25" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Crow observing -->
+                        <ellipse cx="400" cy="280" rx="30" ry="25" fill="#0f172a"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Birth and death, the endless wheel—he sees it all without attachment.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 15: The Unchanged Observer -->
+        <div class="scene" data-scene="15">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Everything changing around -->
+                        <g opacity="0.3">
+                            <circle cx="200" cy="150" r="20" fill="#3B82F6">
+                                <animate attributeName="cy" values="150;250;150" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="600" cy="250" r="20" fill="#7C3AED">
+                                <animate attributeName="cy" values="250;150;250" dur="3s" repeatCount="indefinite"/>
+                            </circle>
+                            <rect x="150" y="300" width="30" height="30" fill="#0EA5E9">
+                                <animate attributeName="opacity" values="0.3;0.6;0.3" dur="2s" repeatCount="indefinite"/>
+                            </rect>
+                            <rect x="620" y="300" width="30" height="30" fill="#6366F1">
+                                <animate attributeName="opacity" values="0.6;0.3;0.6" dur="2s" repeatCount="indefinite"/>
+                            </rect>
+                        </g>
+                        <!-- Crow perfectly still at center -->
+                        <circle cx="400" cy="200" r="90" fill="none" stroke="#3B82F6" stroke-width="2" opacity="0.4"/>
+                        <ellipse cx="400" cy="200" rx="35" ry="30" fill="#0f172a"/>
+                        <circle cx="400" cy="185" r="22" fill="#0f172a"/>
+                        <circle cx="407" cy="182" r="4" fill="#3B82F6"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    While all transforms around him, Bhusunda remains unchanged, unmoved, unshaken.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 16: Sage Vashishtha's Journey -->
+        <div class="scene" data-scene="16">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Path through space -->
+                        <path d="M 100 350 Q 300 250 500 200 T 700 100" stroke="#6366F1" stroke-width="3" fill="none" stroke-dasharray="10,5" opacity="0.5"/>
+                        <!-- Sage traveling -->
+                        <circle cx="400" cy="220" r="30" fill="#7C3AED" opacity="0.5"/>
+                        <circle cx="400" cy="200" r="25" fill="#6366F1" opacity="0.6"/>
+                        <!-- Destination - the tree -->
+                        <circle cx="700" cy="100" r="40" fill="#059669" opacity="0.4"/>
+                        <circle cx="700" cy="100" r="25" fill="#047857" opacity="0.6"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    One day, the great sage Vashishtha hears of this ancient crow and journeys to meet him.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 17: The Meeting -->
+        <div class="scene" data-scene="17">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- The tree -->
+                        <circle cx="500" cy="250" r="60" fill="#059669" opacity="0.4"/>
+                        <circle cx="500" cy="250" r="40" fill="#047857" opacity="0.6"/>
+                        <!-- Bhusunda on tree -->
+                        <ellipse cx="520" cy="220" rx="25" ry="20" fill="#0f172a"/>
+                        <circle cx="520" cy="210" r="16" fill="#0f172a"/>
+                        <circle cx="524" cy="208" r="3" fill="#3B82F6"/>
+                        <!-- Vashishtha below -->
+                        <circle cx="320" cy="280" r="35" fill="#7C3AED" opacity="0.6"/>
+                        <ellipse cx="320" cy="320" rx="30" ry="40" fill="#6366F1" opacity="0.5"/>
+                        <!-- Energy between them -->
+                        <line x1="320" y1="280" x2="520" y2="220" stroke="#3B82F6" stroke-width="1" opacity="0.3" stroke-dasharray="5,5"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Vashishtha arrives at the cosmic tree and beholds Bhusunda with reverence.        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 18: The Question -->
+        <div class="scene" data-scene="18">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Question mark energy -->
+                        <path d="M 320 200 Q 340 150 320 120 Q 300 150 320 120" stroke="#0EA5E9" stroke-width="4" fill="none" opacity="0.6"/>
+                        <circle cx="320" cy="220" r="5" fill="#0EA5E9" opacity="0.6"/>
+                        <!-- Vashishtha questioning -->
+                        <circle cx="320" cy="280" r="35" fill="#7C3AED" opacity="0.6"/>
+                        <!-- Bhusunda listening -->
+                        <ellipse cx="520" cy="220" rx="25" ry="20" fill="#0f172a"/>
+                        <circle cx="520" cy="210" r="16" fill="#0f172a"/>
+                        <circle cx="524" cy="208" r="3" fill="#3B82F6"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    "O ancient one," asks the sage, "what is the secret of your longevity and peace?"        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 19: The Teaching Begins - Detachment -->
+        <div class="scene" data-scene="19">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Bhusunda radiating wisdom -->
+                        <circle cx="400" cy="200" r="100" fill="#3B82F6" opacity="0.1">
+                            <animate attributeName="r" values="100;120;100" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="400" cy="200" r="70" fill="#0EA5E9" opacity="0.2">
+                            <animate attributeName="r" values="70;85;70" dur="3s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Bhusunda speaking -->
+                        <ellipse cx="400" cy="200" rx="30" ry="25" fill="#0f172a"/>
+                        <circle cx="400" cy="185" r="20" fill="#0f172a"/>
+                        <circle cx="405" cy="182" r="4" fill="#3B82F6"/>
+                    </svg>
+        </div>
+        <div class="narration">
+                    Bhusunda replies: "I remain detached. This is the secret."        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 20: The Witness -->
+        <div class="scene" data-scene="20">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="800" height="400" fill="#1e1b4b"/>
+                        <!-- Eye of witness consciousness -->
+                        <ellipse cx="400" cy="200" rx="120" ry="80" fill="#0f172a" opacity="0.6"/>
+                        <ellipse cx="400" cy="200" rx="100" ry="65" fill="#1e1b4b" opacity="0.8"/>
+                        <circle cx="400" cy="200" r="40" fill="#3B82F6" opacity="0.6"/>
+                        <circle cx="400" cy="200" r="25" fill="#0EA5E9" opacity="0.8"/>
+                        <circle cx="410" cy="190" r="10" fill="#fff"/>
+                        <!-- Events flowing past -->
+                        <g opacity="0.3">
+                            <circle cx="200" cy="100" r="10" fill="#6366F1">
+                                <animate attributeName="cx" values="200;600" dur="4s" repeatCount="indefinite"/>
+                            </circle>
+                            <rect x="150" y="300" width="20" height="20" fill="#7C3AED">
+                                <animate attributeName="x" values="150;650" dur="5s" repeatCount="indefinite"/>
+                            </rect>
+                        </g>
+                    </svg>
+        </div>
+        <div class="narration">
+                    "I witness all—creation, destruction, joy, sorrow—but identify with none of it."        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 21: Observer Not Observed -->
+        <div class="scene" data-scene="21">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="observerLight">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:0.4" />
+                                <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#0f172a"/>
+                        <!-- Center - the pure observer -->
+                        <circle cx="400" cy="200" r="80" fill="url(#observerLight)"/>
+                        <circle cx="400" cy="200" r="40" fill="none" stroke="#3B82F6" stroke-width="2"/>
+                        <!-- The observed world spinning around -->
+                        <g opacity="0.4">
+                            <circle cx="300" cy="120" r="15" fill="#0EA5E9">
+                                <animateTransform attributeName="transform" type="rotate" from="0 400 200" to="360 400 200" dur="8s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="500" cy="120" r="15" fill="#6366F1">
+                                <animateTransform attributeName="transform" type="rotate" from="0 400 200" to="360 400 200" dur="8s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="300" cy="280" r="15" fill="#7C3AED">
+                                <animateTransform attributeName="transform" type="rotate" from="0 400 200" to="360 400 200" dur="8s" repeatCount="indefinite"/>
+                            </circle>
+                            <circle cx="500" cy="280" r="15" fill="#059669">
+                                <animateTransform attributeName="transform" type="rotate" from="0 400 200" to="360 400 200" dur="8s" repeatCount="indefinite"/>
+                            </circle>
+                        </g>
+                    </svg>
+        </div>
+        <div class="narration">
+                    "I am the observer, not the observed. I am the screen, not the movie."        </div>
+    </div>
+
+
+                
+            
+        
+
+        <!-- Scene 22: Transcending Time -->
+        <div class="scene" data-scene="22">
+        <div class="artwork">
+                    <svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <radialGradient id="transcendence">
+                                <stop offset="0%" style="stop-color:#fff;stop-opacity:0.6" />
+                                <stop offset="30%" style="stop-color:#3B82F6;stop-opacity:0.4" />
+                                <stop offset="60%" style="stop-color:#7C3AED;stop-opacity:0.2" />
+                                <stop offset="100%" style="stop-color:#0f172a;stop-opacity:0" />
+                            </radialGradient>
+                        </defs>
+                        <rect width="800" height="400" fill="#000"/>
+                        <!-- Infinite expansion -->
+                        <circle cx="400" cy="200" r="180" fill="url(#transcendence)">
+                            <animate attributeName="r" values="180;200;180" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="400" cy="200" r="140" fill="none" stroke="#3B82F6" stroke-width="1" opacity="0.4">
+                            <animate attributeName="r" values="140;155;140" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="400" cy="200" r="100" fill="none" stroke="#0EA5E9" stroke-width="1" opacity="0.5">
+                            <animate attributeName="r" values="100;110;100" dur="4s" repeatCount="indefinite"/>
+                        </circle>
+                        <!-- Bhusunda at center of infinity -->
+                        <ellipse cx="400" cy="200" rx="30" ry="25" fill="#0f172a"/>
+                        <circle cx="400" cy="190" r="20" fill="#0f172a"/>
+                        <circle cx="405" cy="187" r="4" fill="#fff">
+                            <animate attributeName="opacity" values="0.6;1;0.6" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                    </svg>
+        </div>
+        <div class="narration">
+            "This detachment, this witness consciousness—this is how I transcend time and suffering. This is true liberation."
+        </div>
+    </div>
+
+    <div class="controls">
+        <button class="control-btn" id="home" onclick="window.location.href='index.html'">⌂ Home</button>
+        <button class="control-btn" id="prev">◄ Prev</button>
+        <button class="control-btn" id="playPause">⏸ Pause</button>
+        <div class="progress"><span id="current">1</span> / <span id="total">22</span></div>
+        <button class="control-btn" id="next">Next ►</button>
+        <button class="control-btn" id="restart">↻ Restart</button>
+    </div>
+
+    <script>
+        const sceneDurations = [10, 9, 10, 9, 10, 11, 10, 10, 10, 10, 10, 10, 10, 11, 12, 10, 10, 11, 11, 12, 12, 13];
+        let currentScene = 1;
+        let isPlaying = true;
+        let timer = null;
+
+        function showScene(n) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.querySelector('.scene[data-scene="' + n + '"]').classList.add('active');
+            document.getElementById('current').textContent = n;
+            currentScene = n;
+            updateButtons();
+
+            if (isPlaying && n < sceneDurations.length) {
+                clearTimeout(timer);
+                timer = setTimeout(() => {
+                    if (currentScene < sceneDurations.length) {
+                        showScene(currentScene + 1);
+                    }
+                }, sceneDurations[n - 1] * 1000);
+            }
+        }
+
+        function updateButtons() {
+            document.getElementById('prev').disabled = currentScene === 1;
+            document.getElementById('next').disabled = currentScene === sceneDurations.length;
+        }
+
+        document.getElementById('playPause').addEventListener('click', function() {
+            isPlaying = !isPlaying;
+            this.textContent = isPlaying ? '⏸ Pause' : '▶ Play';
+            if (isPlaying && currentScene < sceneDurations.length) {
+                showScene(currentScene);
+            } else {
+                clearTimeout(timer);
+            }
+        });
+
+        document.getElementById('prev').addEventListener('click', function() {
+            if (currentScene > 1) {
+                clearTimeout(timer);
+                showScene(currentScene - 1);
+            }
+        });
+
+        document.getElementById('next').addEventListener('click', function() {
+            if (currentScene < sceneDurations.length) {
+                clearTimeout(timer);
+                showScene(currentScene + 1);
+            }
+        });
+
+        document.getElementById('restart').addEventListener('click', function() {
+            clearTimeout(timer);
+            isPlaying = true;
+            document.getElementById('playPause').textContent = '⏸ Pause';
+            showScene(1);
+        });
+
+        showScene(1);
+    </script>
+</body>
+</html>
